@@ -537,4 +537,8 @@ struct Constants {
         static let searchPadding: CGFloat = 12
         static let sectionSpacing: CGFloat = 20
     }
+
+    enum Badges {
+        static let displayedCount = 8
+    }
 }
