@@ -539,6 +539,18 @@ struct Constants {
     }
 
     enum Badges {
+        static let artSize: CGFloat = 56
         static let displayedCount = 8
+        static let flameNumberOffset: CGFloat = 0.18
+        static let gemNumberOffset: CGFloat = 0.06
+        static let numberFontScale: CGFloat = 0.26
+        static let progressBarHeight: CGFloat = 4
+        static let progressBarScale = 0.8
+        static let titleFont = Font.custom("Montserrat-Regular", size: 10)
+        static let titleSpacing: CGFloat = 6
+
+        static func numberFont(for size: CGFloat) -> Font {
+            .custom("Montserrat-Bold", size: size * numberFontScale)
+        }
     }
 }
