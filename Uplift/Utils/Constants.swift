@@ -562,6 +562,7 @@ struct Constants {
         static let cardSpacing: CGFloat = 16
         static let chevronSize = CGSize(width: 8, height: 12)
         static let nextBadgeSize: CGFloat = 36
+        static let pageSpacing: CGFloat = 28
         static let sectionSpacing: CGFloat = 16
         static let textSpacing: CGFloat = 4
     }
