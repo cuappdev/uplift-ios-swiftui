@@ -543,6 +543,8 @@ struct Constants {
         static let displayedCount = 8
         static let flameNumberOffset: CGFloat = 0.18
         static let gemNumberOffset: CGFloat = 0.06
+        static let gridColumns = 4
+        static let gridSpacing: CGFloat = 20
         static let numberFontScale: CGFloat = 0.26
         static let progressBarHeight: CGFloat = 4
         static let progressBarScale = 0.8
@@ -552,5 +554,15 @@ struct Constants {
         static func numberFont(for size: CGFloat) -> Font {
             .custom("Montserrat-Bold", size: size * numberFontScale)
         }
+    }
+
+    enum Achievements {
+        static let cardCornerRadius: CGFloat = 12
+        static let cardPadding: CGFloat = 12
+        static let cardSpacing: CGFloat = 16
+        static let chevronSize = CGSize(width: 8, height: 12)
+        static let nextBadgeSize: CGFloat = 36
+        static let sectionSpacing: CGFloat = 16
+        static let textSpacing: CGFloat = 4
     }
 }
