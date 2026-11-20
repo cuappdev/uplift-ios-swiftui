@@ -42,6 +42,27 @@ struct BadgeTests {
         #expect(threeWorkouts.progress(in: stats) == 3)
     }
 
+    @Test func datesWorkoutBadgesByGymDay() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "America/New_York"))
+
+        func checkIn(_ day: Int, _ hour: Int) throws -> Date {
+            try #require(calendar.date(from: DateComponents(year: 2026, month: 11, day: day, hour: hour)))
+        }
+
+        let stats = BadgeStats(
+            friendCount: 0,
+            gymDays: 3,
+            longestStreakWeeks: 0,
+            checkIns: [try checkIn(7, 6), try checkIn(7, 20), try checkIn(8, 22), try checkIn(28, 12)],
+            calendar: calendar
+        )
+
+        #expect(stats.achievedDate(for: .gymDays, goal: 3) == calendar.startOfDay(for: try checkIn(28, 12)))
+        #expect(stats.achievedDate(for: .gymDays, goal: 4) == nil)
+        #expect(stats.achievedDate(for: .friends, goal: 1) == nil)
+    }
+
     @Test func matchesTheBadgesInTheDesigns() {
         #expect(Badge.all.count == 23)
         #expect(Badge.Category.allCases == [.workouts, .friends, .streaks])

@@ -279,6 +279,9 @@ struct Constants {
 
         // Workout In Progress
         static let activeWorkout = "activeWorkout"
+
+        // Badges
+        static let badgeEarnedDates = "badgeEarnedDates"
     }
 
     /// Constants used for the workout live activity
