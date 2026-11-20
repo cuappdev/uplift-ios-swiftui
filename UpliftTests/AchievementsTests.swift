@@ -49,6 +49,7 @@ struct AchievementsTests {
         viewModel.update(user: makeUser(gymDays: 9, streakWeeks: 0), friendCount: 0)
 
         #expect(viewModel.nextBadge?.id == "workouts-10")
+        #expect(viewModel.nextBadge.map(viewModel.nextBadgeTitle) == "Next up: 10 Workouts")
         #expect(viewModel.nextBadge.map(viewModel.nextBadgeText) == "9/10 · Check in at the gym on 10 different days.")
     }
 

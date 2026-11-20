@@ -48,7 +48,7 @@ struct AchievementsView: View {
                 )
 
                 VStack(alignment: .leading, spacing: Constants.Achievements.textSpacing) {
-                    Text("Next up: \(badge.title)")
+                    Text(viewModel.nextBadgeTitle(for: badge))
                         .font(Constants.Fonts.h3)
                         .foregroundStyle(Constants.Colors.black)
 

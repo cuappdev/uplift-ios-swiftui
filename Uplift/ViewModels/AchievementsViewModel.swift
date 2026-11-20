@@ -74,6 +74,10 @@ extension AchievementsView {
             "\(category.rawValue) (\(earnedCount(in: category))/\(badges(in: category).count))"
         }
 
+        func nextBadgeTitle(for badge: Badge) -> String {
+            "Next up: \(badge.title)"
+        }
+
         func nextBadgeText(for badge: Badge) -> String {
             "\(badge.progress(in: stats))/\(badge.goal) · \(badge.detail)"
         }
