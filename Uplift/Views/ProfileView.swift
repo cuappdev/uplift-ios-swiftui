@@ -24,6 +24,7 @@ struct ProfileView: View {
     @EnvironmentObject var tabBarProp: TabBarProperty
     @StateObject private var achievementsViewModel = AchievementsView.ViewModel()
     @StateObject private var friendsViewModel = FriendsView.ViewModel()
+    @State private var selectedBadge: Badge?
     @State private var selectedTab = Tab.workouts
     @State private var showAddFriends = false
     @State private var showBadges = false
@@ -120,6 +121,12 @@ struct ProfileView: View {
             }
             friendsViewModel.fetchFriends()
         }
+        .badgeDetail($selectedBadge, viewModel: achievementsViewModel)
+        .onChange(of: selectedBadge) { badge in
+            withAnimation(.easeIn(duration: 0.1)) {
+                tabBarProp.hidden = badge != nil || isShowingPushedScreen
+            }
+        }
         .onReceive(viewModel.$user) { user in
             achievementsViewModel.update(user: user, friendCount: friendsViewModel.friends.count)
         }
@@ -133,6 +140,10 @@ struct ProfileView: View {
                 onClose: dismissDeleteAccountModal
             )
         }
+    }
+
+    private var isShowingPushedScreen: Bool {
+        showAddFriends || showFriends || showBadges || showSettings
     }
 
     private func hideTabBar() {
@@ -335,6 +346,11 @@ struct ProfileView: View {
                         onShowAllBadges: {
                             showBadges = true
                             hideTabBar()
+                        },
+                        onSelectBadge: { badge in
+                            withAnimation {
+                                selectedBadge = badge
+                            }
                         }
                     )
                     .padding(.bottom, CGFloat(Constants.Profile.radius))

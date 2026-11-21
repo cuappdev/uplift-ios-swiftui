@@ -14,6 +14,7 @@ struct BadgeGrid: View {
 
     let badges: [Badge]
     let stats: BadgeStats
+    var onSelect: ((Badge) -> Void)?
 
     // MARK: - UI
 
@@ -23,7 +24,13 @@ struct BadgeGrid: View {
             spacing: Constants.Badges.gridSpacing
         ) {
             ForEach(badges) { badge in
-                BadgeView(badge: badge, isEarned: badge.isEarned(in: stats))
+                Button {
+                    onSelect?(badge)
+                } label: {
+                    BadgeView(badge: badge, isEarned: badge.isEarned(in: stats))
+                }
+                .buttonStyle(ScaleButtonStyle())
+                .disabled(onSelect == nil)
             }
         }
     }

@@ -13,6 +13,7 @@ struct BadgesView: View {
     // MARK: - Properties
 
     @ObservedObject var viewModel: AchievementsView.ViewModel
+    @State private var selectedBadge: Badge?
 
     // MARK: - UI
 
@@ -36,6 +37,7 @@ struct BadgesView: View {
             .padding(.vertical, Constants.Friends.contentVerticalPadding)
         }
         .pushedScreen(title: "My Badges")
+        .badgeDetail($selectedBadge, viewModel: viewModel)
     }
 
     private func section(title: String, badges: [Badge]) -> some View {
@@ -44,7 +46,11 @@ struct BadgesView: View {
                 .font(Constants.Fonts.bodySemibold)
                 .foregroundStyle(Constants.Colors.black)
 
-            BadgeGrid(badges: badges, stats: viewModel.stats)
+            BadgeGrid(badges: badges, stats: viewModel.stats) { badge in
+                withAnimation {
+                    selectedBadge = badge
+                }
+            }
         }
     }
 
