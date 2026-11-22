@@ -80,6 +80,47 @@ struct AchievementsTests {
         #expect(viewModel.summary(of: tenWorkouts) == "7/10")
     }
 
+    @Test func celebratesOnlyNewBadges() throws {
+        let viewModel = makeViewModel(now: .distantPast)
+        viewModel.update(user: makeUser(gymDays: 3, streakWeeks: 0), friendCount: 0)
+
+        #expect(viewModel.takeUnseenBadge() == nil)
+
+        viewModel.update(user: makeUser(gymDays: 20, streakWeeks: 0), friendCount: 0)
+        #expect(viewModel.takeUnseenBadge()?.id == "workouts-20")
+        #expect(viewModel.takeUnseenBadge() == nil)
+    }
+
+    @Test func waitsForFriendsBeforeCelebrating() {
+        let viewModel = makeViewModel(now: .distantFuture)
+        viewModel.update(user: makeUser(gymDays: 3, streakWeeks: 0), friendCount: nil)
+        viewModel.update(user: makeUser(gymDays: 3, streakWeeks: 0), friendCount: 10)
+
+        #expect(viewModel.celebrateUnseenBadge() == nil)
+    }
+
+    @Test func celebratesOnceUntilFinished() {
+        let viewModel = makeViewModel(now: .distantFuture)
+        viewModel.update(user: makeUser(gymDays: 3, streakWeeks: 0), friendCount: 0)
+        viewModel.update(user: makeUser(gymDays: 7, streakWeeks: 0), friendCount: 0)
+
+        #expect(viewModel.celebrateUnseenBadge()?.id == "workouts-7")
+        #expect(viewModel.celebratedBadge?.id == "workouts-7")
+
+        viewModel.finishCelebration()
+        #expect(viewModel.celebratedBadge == nil)
+    }
+
+    @Test func doesNotCelebrateAnotherAccountsOldBadges() {
+        let first = AchievementsView.ViewModel(defaults: defaults, account: "abc123", now: { .distantFuture })
+        first.update(user: makeUser(gymDays: 3, streakWeeks: 0), friendCount: 0)
+
+        let second = AchievementsView.ViewModel(defaults: defaults, account: "xyz789", now: { .distantFuture })
+        second.update(user: makeUser(gymDays: 20, streakWeeks: 0), friendCount: 0)
+
+        #expect(second.takeUnseenBadge() == nil)
+    }
+
     @Test func clearsStatsWithoutUser() {
         let viewModel = makeViewModel(now: .distantFuture)
         viewModel.update(user: makeUser(gymDays: 10, streakWeeks: 0), friendCount: 0)

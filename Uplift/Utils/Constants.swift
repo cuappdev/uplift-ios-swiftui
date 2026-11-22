@@ -282,6 +282,7 @@ struct Constants {
 
         // Badges
         static let badgeEarnedDates = "badgeEarnedDates"
+        static let seenBadges = "seenBadges"
     }
 
     /// Constants used for the workout live activity
@@ -562,6 +563,7 @@ struct Constants {
     enum BadgeDetail {
         static let artSize: CGFloat = 150
         static let backdropOpacity = 0.75
+        static let bannerTracking: CGFloat = 2
         static let closeAnimation = Animation.easeOut(duration: 0.2)
         static let glowHiddenScale: CGFloat = 0.3
         static let glowOpacity = 0.45
@@ -575,6 +577,23 @@ struct Constants {
         static let textOffset: CGFloat = 12
         static let textSpacing: CGFloat = 8
         static let tiltResetAnimation = Animation.spring(response: 0.5, dampingFraction: 0.5)
+    }
+
+    enum Confetti {
+        static let angleRange = -Double.pi * 0.9 ... -Double.pi * 0.1
+        static let colors = [
+            Constants.Colors.yellow,
+            Constants.Colors.orange,
+            Constants.Colors.lightYellow,
+            Constants.Colors.turquoise,
+            Constants.Colors.white
+        ]
+        static let count = 80
+        static let duration: TimeInterval = 2.4
+        static let gravity: Double = 900
+        static let sizeRange: ClosedRange<CGFloat> = 6...11
+        static let speedRange: ClosedRange<Double> = 280...620
+        static let spinRange: ClosedRange<Double> = -8...8
     }
 
     enum Holographic {

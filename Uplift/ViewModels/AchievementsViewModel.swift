@@ -15,8 +15,10 @@ extension AchievementsView {
 
         // MARK: - Properties
 
+        @Published private(set) var celebratedBadge: Badge?
         @Published private(set) var stats = BadgeStats(friendCount: 0, gymDays: 0, longestStreakWeeks: 0)
         @Published private var recordedDates: [String: Date] = [:]
+        @Published private var seenBadgeIds: Set<String>?
 
         private let account: String
         private let defaults: UserDefaults
@@ -25,6 +27,10 @@ extension AchievementsView {
         // saved per account so another account on the same phone starts fresh
         private var earnedDatesKey: String {
             "\(Constants.UserDefaultsKeys.badgeEarnedDates).\(account)"
+        }
+
+        private var seenBadgesKey: String {
+            "\(Constants.UserDefaultsKeys.seenBadges).\(account)"
         }
 
         init(
@@ -36,6 +42,7 @@ extension AchievementsView {
             self.defaults = defaults
             self.now = now
             recordedDates = defaults.dictionary(forKey: earnedDatesKey) as? [String: Date] ?? [:]
+            seenBadgeIds = defaults.stringArray(forKey: seenBadgesKey).map(Set.init)
         }
 
         var earnedBadges: [Badge] {
@@ -62,19 +69,43 @@ extension AchievementsView {
 
         // MARK: - Functions
 
-        func update(user: User?, friendCount: Int) {
+        func update(user: User?, friendCount: Int?) {
             guard let user else {
                 stats = BadgeStats(friendCount: 0, gymDays: 0, longestStreakWeeks: 0)
                 return
             }
 
             stats = BadgeStats(
-                friendCount: friendCount,
+                friendCount: friendCount ?? 0,
                 gymDays: user.totalGymDays,
                 longestStreakWeeks: user.maxStreak,
                 checkIns: user.workoutHistory.compactMap { Date.fromBackend($0.workoutTime) }
             )
             recordUndatedBadges()
+            // wait for the friend count so badges you already had don't get celebrated when friends load
+            if seenBadgeIds == nil, friendCount != nil {
+                saveSeenBadges(Set(earnedBadges.map(\.id)))
+            }
+        }
+
+        func celebrateUnseenBadge() -> Badge? {
+            guard celebratedBadge == nil, let badge = takeUnseenBadge() else { return nil }
+            celebratedBadge = badge
+            return badge
+        }
+
+        func finishCelebration() {
+            celebratedBadge = nil
+        }
+
+        func takeUnseenBadge() -> Badge? {
+            guard let seenBadgeIds else { return nil }
+
+            let unseen = earnedBadges.filter { !seenBadgeIds.contains($0.id) }
+            guard !unseen.isEmpty else { return nil }
+
+            saveSeenBadges(seenBadgeIds.union(unseen.map(\.id)))
+            return unseen.max { $0.tier < $1.tier }
         }
 
         func badges(in category: Badge.Category) -> [Badge] {
@@ -123,6 +154,11 @@ extension AchievementsView {
 
             undated.forEach { recordedDates[$0.id] = now() }
             defaults.set(recordedDates, forKey: earnedDatesKey)
+        }
+
+        private func saveSeenBadges(_ ids: Set<String>) {
+            seenBadgeIds = ids
+            defaults.set(Array(ids), forKey: seenBadgesKey)
         }
 
     }
