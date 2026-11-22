@@ -574,6 +574,25 @@ struct Constants {
         static let textAnimation = Animation.easeOut(duration: 0.4).delay(0.35)
         static let textOffset: CGFloat = 12
         static let textSpacing: CGFloat = 8
+        static let tiltResetAnimation = Animation.spring(response: 0.5, dampingFraction: 0.5)
+    }
+
+    enum Holographic {
+        static let dragDistance: CGFloat = 120
+        static let maxAngle = Double.pi / 6
+        static let maxRotation: Double = 18
+        static let sheenEndOffset = 1.5
+        static let sheenOpacity = 0.8
+        static let sheenStartOffset = 0.5
+        static let sheenColors: [Color] = [
+            .clear,
+            Color(red: 1, green: 0.55, blue: 0.85),
+            Color(red: 1, green: 0.95, blue: 0.5),
+            Color(red: 0.5, green: 0.95, blue: 1),
+            Color(red: 0.75, green: 0.6, blue: 1),
+            .clear
+        ]
+        static let updateInterval: TimeInterval = 1 / 60
     }
 
     enum Achievements {
