@@ -571,12 +571,25 @@ struct Constants {
         static let hiddenScale: CGFloat = 0.2
         static let horizontalPadding: CGFloat = 40
         static let revealAnimation = Animation.spring(response: 0.8, dampingFraction: 0.65)
+        static let shareHorizontalPadding: CGFloat = 24
+        static let shareTopPadding: CGFloat = 12
+        static let shareVerticalPadding: CGFloat = 12
         static let spacing: CGFloat = 28
         static let spinDegrees: Double = 540
         static let textAnimation = Animation.easeOut(duration: 0.4).delay(0.35)
         static let textOffset: CGFloat = 12
         static let textSpacing: CGFloat = 8
         static let tiltResetAnimation = Animation.spring(response: 0.5, dampingFraction: 0.5)
+    }
+
+    enum ShareCard {
+        static let artSize: CGFloat = 200
+        static let padding: CGFloat = 40
+        static let renderScale: CGFloat = 3
+        static let size = CGSize(width: 360, height: 640)
+        static let spacing: CGFloat = 32
+        static let summaryOpacity = 0.7
+        static let textSpacing: CGFloat = 8
     }
 
     enum Confetti {
