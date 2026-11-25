@@ -542,6 +542,14 @@ struct Constants {
         static let sectionSpacing: CGFloat = 20
     }
 
+    enum FriendProfile {
+        static let avatarSize: CGFloat = 80
+        static let headerSpacing: CGFloat = 16
+        static let noticeSpacing: CGFloat = 12
+        static let sectionSpacing: CGFloat = 28
+        static let statLabelSpacing: CGFloat = 4
+    }
+
     enum Badges {
         static let artSize: CGFloat = 56
         static let displayedCount = 8
