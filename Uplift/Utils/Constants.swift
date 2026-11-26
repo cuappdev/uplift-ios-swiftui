@@ -643,4 +643,10 @@ struct Constants {
         static let sectionSpacing: CGFloat = 16
         static let textSpacing: CGFloat = 4
     }
+
+    enum PersonalRecords {
+        static let onePlate: Double = 135
+        static let twoPlates: Double = 225
+        static let threePlates: Double = 315
+    }
 }
