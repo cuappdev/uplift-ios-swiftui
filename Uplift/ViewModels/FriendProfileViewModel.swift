@@ -50,11 +50,14 @@ extension FriendProfileView {
                     self?.state = .failed
                 }
             } receiveValue: { [weak self] result in
-                guard let user = result.data?.getUserByNetId?.compactMap({ $0 }).first else {
+                if let user = result.data?.getUserByNetId?.compactMap({ $0 }).first {
+                    self?.state = .loaded(FriendProfile(from: user))
+                } else if let errors = result.errors, !errors.isEmpty {
+                    Logger.data.error("Error in FriendProfileViewModel.fetch: \(errors)")
+                    self?.state = .failed
+                } else {
                     self?.state = .hidden
-                    return
                 }
-                self?.state = .loaded(FriendProfile(from: user))
             }
         }
 
