@@ -19,16 +19,13 @@ struct BadgeDetailView: View {
 
     @StateObject private var motion = MotionManager()
     @State private var confettiTrigger = 0
-    @State private var dragTilt: CGSize = .zero
+    @State private var dragOffset: CGSize = .zero
     @State private var isRevealed = false
     @State private var shareImage: Image?
     @State private var showsText = false
 
     private var tilt: CGSize {
-        CGSize(
-            width: max(-1, min(1, motion.tilt.width + dragTilt.width)),
-            height: max(-1, min(1, motion.tilt.height + dragTilt.height))
-        )
+        motion.tilt(adding: dragOffset)
     }
 
     private var isEarned: Bool {
@@ -98,14 +95,11 @@ struct BadgeDetailView: View {
     private var tiltGesture: some Gesture {
         DragGesture()
             .onChanged { value in
-                dragTilt = CGSize(
-                    width: value.translation.width / Constants.Holographic.dragDistance,
-                    height: value.translation.height / Constants.Holographic.dragDistance
-                )
+                dragOffset = value.translation
             }
             .onEnded { _ in
                 withAnimation(Constants.BadgeDetail.tiltResetAnimation) {
-                    dragTilt = .zero
+                    dragOffset = .zero
                 }
             }
     }

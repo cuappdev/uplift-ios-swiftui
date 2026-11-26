@@ -35,9 +35,11 @@ class MotionManager: ObservableObject {
                 reference = attitude.copy() as? CMAttitude
             }
 
-            tilt = CGSize(
-                width: max(-1, min(1, attitude.roll / Constants.Holographic.maxAngle)),
-                height: max(-1, min(1, attitude.pitch / Constants.Holographic.maxAngle))
+            tilt = Self.clamped(
+                CGSize(
+                    width: attitude.roll / Constants.Holographic.maxAngle,
+                    height: attitude.pitch / Constants.Holographic.maxAngle
+                )
             )
         }
     }
@@ -45,6 +47,19 @@ class MotionManager: ObservableObject {
     func stop() {
         manager.stopDeviceMotionUpdates()
         tilt = .zero
+    }
+
+    func tilt(adding drag: CGSize) -> CGSize {
+        Self.clamped(
+            CGSize(
+                width: tilt.width + drag.width / Constants.Holographic.dragDistance,
+                height: tilt.height + drag.height / Constants.Holographic.dragDistance
+            )
+        )
+    }
+
+    private static func clamped(_ tilt: CGSize) -> CGSize {
+        CGSize(width: max(-1, min(1, tilt.width)), height: max(-1, min(1, tilt.height)))
     }
 
 }

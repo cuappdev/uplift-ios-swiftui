@@ -129,4 +129,14 @@ struct AchievementsTests {
         #expect(viewModel.earnedBadges.isEmpty)
     }
 
+    @Test func tiltsBadgeFromDragAndClamps() {
+        let motion = MotionManager()
+        let distance = Constants.Holographic.dragDistance
+        let small = CGSize(width: distance / 2, height: -distance / 4)
+        let large = CGSize(width: distance * 3, height: -distance * 3)
+
+        #expect(motion.tilt(adding: small) == CGSize(width: 0.5, height: -0.25))
+        #expect(motion.tilt(adding: large) == CGSize(width: 1, height: -1))
+    }
+
 }
