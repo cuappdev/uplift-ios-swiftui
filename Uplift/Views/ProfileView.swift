@@ -129,6 +129,8 @@ struct ProfileView: View {
         .onChange(of: selectedBadge) { badge in
             if badge == nil {
                 achievementsViewModel.finishCelebration()
+                // a badge earned while another detail was open is still unseen
+                celebrateUnseenBadge()
             }
             withAnimation(.easeIn(duration: 0.1)) {
                 tabBarProp.hidden = badge != nil || isShowingPushedScreen
