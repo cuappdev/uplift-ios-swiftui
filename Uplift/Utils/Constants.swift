@@ -601,7 +601,7 @@ struct Constants {
     }
 
     enum Confetti {
-        static let angleRange = -Double.pi * 0.9 ... -Double.pi * 0.1
+        static let closingAngle = Angle.degrees(360)
         static let colors = [
             Constants.Colors.yellow,
             Constants.Colors.orange,
@@ -610,11 +610,9 @@ struct Constants {
             Constants.Colors.white
         ]
         static let count = 80
-        static let duration: TimeInterval = 2.4
-        static let gravity: Double = 900
-        static let sizeRange: ClosedRange<CGFloat> = 6...11
-        static let speedRange: ClosedRange<Double> = 280...620
-        static let spinRange: ClosedRange<Double> = -8...8
+        static let openingAngle = Angle.degrees(0)
+        static let radius: CGFloat = 300
+        static let size: CGFloat = 10
     }
 
     enum Holographic {

@@ -18,6 +18,7 @@ struct BadgeDetailView: View {
     let onClose: () -> Void
 
     @StateObject private var motion = MotionManager()
+    @State private var confettiTrigger = 0
     @State private var dragTilt: CGSize = .zero
     @State private var isRevealed = false
     @State private var shareImage: Image?
@@ -43,11 +44,6 @@ struct BadgeDetailView: View {
                 .overlay(Constants.Colors.black.opacity(Constants.BadgeDetail.backdropOpacity))
                 .ignoresSafeArea()
 
-            if isNew && isRevealed {
-                ConfettiView()
-                    .ignoresSafeArea()
-            }
-
             VStack(spacing: Constants.BadgeDetail.spacing) {
                 if isNew {
                     Text("NEW BADGE UNLOCKED")
@@ -59,6 +55,7 @@ struct BadgeDetailView: View {
 
                 art
                     .gesture(tiltGesture)
+                    .celebrationConfetti(trigger: $confettiTrigger)
                 text
             }
             .padding(.horizontal, Constants.BadgeDetail.horizontalPadding)
@@ -156,6 +153,9 @@ struct BadgeDetailView: View {
         Haptics.shared.play(isEarned ? .heavy : .light)
         withAnimation(Constants.BadgeDetail.revealAnimation) {
             isRevealed = true
+        }
+        if isNew {
+            confettiTrigger += 1
         }
         withAnimation(Constants.BadgeDetail.textAnimation) {
             showsText = true

@@ -73,6 +73,7 @@
 		2E15F4E02B39143700414BEC /* Gym.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E15F4DF2B39143700414BEC /* Gym.swift */; };
 		2E15F4E22B3917B200414BEC /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E15F4E12B3917B200414BEC /* Status.swift */; };
 		2E15F4E62B391E5300414BEC /* Array+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E15F4E52B391E5300414BEC /* Array+Extension.swift */; };
+		AE760ABAD5BD4466A0F9BBEF /* View+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C486A80B9E64622B2338C4D /* View+Extension.swift */; };
 		2E15F4EE2B39255B00414BEC /* UpliftTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E15F4ED2B39255B00414BEC /* UpliftTests.swift */; };
 		2E15F4F92B3950F800414BEC /* Date+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E15F4F82B3950F800414BEC /* Date+Extension.swift */; };
 		2E15F4FB2B39573C00414BEC /* Double+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E15F4FA2B39573C00414BEC /* Double+Extension.swift */; };
@@ -90,7 +91,6 @@
 		2E2932C62BA2B9B5008445CE /* UpliftAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 2E2932C52BA2B9B5008445CE /* UpliftAPI */; };
 		2E3838412BB7536700AE15DC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2E3838402BB7536700AE15DC /* PrivacyInfo.xcprivacy */; };
 		2E39D8162B3B3AD600AD238B /* ScaleButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E39D8152B3B3AD600AD238B /* ScaleButtonStyle.swift */; };
-		C1B74A0D10114CEB8D118227 /* ConfettiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 917610958C3B442C896646B2 /* ConfettiView.swift */; };
 		1CC28638AA3C442CBFD537A0 /* HolographicModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04E46F95AB684EE8AA0D1EB1 /* HolographicModifier.swift */; };
 		C066B2EE3070F10100AA0001 /* FadeInOnAppearModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = C066B2EC3070F10000AA0001 /* FadeInOnAppearModifier.swift */; };
 		C066B2E63070D10100AA0001 /* HideOnRemovalModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = C066B2E43070D10000AA0001 /* HideOnRemovalModifier.swift */; };
@@ -328,6 +328,7 @@
 		2E15F4DF2B39143700414BEC /* Gym.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gym.swift; sourceTree = "<group>"; };
 		2E15F4E12B3917B200414BEC /* Status.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
 		2E15F4E52B391E5300414BEC /* Array+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Array+Extension.swift"; sourceTree = "<group>"; };
+		5C486A80B9E64622B2338C4D /* View+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Extension.swift"; sourceTree = "<group>"; };
 		2E15F4EB2B39255B00414BEC /* UpliftTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UpliftTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2E15F4ED2B39255B00414BEC /* UpliftTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpliftTests.swift; sourceTree = "<group>"; };
 		2E15F4F82B3950F800414BEC /* Date+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Date+Extension.swift"; sourceTree = "<group>"; };
@@ -344,7 +345,6 @@
 		2E2748CE2BCD4D1F0023882E /* MainViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewModel.swift; sourceTree = "<group>"; };
 		2E3838402BB7536700AE15DC /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		2E39D8152B3B3AD600AD238B /* ScaleButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScaleButtonStyle.swift; sourceTree = "<group>"; };
-		917610958C3B442C896646B2 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
 		04E46F95AB684EE8AA0D1EB1 /* HolographicModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolographicModifier.swift; sourceTree = "<group>"; };
 		C066B2EC3070F10000AA0001 /* FadeInOnAppearModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FadeInOnAppearModifier.swift; sourceTree = "<group>"; };
 		C066B2E43070D10000AA0001 /* HideOnRemovalModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HideOnRemovalModifier.swift; sourceTree = "<group>"; };
@@ -720,6 +720,7 @@
 				26525EF03076E1B30003309F /* Set+Extension.swift */,
 				89EA50D22F90954C00B1A177 /* UIImage+Extension.swift */,
 				2E15F4E52B391E5300414BEC /* Array+Extension.swift */,
+				5C486A80B9E64622B2338C4D /* View+Extension.swift */,
 				2E15F4F82B3950F800414BEC /* Date+Extension.swift */,
 				2E15F4FA2B39573C00414BEC /* Double+Extension.swift */,
 				2E39D81D2B3B610200AD238B /* UINavigationController+Extension.swift */,
@@ -802,7 +803,6 @@
 				C066B2EC3070F10000AA0001 /* FadeInOnAppearModifier.swift */,
 				C066B2E43070D10000AA0001 /* HideOnRemovalModifier.swift */,
 				2E39D8152B3B3AD600AD238B /* ScaleButtonStyle.swift */,
-				917610958C3B442C896646B2 /* ConfettiView.swift */,
 				04E46F95AB684EE8AA0D1EB1 /* HolographicModifier.swift */,
 				2E6785BD2B3A513000DD3ADA /* SemiCircleShape.swift */,
 				D4A3F2E17E8D4091A2C34567 /* PushedScreenModifier.swift */,
@@ -1243,7 +1243,6 @@
 				2E15F4FB2B39573C00414BEC /* Double+Extension.swift in Sources */,
 				29055F802E7E3E6E00E9A730 /* UnsavedChangesModal.swift in Sources */,
 				2E39D8162B3B3AD600AD238B /* ScaleButtonStyle.swift in Sources */,
-				C1B74A0D10114CEB8D118227 /* ConfettiView.swift in Sources */,
 				1CC28638AA3C442CBFD537A0 /* HolographicModifier.swift in Sources */,
 				C066B2E63070D10100AA0001 /* HideOnRemovalModifier.swift in Sources */,
 				C066B2EE3070F10100AA0001 /* FadeInOnAppearModifier.swift in Sources */,
@@ -1333,6 +1332,7 @@
 				26525EF33076ED8E0003309F /* RangeSlider.swift in Sources */,
 				2ED53DCF2B3E06DC00FBDEAB /* Logger.swift in Sources */,
 				2E15F4E62B391E5300414BEC /* Array+Extension.swift in Sources */,
+				AE760ABAD5BD4466A0F9BBEF /* View+Extension.swift in Sources */,
 				895BDA012F58CBD60086BA81 /* TriangleTwoSideBorder.swift in Sources */,
 				2E45B2472B4F643500FB83B7 /* AnalyticsManager.swift in Sources */,
 				63A7ABCF2B8C119A008D58FB /* Equipment.swift in Sources */,
