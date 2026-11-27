@@ -13,6 +13,7 @@
 		D5AACF44930B4E5C81D49922 /* FriendProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 676F7EED7BBC42F599736C88 /* FriendProfileView.swift */; };
 		0EF9F4FC70854DA79FB6F9D6 /* FriendsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 125B2CD5C5B445FE9C52CED5 /* FriendsTests.swift */; };
 		FC12817C8CB04538A5371D1C /* BadgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70CE5B24D78542528190C9A0 /* BadgeTests.swift */; };
+		5DF08DD48AC04B0C99FA9879 /* PersonalRecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB38DE607A54698B9C47743 /* PersonalRecordTests.swift */; };
 		308AFEFA6CC641CA87D9C4C1 /* AchievementsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22CA3273984B4EF9B3300044 /* AchievementsTests.swift */; };
 		B5CCA989A9784ECEA7175562 /* FriendsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3BC51F807984FD18DFA83DA /* FriendsView.swift */; };
 		5AA43B5D54FB4CF194D927FA /* FriendsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC158937A46240E786D1F9AC /* FriendsViewModel.swift */; };
@@ -274,6 +275,7 @@
 		676F7EED7BBC42F599736C88 /* FriendProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FriendProfileView.swift; sourceTree = "<group>"; };
 		125B2CD5C5B445FE9C52CED5 /* FriendsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FriendsTests.swift; sourceTree = "<group>"; };
 		70CE5B24D78542528190C9A0 /* BadgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeTests.swift; sourceTree = "<group>"; };
+		BBB38DE607A54698B9C47743 /* PersonalRecordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalRecordTests.swift; sourceTree = "<group>"; };
 		22CA3273984B4EF9B3300044 /* AchievementsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementsTests.swift; sourceTree = "<group>"; };
 		D3BC51F807984FD18DFA83DA /* FriendsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FriendsView.swift; sourceTree = "<group>"; };
 		EC158937A46240E786D1F9AC /* FriendsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FriendsViewModel.swift; sourceTree = "<group>"; };
@@ -762,6 +764,7 @@
 				5293F759308FE40100843882 /* WorkoutReminderTests.swift */,
 				125B2CD5C5B445FE9C52CED5 /* FriendsTests.swift */,
 				70CE5B24D78542528190C9A0 /* BadgeTests.swift */,
+				BBB38DE607A54698B9C47743 /* PersonalRecordTests.swift */,
 				22CA3273984B4EF9B3300044 /* AchievementsTests.swift */,
 				C066B2F03071010000AA0001 /* WorkoutInProgressTests.swift */,
 				C066B2C730607842006613E2 /* GymProximityRulesTests.swift */,
@@ -1224,6 +1227,7 @@
 				5293F75A308FE40500843882 /* WorkoutReminderTests.swift in Sources */,
 				0EF9F4FC70854DA79FB6F9D6 /* FriendsTests.swift in Sources */,
 				FC12817C8CB04538A5371D1C /* BadgeTests.swift in Sources */,
+				5DF08DD48AC04B0C99FA9879 /* PersonalRecordTests.swift in Sources */,
 				308AFEFA6CC641CA87D9C4C1 /* AchievementsTests.swift in Sources */,
 				2E15F4EE2B39255B00414BEC /* UpliftTests.swift in Sources */,
 				C066B2C830607844006613E2 /* GymProximityRulesTests.swift in Sources */,
