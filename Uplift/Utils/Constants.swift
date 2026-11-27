@@ -283,6 +283,9 @@ struct Constants {
         // Badges
         static let badgeEarnedDates = "badgeEarnedDates"
         static let seenBadges = "seenBadges"
+
+        // Personal Records
+        static let personalRecords = "personalRecords"
     }
 
     /// Constants used for the workout live activity
@@ -648,5 +651,6 @@ struct Constants {
         static let onePlate: Double = 135
         static let twoPlates: Double = 225
         static let threePlates: Double = 315
+        static let maxWeight: Double = 2000
     }
 }
