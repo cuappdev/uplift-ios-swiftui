@@ -16,7 +16,7 @@ struct MainView: View {
     @StateObject private var profileViewModel = ProfileView.ViewModel() // NOTE: We only need to drill this to few screens so using @StateObject & @ObservedObject pattern
     @StateObject private var homeViewModel = HomeView.ViewModel() // NOTE: We only need to drill this to few screens so using @StateObject & @ObservedObject pattern
     @State private var selectedTab: Screen = .home
-    @StateObject private var workoutViewModel = WorkoutInProgressView.ViewModel()
+    @ObservedObject var workoutViewModel: WorkoutInProgressView.ViewModel
     @Namespace private var workoutNamespace
     @StateObject var tabBarProp = TabBarProperty()
 
@@ -74,22 +74,6 @@ struct MainView: View {
         .animation(Constants.WorkoutInProgress.expandAnimation, value: workoutViewModel.isExpanded)
         .showModal($workoutViewModel.showsQuickStart) {
             QuickStartWorkoutModal(onStart: startQuickStart, onDismiss: dismissQuickStart)
-        }
-        .sheet(
-            isPresented: Binding(
-                get: { workoutViewModel.finishedWorkout != nil },
-                set: { if !$0 { workoutViewModel.clearFinishedWorkout() } }
-            )
-        ) {
-            if let finished = workoutViewModel.finishedWorkout {
-                WorkoutSummaryView(
-                    summary: WorkoutSummary(
-                        activeWorkout: finished.workout,
-                        endDate: finished.endDate
-                    ),
-                    mode: .create
-                )
-            }
         }
         .onChange(of: viewModel.didClickSubmit) { didClickSubmit in
             if didClickSubmit {
@@ -250,5 +234,6 @@ final class TabBarProperty: ObservableObject {
 }
 
 #Preview {
-    MainView()
+    MainView(workoutViewModel: WorkoutInProgressView.ViewModel())
+        .environmentObject(MainView.ViewModel())
 }
