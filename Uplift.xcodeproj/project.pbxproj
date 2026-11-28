@@ -135,6 +135,7 @@
 		52B05850308BA3E00011E20D /* WorkoutRemindersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B0584F308BA3DB0011E20D /* WorkoutRemindersView.swift */; };
 		52D07DE5308BB8340003A5F0 /* WorkoutReminderCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D07DE4308BB82F0003A5F0 /* WorkoutReminderCardView.swift */; };
 		52DAF33E30A5316F00F67DB0 /* WorkoutSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52DAF33D30A5316D00F67DB0 /* WorkoutSummary.swift */; };
+		C066B30030B5000100AA0001 /* WorkoutMuscleGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C066B30030B5000000AA0001 /* WorkoutMuscleGroup.swift */; };
 		63001AD62CC9ACFF0082AFFA /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63001AD52CC9ACFF0082AFFA /* LoginViewModel.swift */; };
 		63001AD82CC9AD970082AFFA /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 63001AD72CC9AD970082AFFA /* GoogleSignIn */; };
 		63001ADA2CC9AD980082AFFA /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 63001AD92CC9AD970082AFFA /* GoogleSignInSwift */; };
@@ -371,6 +372,7 @@
 		52B0584F308BA3DB0011E20D /* WorkoutRemindersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutRemindersView.swift; sourceTree = "<group>"; };
 		52D07DE4308BB82F0003A5F0 /* WorkoutReminderCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutReminderCardView.swift; sourceTree = "<group>"; };
 		52DAF33D30A5316D00F67DB0 /* WorkoutSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSummary.swift; sourceTree = "<group>"; };
+		C066B30030B5000000AA0001 /* WorkoutMuscleGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutMuscleGroup.swift; sourceTree = "<group>"; };
 		63001AD52CC9ACFF0082AFFA /* LoginViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoginViewModel.swift; sourceTree = "<group>"; };
 		6329A4452C964D0800D30A2F /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
 		6329A4472CA0F89D00D30A2F /* CreateProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateProfileView.swift; sourceTree = "<group>"; };
@@ -523,6 +525,7 @@
 			isa = PBXGroup;
 			children = (
 				52DAF33D30A5316D00F67DB0 /* WorkoutSummary.swift */,
+				C066B30030B5000000AA0001 /* WorkoutMuscleGroup.swift */,
 				26525EEC3076DBBA0003309F /* ClassFilter.swift */,
 				52B0584D3089787D0011E20D /* WorkoutReminder.swift */,
 				6985561442924666BE123D4F /* Friendship.swift */,
@@ -1308,6 +1311,7 @@
 				C066B2DC3070B10300AA0001 /* WorkoutInProgressView.swift in Sources */,
 				C066B2E03070C10100AA0001 /* MinimizedWorkoutBar.swift in Sources */,
 				52DAF33E30A5316F00F67DB0 /* WorkoutSummary.swift in Sources */,
+				C066B30030B5000100AA0001 /* WorkoutMuscleGroup.swift in Sources */,
 				89E833432F4FB26A0080AC46 /* WorkoutHistoryViewModel.swift in Sources */,
 				2639EBF730802DBC0068F280 /* ToggleSelectionRow.swift in Sources */,
 				892478202CCCB9DF0086F335 /* ReportViewModel.swift in Sources */,

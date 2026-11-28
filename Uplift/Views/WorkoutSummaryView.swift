@@ -301,7 +301,7 @@ struct WorkoutSummaryView: View {
                 .foregroundStyle(Constants.Colors.gray04)
 
             Slider(
-                value: $viewModel.satisfaction,
+                value: $viewModel.sliderRating,
                 in: 0...5,
                 step: 1
             )

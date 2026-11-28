@@ -20,8 +20,13 @@ extension WorkoutSummaryView {
         @Published var isEditing: Bool
         @Published var title: String
         @Published var description: String
-        @Published var muscleGroups: [String]
-        @Published var satisfaction: Double
+        @Published var muscleGroups: [WorkoutMuscleGroup]
+        @Published var rating: Int
+
+        var sliderRating: Double {
+            get { Double(rating) }
+            set { rating = Int(newValue) }
+        }
 
         let summary: WorkoutSummary
         let mode: Mode
@@ -34,7 +39,7 @@ extension WorkoutSummaryView {
             self.title = summary.title
             self.description = summary.description
             self.muscleGroups = summary.muscleGroups
-            self.satisfaction = summary.satisfaction
+            self.rating = summary.rating
         }
 
         func makeWorkoutSummary() -> WorkoutSummary {
@@ -42,7 +47,7 @@ extension WorkoutSummaryView {
             updatedSummary.title = title
             updatedSummary.description = description
             updatedSummary.muscleGroups = muscleGroups
-            updatedSummary.satisfaction = satisfaction
+            updatedSummary.rating = rating
 
             return updatedSummary
         }
