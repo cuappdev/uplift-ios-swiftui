@@ -648,6 +648,23 @@ struct Constants {
     }
 
     enum PersonalRecords {
+        static let chipCornerRadius: CGFloat = 8
+        static let chipHorizontalPadding: CGFloat = 12
+        static let chipSpacing: CGFloat = 8
+        static let chipVerticalPadding: CGFloat = 8
+        static let editorSpacing: CGFloat = 24
+        static let fieldBorderWidth: CGFloat = 1
+        static let fieldSpacing: CGFloat = 12
+        static let headerPadding: CGFloat = 16
+        static let repsWidth: CGFloat = 48
+        static let saveShadowOpacity = 0.15
+        static let saveShadowRadius: CGFloat = 4
+        static let saveShadowY: CGFloat = 2
+        static let saveVerticalPadding: CGFloat = 14
+        static let saveWidth: CGFloat = 208
+        static let stepSize: CGFloat = 36
+        static let suggestedLifts = ["Bench Press", "Squat", "Deadlift", "Overhead Press", "Pull Up"]
+
         static let onePlate: Double = 135
         static let twoPlates: Double = 225
         static let threePlates: Double = 315
