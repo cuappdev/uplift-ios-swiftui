@@ -162,6 +162,7 @@ struct Constants {
         static let logoWhite = Image("logo_white")
         static let parking = Image("parking")
         static let pool = Image("pool")
+        static let prSeal = Image("pr_seal")
         static let reportLogo = Image("report_logo")
         static let replay = Image("replay")
         static let shoulder = Image("shoulder")
@@ -653,10 +654,14 @@ struct Constants {
         static let chipSpacing: CGFloat = 8
         static let chipVerticalPadding: CGFloat = 8
         static let editorSpacing: CGFloat = 24
+        static let emptyIconSize: CGFloat = 40
+        static let emptySpacing: CGFloat = 12
         static let fieldBorderWidth: CGFloat = 1
         static let fieldSpacing: CGFloat = 12
         static let headerPadding: CGFloat = 16
         static let repsWidth: CGFloat = 48
+        static let rowIconSize: CGFloat = 36
+        static let rowPadding: CGFloat = 8
         static let saveShadowOpacity = 0.15
         static let saveShadowRadius: CGFloat = 4
         static let saveShadowY: CGFloat = 2
