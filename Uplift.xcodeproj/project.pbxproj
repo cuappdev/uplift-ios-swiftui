@@ -126,7 +126,6 @@
 		2EE5F3E22B12EDB6008E0299 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 2EE5F3E12B12EDB6008E0299 /* Apollo */; };
 		2EE5F3E42B12EDB6008E0299 /* ApolloAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 2EE5F3E32B12EDB6008E0299 /* ApolloAPI */; };
 		2EF1A2582B129EEB007A299F /* Network.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EF1A2572B129EEB007A299F /* Network.swift */; };
-		521C70743092AF2700FC2812 /* SaveButtonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521C70733092AF2400FC2812 /* SaveButtonView.swift */; };
 		5267E83630AE5B22002220B1 /* WorkoutSummaryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5267E83530AE5B1B002220B1 /* WorkoutSummaryViewModel.swift */; };
 		528B032F3092AC96005D2321 /* WorkoutSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 528B032E3092AC8E005D2321 /* WorkoutSummaryView.swift */; };
 		5293F75A308FE40500843882 /* WorkoutReminderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5293F759308FE40100843882 /* WorkoutReminderTests.swift */; };
@@ -363,7 +362,6 @@
 		2EE0C7CA2B12D6EE000D3BF6 /* Gym.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = Gym.graphql; sourceTree = "<group>"; };
 		2EE5F3C72B12E094008E0299 /* ApolloClientProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApolloClientProtocol.swift; sourceTree = "<group>"; };
 		2EF1A2572B129EEB007A299F /* Network.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Network.swift; sourceTree = "<group>"; };
-		521C70733092AF2400FC2812 /* SaveButtonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaveButtonView.swift; sourceTree = "<group>"; };
 		5267E83530AE5B1B002220B1 /* WorkoutSummaryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSummaryViewModel.swift; sourceTree = "<group>"; };
 		528B032E3092AC8E005D2321 /* WorkoutSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSummaryView.swift; sourceTree = "<group>"; };
 		5293F759308FE40100843882 /* WorkoutReminderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutReminderTests.swift; sourceTree = "<group>"; };
@@ -735,7 +733,6 @@
 		2E15F50A2B3A0AF700414BEC /* Supporting */ = {
 			isa = PBXGroup;
 			children = (
-				521C70733092AF2400FC2812 /* SaveButtonView.swift */,
 				2639EBFA308030F90068F280 /* CheckboxDropdown.swift */,
 				2639EBF630802D9C0068F280 /* ToggleSelectionRow.swift */,
 				26525EF23076ED800003309F /* RangeSlider.swift */,
@@ -1237,7 +1234,6 @@
 				2E15F50C2B3A0B2100414BEC /* CapacityCircleView.swift in Sources */,
 				2E090EC52B12EF2600BAE982 /* Publishers.swift in Sources */,
 				52A30D3C3053B9B8002AE86C /* SignInViewModel.swift in Sources */,
-				521C70743092AF2700FC2812 /* SaveButtonView.swift in Sources */,
 				C07CFEB42F6B5478005830D3 /* SettingsView.swift in Sources */,
 				135EEBAA2EC7E60B0051AD5B /* WorkoutCheckInViewModel.swift in Sources */,
 				5AA43B5D54FB4CF194D927FA /* FriendsViewModel.swift in Sources */,

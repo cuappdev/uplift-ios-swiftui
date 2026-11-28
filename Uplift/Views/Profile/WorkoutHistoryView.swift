@@ -371,18 +371,3 @@ enum WorkoutHistoryTab {
     case calendar
     case list
 }
-
-#Preview {
-    WorkoutSummaryView(
-        summary: WorkoutSummary(
-            activeWorkout: ActiveWorkout(
-                gymName: "Helen Newman Hall",
-                closeTime: nil,
-                workoutId: nil,
-                startDate: Date().addingTimeInterval(-2715)
-            ),
-            endDate: .now
-        ),
-        mode: .create
-    )
-}
