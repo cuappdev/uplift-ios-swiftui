@@ -28,24 +28,17 @@ final class WorkoutActivityManager: WorkoutActivityManaging {
     func start(_ workout: ActiveWorkout) {
         guard #available(iOS 16.2, *), ActivityAuthorizationInfo().areActivitiesEnabled else { return }
 
-        for activity in Activity<WorkoutActivityAttributes>.activities {
-            Task {
-                await activity.end(nil, dismissalPolicy: .immediate)
-            }
+        let activities = Activity<WorkoutActivityAttributes>.activities
+        guard !activities.isEmpty else {
+            Self.request(workout)
+            return
         }
 
-        do {
-            _ = try Activity.request(
-                attributes: WorkoutActivityAttributes(
-                    endDate: workout.autoEndDate,
-                    gymName: workout.gymName,
-                    startDate: workout.startDate
-                ),
-                content: ActivityContent(state: .init(), staleDate: workout.autoEndDate),
-                pushType: nil
-            )
-        } catch {
-            Logger.services.error("Error in WorkoutActivityManager.start: \(error.localizedDescription)")
+        Task {
+            for activity in activities {
+                await activity.end(nil, dismissalPolicy: .immediate)
+            }
+            Self.request(workout)
         }
     }
 
@@ -70,6 +63,25 @@ final class WorkoutActivityManager: WorkoutActivityManaging {
             Task {
                 await activity.end(nil, dismissalPolicy: .immediate)
             }
+        }
+    }
+
+    // MARK: - Helpers
+
+    @available(iOS 16.2, *)
+    private static func request(_ workout: ActiveWorkout) {
+        do {
+            _ = try Activity.request(
+                attributes: WorkoutActivityAttributes(
+                    endDate: workout.autoEndDate,
+                    gymName: workout.gymName,
+                    startDate: workout.startDate
+                ),
+                content: ActivityContent(state: .init(), staleDate: workout.autoEndDate),
+                pushType: nil
+            )
+        } catch {
+            Logger.services.error("Error in WorkoutActivityManager.start: \(error.localizedDescription)")
         }
     }
 
