@@ -75,6 +75,22 @@ struct MainView: View {
         .showModal($workoutViewModel.showsQuickStart) {
             QuickStartWorkoutModal(onStart: startQuickStart, onDismiss: dismissQuickStart)
         }
+        .sheet(
+            isPresented: Binding(
+                get: { workoutViewModel.finishedWorkout != nil },
+                set: { if !$0 { workoutViewModel.clearFinishedWorkout() } }
+            )
+        ) {
+            if let finished = workoutViewModel.finishedWorkout {
+                WorkoutSummaryView(
+                    summary: WorkoutSummary(
+                        activeWorkout: finished.workout,
+                        endDate: finished.endDate
+                    ),
+                    mode: .create
+                )
+            }
+        }
         .onChange(of: viewModel.didClickSubmit) { didClickSubmit in
             if didClickSubmit {
                 viewModel.enterGiveaway()

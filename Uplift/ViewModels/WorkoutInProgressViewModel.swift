@@ -21,6 +21,8 @@ extension WorkoutInProgressView {
             }
         }
 
+        @Published private(set) var finishedWorkout: FinishedWorkout?
+
         @Published private var expanded = false
         @Published var showsQuickStart = false
 
@@ -92,7 +94,16 @@ extension WorkoutInProgressView {
 
         @discardableResult
         func finish() -> ActiveWorkout? {
-            finish(at: now())
+            guard let workout = finish(at: now()) else {
+                return nil
+            }
+
+            finishedWorkout = FinishedWorkout(
+                workout: workout,
+                endDate: min(now(), workout.autoEndDate)
+            )
+
+            return workout
         }
 
         func finishIfExpired(at now: Date) {
@@ -109,6 +120,10 @@ extension WorkoutInProgressView {
             activeWorkout = nil
             expanded = false
             activityManager.cancel()
+        }
+
+        func clearFinishedWorkout() {
+            finishedWorkout = nil
         }
 
         var showsMinimizedBar: Bool {
