@@ -287,6 +287,7 @@ struct Constants {
 
         // Personal Records
         static let personalRecords = "personalRecords"
+        static let unreadablePersonalRecords = "unreadablePersonalRecords"
     }
 
     /// Constants used for the workout live activity

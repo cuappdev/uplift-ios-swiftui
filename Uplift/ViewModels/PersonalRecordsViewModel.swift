@@ -28,6 +28,10 @@ extension PersonalRecordsView {
             "\(Constants.UserDefaultsKeys.personalRecords).\(account)"
         }
 
+        private var unreadableKey: String {
+            "\(Constants.UserDefaultsKeys.unreadablePersonalRecords).\(account)"
+        }
+
         init(
             defaults: UserDefaults = .standard,
             account: String? = UserSessionManager.shared.netID,
@@ -122,6 +126,9 @@ extension PersonalRecordsView {
                 records = try JSONDecoder().decode([PersonalRecord].self, from: data)
             } catch {
                 Logger.data.error("Error in PersonalRecordsViewModel.load: \(error)")
+                // set the unreadable data aside so the next save doesn't overwrite it
+                defaults.set(data, forKey: unreadableKey)
+                defaults.removeObject(forKey: recordsKey)
             }
         }
 

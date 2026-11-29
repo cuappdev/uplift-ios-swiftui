@@ -81,6 +81,18 @@ struct PersonalRecordTests {
         #expect(PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123").records.count == 1)
     }
 
+    @MainActor @Test func keepsUnreadableRecordsInsteadOfOverwritingThem() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let unreadable = Data("not json".utf8)
+        defaults.set(unreadable, forKey: "\(Constants.UserDefaultsKeys.personalRecords).abc123")
+
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")
+        viewModel.log(lift: "Squat", weight: 225, reps: 5)
+
+        #expect(defaults.data(forKey: "\(Constants.UserDefaultsKeys.unreadablePersonalRecords).abc123") == unreadable)
+        #expect(PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123").records.count == 1)
+    }
+
     @MainActor @Test func describesProgressSinceFirstSet() throws {
         let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
         var day = 0.0
