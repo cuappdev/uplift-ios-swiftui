@@ -206,6 +206,7 @@
 		00D8B01E206B48DCB66E590C /* PersonalRecordCelebration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 256D997F3EE54DCA9118752D /* PersonalRecordCelebration.swift */; };
 		A9A486009E5D4D3893E2F842 /* PersonalRecordStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21EB8E11BB794F148A17D50B /* PersonalRecordStack.swift */; };
 		E7493F49C695440F890847F1 /* PersonalRecordEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 785ACE97495549A692F829C2 /* PersonalRecordEditor.swift */; };
+		B150A9AFFABDDE0EB5C073A0 /* LiftSearchList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3E3888AD522ED3B435F758 /* LiftSearchList.swift */; };
 		944319E46CA54E06922C7165 /* BadgeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464067922C4F457EB692C3A5 /* BadgeDetailView.swift */; };
 		3DAA719150EA4069896F25B9 /* BadgeShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE40C2AB66C4C09B698420A /* BadgeShareCard.swift */; };
 		B17F93D14B3542B3B7BCD97E /* BadgeGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5A088351D774DC8A8086433 /* BadgeGrid.swift */; };
@@ -471,6 +472,7 @@
 		256D997F3EE54DCA9118752D /* PersonalRecordCelebration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalRecordCelebration.swift; sourceTree = "<group>"; };
 		21EB8E11BB794F148A17D50B /* PersonalRecordStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalRecordStack.swift; sourceTree = "<group>"; };
 		785ACE97495549A692F829C2 /* PersonalRecordEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalRecordEditor.swift; sourceTree = "<group>"; };
+		6C3E3888AD522ED3B435F758 /* LiftSearchList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftSearchList.swift; sourceTree = "<group>"; };
 		464067922C4F457EB692C3A5 /* BadgeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeDetailView.swift; sourceTree = "<group>"; };
 		4DE40C2AB66C4C09B698420A /* BadgeShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeShareCard.swift; sourceTree = "<group>"; };
 		E5A088351D774DC8A8086433 /* BadgeGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeGrid.swift; sourceTree = "<group>"; };
@@ -988,6 +990,7 @@
 				256D997F3EE54DCA9118752D /* PersonalRecordCelebration.swift */,
 				21EB8E11BB794F148A17D50B /* PersonalRecordStack.swift */,
 				785ACE97495549A692F829C2 /* PersonalRecordEditor.swift */,
+				6C3E3888AD522ED3B435F758 /* LiftSearchList.swift */,
 				464067922C4F457EB692C3A5 /* BadgeDetailView.swift */,
 				4DE40C2AB66C4C09B698420A /* BadgeShareCard.swift */,
 				E5A088351D774DC8A8086433 /* BadgeGrid.swift */,
@@ -1339,6 +1342,7 @@
 				00D8B01E206B48DCB66E590C /* PersonalRecordCelebration.swift in Sources */,
 				A9A486009E5D4D3893E2F842 /* PersonalRecordStack.swift in Sources */,
 				E7493F49C695440F890847F1 /* PersonalRecordEditor.swift in Sources */,
+				B150A9AFFABDDE0EB5C073A0 /* LiftSearchList.swift in Sources */,
 				944319E46CA54E06922C7165 /* BadgeDetailView.swift in Sources */,
 				3DAA719150EA4069896F25B9 /* BadgeShareCard.swift in Sources */,
 				B17F93D14B3542B3B7BCD97E /* BadgeGrid.swift in Sources */,
