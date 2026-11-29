@@ -46,7 +46,9 @@ struct PersonalRecordEditor: View {
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: Constants.PersonalRecords.editorSpacing) {
                     liftSection
+
                     DividerLine()
+
                     weightSection
                     repsSection
                 }
@@ -185,11 +187,11 @@ struct PersonalRecordEditor: View {
     private func underlined<Content: View>(_ content: Content) -> some View {
         content
             .font(Constants.Fonts.f2Regular)
-            .padding(.bottom, 4)
+            .padding(.bottom, Constants.PersonalRecords.underlinePadding)
             .overlay(alignment: .bottom) {
                 Rectangle()
                     .fill(Constants.Colors.gray02)
-                    .frame(height: 1)
+                    .frame(height: Constants.PersonalRecords.fieldBorderWidth)
             }
     }
 

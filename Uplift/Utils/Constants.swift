@@ -705,6 +705,7 @@ struct Constants {
         static let saveWidth: CGFloat = 208
         static let stepSize: CGFloat = 36
         static let suggestedLifts = ["Bench Press", "Squat", "Deadlift", "Overhead Press", "Pull Up"]
+        static let underlinePadding: CGFloat = 4
 
         static let onePlate: Double = 135
         static let twoPlates: Double = 225
