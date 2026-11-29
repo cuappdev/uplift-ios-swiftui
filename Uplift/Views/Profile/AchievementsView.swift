@@ -45,6 +45,10 @@ struct AchievementsView: View {
 
             if recordsViewModel.records.isEmpty {
                 emptyRecordsCard
+            } else {
+                PersonalRecordStack(viewModel: recordsViewModel) { record in
+                    editorRequest = PersonalRecordEditor.Request(lift: record.lift)
+                }
             }
         }
         .fullScreenCover(item: $editorRequest) { request in

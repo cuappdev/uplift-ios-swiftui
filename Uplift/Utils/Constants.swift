@@ -659,14 +659,22 @@ struct Constants {
         static let cardShadowY: CGFloat = 4
         static let cardSize = CGSize(width: 229, height: 310)
         static let cardSpacing: CGFloat = 16
+        static let depthOffset: CGFloat = 36
+        static let depthScale: CGFloat = 0.04
+        static let dragMinimumDistance: CGFloat = 12
+        static let dragRotationDivisor: CGFloat = 25
+        static let dragVerticalDamping: CGFloat = 4
         static let flipAnimation = Animation.spring(response: 0.5, dampingFraction: 0.8)
         static let historySpacing: CGFloat = 12
         static let liftScale: CGFloat = 0.7
         static let sealIconRotation: Double = -45
         static let sealSize: CGFloat = 68
         static let subtitleOpacity = 0.75
+        static let swipeAnimation = Animation.spring(response: 0.45, dampingFraction: 0.75)
+        static let swipeThreshold: CGFloat = 90
         static let updateHorizontalPadding: CGFloat = 24
         static let updateVerticalPadding: CGFloat = 8
+        static let visibleCards = 3
 
         static let blackCard = [
             Color(red: 62 / 255, green: 62 / 255, blue: 62 / 255),
