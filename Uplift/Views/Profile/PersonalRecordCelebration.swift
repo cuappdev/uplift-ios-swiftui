@@ -98,6 +98,7 @@ extension View {
                     }
                 }
                 .transition(.opacity)
+                .accessibilityAddTraits(.isModal)
             }
         }
     }
