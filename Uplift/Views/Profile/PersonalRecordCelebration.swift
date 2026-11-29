@@ -86,3 +86,20 @@ struct PersonalRecordCelebration: View {
     }
 
 }
+
+extension View {
+
+    func personalRecordCelebration(_ viewModel: PersonalRecordsView.ViewModel, isShown: Bool = true) -> some View {
+        overlay {
+            if isShown, let record = viewModel.celebratedRecord {
+                PersonalRecordCelebration(record: record, viewModel: viewModel) {
+                    withAnimation(Constants.BadgeDetail.closeAnimation) {
+                        viewModel.dismissCelebration()
+                    }
+                }
+                .transition(.opacity)
+            }
+        }
+    }
+
+}

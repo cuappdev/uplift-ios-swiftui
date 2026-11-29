@@ -23,6 +23,7 @@ struct PersonalRecordsView: View {
             logButton
         }
         .pushedScreen(title: "My PRs")
+        .personalRecordCelebration(viewModel)
         .fullScreenCover(item: $editorRequest) { request in
             PersonalRecordEditor(viewModel: viewModel, lift: request.lift)
         }
