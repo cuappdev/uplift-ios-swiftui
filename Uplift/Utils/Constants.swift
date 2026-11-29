@@ -699,6 +699,7 @@ struct Constants {
         static let fieldBorderWidth: CGFloat = 1
         static let fieldSpacing: CGFloat = 12
         static let headerPadding: CGFloat = 16
+        static let maxNameLength = 40
         static let repsWidth: CGFloat = 48
         static let rowIconSize: CGFloat = 36
         static let rowPadding: CGFloat = 8

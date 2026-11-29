@@ -8,6 +8,7 @@
 
 import Foundation
 import OSLog
+import SwiftUI
 
 extension PersonalRecordsView {
 
@@ -46,13 +47,15 @@ extension PersonalRecordsView {
         // MARK: - Functions
 
         @discardableResult
-        func log(lift: String, weight: Double, reps: Int) -> Bool {
-            let name = lift.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !name.isEmpty, isValid(weight), reps > 0 else { return false }
+        func log(lift: String, weight: Double, reps: Int, muscleGroup: WorkoutMuscleGroup? = nil) -> Bool {
+            let name = displayName(for: lift)
+            guard !Lift.key(for: name).isEmpty, isValid(weight), reps > 0 else { return false }
 
-            let entry = PersonalRecord.Entry(date: now(), reps: reps, weight: weight)
-            var record = records.first { $0.lift.caseInsensitiveCompare(name) == .orderedSame }
-                ?? PersonalRecord(lift: name)
+            let date = now()
+            let entry = PersonalRecord.Entry(date: date, reps: reps, weight: weight)
+            var record = record(named: name) ?? newRecord(named: name, muscleGroup: muscleGroup)
+            // one set per lift per day, so logging again fixes today's set
+            record.entries.removeAll { Calendar.current.isDate($0.date, inSameDayAs: date) }
             let isNewRecord = !record.beats(entry)
 
             record.entries.append(entry)
@@ -103,12 +106,33 @@ extension PersonalRecordsView {
             )
         }
 
-        func weight(from text: String) -> Double? {
+        func record(named name: String) -> PersonalRecord? {
+            let key = Lift.key(for: name)
+            return records.first { Lift.key(for: $0.lift) == key }
+        }
+
+        func displayName(for lift: String) -> String {
+            let name = lift.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            return String(name.prefix(Constants.PersonalRecords.maxNameLength))
+        }
+
+        func isToday(_ entry: PersonalRecord.Entry) -> Bool {
+            Calendar.current.isDate(entry.date, inSameDayAs: now())
+        }
+
+        func icon(for muscleGroup: WorkoutMuscleGroup?) -> Image {
+            muscleGroup?.image ?? Constants.Images.dumbbellOutline
+        }
+
+        func number(from text: String) -> Double? {
             // the decimal pad types the region's separator, e.g. "135,5"
             let formatter = NumberFormatter()
             formatter.numberStyle = .decimal
-            let weight = formatter.number(from: text)?.doubleValue ?? Double(text)
-            return weight.flatMap { isValid($0) ? $0 : nil }
+            return formatter.number(from: text)?.doubleValue ?? Double(text)
+        }
+
+        func weight(from text: String) -> Double? {
+            number(from: text).flatMap { isValid($0) ? $0 : nil }
         }
 
         func canLog(lift: String, weightText: String) -> Bool {
@@ -130,7 +154,24 @@ extension PersonalRecordsView {
 
         func bestText(of record: PersonalRecord) -> String {
             guard let best = record.best else { return "No sets yet" }
-            return "\(best.weight.formatted()) lb / \(best.reps) rep\(best.reps == 1 ? "" : "s")"
+            return setText(of: best, lift: record.lift)
+        }
+
+        func subtitle(of record: PersonalRecord) -> String {
+            guard let muscleGroup = record.muscleGroup else { return bestText(of: record) }
+            return "\(muscleGroup.title) · \(bestText(of: record))"
+        }
+
+        func setText(of entry: PersonalRecord.Entry, lift: String) -> String {
+            "\(weightText(entry.weight, lift: lift)) / \(entry.reps) rep\(entry.reps == 1 ? "" : "s")"
+        }
+
+        func weightText(_ weight: Double, lift: String) -> String {
+            "\(weight.formatted()) \(unit(for: lift))"
+        }
+
+        func unit(for lift: String) -> String {
+            Lift.named(lift)?.isPerHand == true ? "lb each" : "lb"
         }
 
         func progressText(of record: PersonalRecord) -> String {
@@ -141,6 +182,13 @@ extension PersonalRecordsView {
             let gain = best.weight - first.weight
             let since = first.date.formatted(.dateTime.month(.abbreviated).day())
             return gain > 0 ? "+\(gain.formatted()) lb since \(since)" : "Holding strong since \(since)"
+        }
+
+        private func newRecord(named name: String, muscleGroup: WorkoutMuscleGroup?) -> PersonalRecord {
+            guard let lift = Lift.named(name) else {
+                return PersonalRecord(lift: name, muscleGroup: muscleGroup)
+            }
+            return PersonalRecord(lift: lift.name, muscleGroup: lift.muscleGroup)
         }
 
         private func isValid(_ weight: Double) -> Bool {
