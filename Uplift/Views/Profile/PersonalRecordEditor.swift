@@ -168,11 +168,7 @@ struct PersonalRecordEditor: View {
                 .padding(.vertical, Constants.PersonalRecords.saveVerticalPadding)
                 .background(canSave ? Constants.Colors.yellow : Constants.Colors.gray01)
                 .clipShape(Capsule())
-                .shadow(
-                    color: Constants.Colors.black.opacity(Constants.PersonalRecords.saveShadowOpacity),
-                    radius: Constants.PersonalRecords.saveShadowRadius,
-                    y: Constants.PersonalRecords.saveShadowY
-                )
+                .upliftShadow(Constants.Shadows.smallLight)
         }
         .disabled(!canSave)
         .padding(.bottom, Constants.PersonalRecords.editorSpacing)

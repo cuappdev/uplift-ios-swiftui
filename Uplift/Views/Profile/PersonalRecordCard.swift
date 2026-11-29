@@ -147,11 +147,7 @@ struct PersonalRecordCard: View {
                         lineWidth: Constants.PersonalRecords.borderWidth
                     )
             )
-            .shadow(
-                color: Constants.Colors.black.opacity(Constants.PersonalRecords.cardShadowOpacity),
-                radius: Constants.PersonalRecords.cardShadowRadius,
-                y: Constants.PersonalRecords.cardShadowY
-            )
+            .upliftShadow(Constants.Shadows.mediumDark)
     }
 
     private var fillColors: [Color] {

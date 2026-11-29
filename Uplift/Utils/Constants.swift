@@ -654,9 +654,6 @@ struct Constants {
         static let borderWidth: CGFloat = 1.5
         static let cardCornerRadius: CGFloat = 22
         static let cardPadding: CGFloat = 20
-        static let cardShadowOpacity = 0.25
-        static let cardShadowRadius: CGFloat = 8
-        static let cardShadowY: CGFloat = 4
         static let cardSize = CGSize(width: 229, height: 310)
         static let cardSpacing: CGFloat = 16
         static let depthOffset: CGFloat = 36
@@ -704,9 +701,6 @@ struct Constants {
         static let repsWidth: CGFloat = 48
         static let rowIconSize: CGFloat = 36
         static let rowPadding: CGFloat = 8
-        static let saveShadowOpacity = 0.15
-        static let saveShadowRadius: CGFloat = 4
-        static let saveShadowY: CGFloat = 2
         static let saveVerticalPadding: CGFloat = 14
         static let saveWidth: CGFloat = 208
         static let stepSize: CGFloat = 36
