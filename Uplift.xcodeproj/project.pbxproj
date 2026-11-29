@@ -25,6 +25,8 @@
 		BF7DA0503A7048FE97271705 /* FriendProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19B3BFF1BF0D4BE49E558645 /* FriendProfile.swift */; };
 		ECA00988FF3F4706A7B59A31 /* Badge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53B84D9EB0FC470BB2EB5D0F /* Badge.swift */; };
 		8C30CC155E6145B4972020E1 /* PersonalRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A4B708C251D49149629FE06 /* PersonalRecord.swift */; };
+		56927BEA8652F7B8020D3002 /* Lift.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C43F0F8825A9040599476AC /* Lift.swift */; };
+		C066B30030B5000100AA0001 /* WorkoutMuscleGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C066B30030B5000000AA0001 /* WorkoutMuscleGroup.swift */; };
 		32AF507E68574D7F9EF7D9FD /* BadgeStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 247475FFCBBF40B4AFC69D34 /* BadgeStats.swift */; };
 		7165B3F8B5154203A8A099A5 /* Friend.graphql in Resources */ = {isa = PBXBuildFile; fileRef = 766E3E5C7AC2403B987CE9A9 /* Friend.graphql */; };
 		13446DEF2ECDFA4F00EED573 /* ConfettiSwiftUI in Frameworks */ = {isa = PBXBuildFile; productRef = 13446DEE2ECDFA4F00EED573 /* ConfettiSwiftUI */; };
@@ -293,6 +295,8 @@
 		19B3BFF1BF0D4BE49E558645 /* FriendProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FriendProfile.swift; sourceTree = "<group>"; };
 		53B84D9EB0FC470BB2EB5D0F /* Badge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Badge.swift; sourceTree = "<group>"; };
 		3A4B708C251D49149629FE06 /* PersonalRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalRecord.swift; sourceTree = "<group>"; };
+		6C43F0F8825A9040599476AC /* Lift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lift.swift; sourceTree = "<group>"; };
+		C066B30030B5000000AA0001 /* WorkoutMuscleGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutMuscleGroup.swift; sourceTree = "<group>"; };
 		247475FFCBBF40B4AFC69D34 /* BadgeStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BadgeStats.swift; sourceTree = "<group>"; };
 		766E3E5C7AC2403B987CE9A9 /* Friend.graphql */ = {isa = PBXFileReference; lastKnownFileType = text; path = Friend.graphql; sourceTree = "<group>"; };
 		135EEBA92EC7E5F70051AD5B /* WorkoutCheckInViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutCheckInViewModel.swift; sourceTree = "<group>"; };
@@ -576,6 +580,8 @@
 				19B3BFF1BF0D4BE49E558645 /* FriendProfile.swift */,
 				53B84D9EB0FC470BB2EB5D0F /* Badge.swift */,
 				3A4B708C251D49149629FE06 /* PersonalRecord.swift */,
+				6C43F0F8825A9040599476AC /* Lift.swift */,
+				C066B30030B5000000AA0001 /* WorkoutMuscleGroup.swift */,
 				247475FFCBBF40B4AFC69D34 /* BadgeStats.swift */,
 				C066B2C3305D6FEB006613E2 /* GymSnapshot.swift */,
 				C32427F5119D41B983271675 /* WorkoutActivityAttributes.swift */,
@@ -1353,6 +1359,8 @@
 				BF7DA0503A7048FE97271705 /* FriendProfile.swift in Sources */,
 				ECA00988FF3F4706A7B59A31 /* Badge.swift in Sources */,
 				8C30CC155E6145B4972020E1 /* PersonalRecord.swift in Sources */,
+				56927BEA8652F7B8020D3002 /* Lift.swift in Sources */,
+				C066B30030B5000100AA0001 /* WorkoutMuscleGroup.swift in Sources */,
 				32AF507E68574D7F9EF7D9FD /* BadgeStats.swift in Sources */,
 				2E3D6C202B1285D200B51BB2 /* UpliftEnvironment.swift in Sources */,
 				89EA50D32F90955800B1A177 /* UIImage+Extension.swift in Sources */,
