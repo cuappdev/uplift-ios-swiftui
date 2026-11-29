@@ -705,6 +705,7 @@ struct Constants {
         static let rowPadding: CGFloat = 8
         static let saveVerticalPadding: CGFloat = 14
         static let saveWidth: CGFloat = 208
+        static let shorthands = ["bb": "barbell", "db": "dumbbell"]
         static let stepSize: CGFloat = 36
         static let suggestedLifts = ["Bench Press", "Squat", "Deadlift", "Overhead Press", "Pull Up"]
         static let underlinePadding: CGFloat = 4
