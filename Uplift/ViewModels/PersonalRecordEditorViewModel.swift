@@ -26,6 +26,15 @@ extension PersonalRecordEditor {
             case searching
         }
 
+        enum Preview: Equatable {
+            case belowRecord(last: PersonalRecord.Entry, best: PersonalRecord.Entry)
+            case firstTime
+            case newRecord(best: PersonalRecord.Entry)
+            case overMax
+            case replacesToday(PersonalRecord.Entry)
+            case typo(over: Double)
+        }
+
         struct Row: Hashable, Identifiable {
             let detail: String
             let muscleGroup: WorkoutMuscleGroup?
@@ -160,7 +169,106 @@ extension PersonalRecordEditor {
             return nil
         }
 
+        // MARK: - Logging
+
+        var preview: Preview? {
+            guard case .chosen(let choice) = phase else { return nil }
+
+            let typed = records.number(from: weightText)
+            if let typed, typed > Constants.PersonalRecords.maxWeight { return .overMax }
+
+            let entries = records.record(named: choice.name)?.entries ?? []
+            let today = entries.first(where: records.isToday)
+            let earlier = PersonalRecord(lift: choice.name, entries: entries.filter { !records.isToday($0) })
+            guard let best = earlier.best, let last = earlier.history.last else {
+                return today.map(Preview.replacesToday) ?? .firstTime
+            }
+
+            if let typed, isTypo(typed, best: best.weight) {
+                return .typo(over: typed - best.weight)
+            }
+            if let weight = records.weight(from: weightText),
+               !earlier.beats(PersonalRecord.Entry(date: .now, reps: reps, weight: weight)) {
+                return .newRecord(best: best)
+            }
+            return today.map(Preview.replacesToday) ?? .belowRecord(last: last, best: best)
+        }
+
+        var canSave: Bool {
+            guard case .chosen = phase else { return false }
+            return records.weight(from: weightText) != nil && reps > 0
+        }
+
+        var saveTitle: String {
+            if case .newRecord = preview { return "Save PR" }
+            return "Save"
+        }
+
+        @discardableResult
+        func save() -> Bool {
+            guard case .chosen(let choice) = phase, let weight = records.weight(from: weightText) else { return false }
+
+            records.log(lift: choice.name, weight: weight, reps: reps, muscleGroup: choice.muscleGroup)
+            return true
+        }
+
+        func stepWeight(by steps: Int) {
+            let weight = (records.number(from: weightText) ?? 0) + Double(steps) * Constants.PersonalRecords.weightStep
+            let clamped = min(max(weight, 0), Constants.PersonalRecords.maxWeight)
+            weightText = clamped > 0 ? format(clamped) : ""
+        }
+
+        func stepReps(by steps: Int) {
+            reps = max(1, reps + steps)
+        }
+
         // MARK: - Helpers
+
+        func title(for preview: Preview) -> String {
+            switch preview {
+            case .belowRecord(let last, _):
+                return "Last time \(setText(last)) · \(last.date.formatted(.dateTime.month(.abbreviated).day()))"
+            case .firstTime:
+                return "First time logging this"
+            case .newRecord(let best):
+                return "New PR · \(gainText(over: best))"
+            case .overMax:
+                return "That's over \(Constants.PersonalRecords.maxWeight.formatted()) lb"
+            case .replacesToday(let entry):
+                return "Today \(setText(entry))"
+            case .typo(let over):
+                return "That's \(over.formatted()) lb over your PR"
+            }
+        }
+
+        func detail(for preview: Preview) -> String {
+            switch preview {
+            case .belowRecord(_, let best), .newRecord(let best):
+                return "Your PR is \(setText(best))"
+            case .firstTime:
+                return "It'll be your first PR."
+            case .overMax:
+                return "Check the weight to save"
+            case .replacesToday:
+                return "Saving replaces today's set"
+            case .typo:
+                return "Double check the weight before saving"
+            }
+        }
+
+        func isWarning(_ preview: Preview) -> Bool {
+            switch preview {
+            case .overMax, .typo:
+                return true
+            default:
+                return false
+            }
+        }
+
+        func isRecord(_ preview: Preview) -> Bool {
+            if case .newRecord = preview { return true }
+            return false
+        }
 
         func icon(for row: Row) -> Image {
             records.icon(for: row.muscleGroup)
@@ -176,6 +284,24 @@ extension PersonalRecordEditor {
 
         func unit(for choice: Choice) -> String {
             records.unit(for: choice.name)
+        }
+
+        private func isTypo(_ weight: Double, best: Double) -> Bool {
+            weight >= best * Constants.PersonalRecords.typoRatio
+                && weight >= best + Constants.PersonalRecords.typoMargin
+        }
+
+        private func gainText(over best: PersonalRecord.Entry) -> String {
+            let weight = records.weight(from: weightText) ?? 0
+            guard weight == best.weight else { return "+\((weight - best.weight).formatted()) lb" }
+
+            let gain = reps - best.reps
+            return "+\(gain) rep\(gain == 1 ? "" : "s")"
+        }
+
+        private func setText(_ entry: PersonalRecord.Entry) -> String {
+            guard case .chosen(let choice) = phase else { return "" }
+            return records.setText(of: entry, lift: choice.name)
         }
 
         private func row(for record: PersonalRecord) -> Row {

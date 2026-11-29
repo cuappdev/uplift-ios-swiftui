@@ -708,7 +708,10 @@ struct Constants {
         static let shorthands = ["bb": "barbell", "db": "dumbbell"]
         static let stepSize: CGFloat = 36
         static let suggestedLifts = ["Bench Press", "Squat", "Deadlift", "Overhead Press", "Pull Up"]
+        static let typoMargin: Double = 50
+        static let typoRatio: Double = 1.5
         static let underlinePadding: CGFloat = 4
+        static let weightStep: Double = 5
 
         static let onePlate: Double = 135
         static let twoPlates: Double = 225
