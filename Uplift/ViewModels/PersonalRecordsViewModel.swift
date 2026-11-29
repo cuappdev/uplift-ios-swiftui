@@ -75,6 +75,34 @@ extension PersonalRecordsView {
             celebratedRecord = nil
         }
 
+        func stackedRecords(from topIndex: Int) -> [PersonalRecord] {
+            guard !records.isEmpty else { return [] }
+
+            let start = topIndex % records.count
+            return Array((records[start...] + records[..<start]).prefix(Constants.PersonalRecords.visibleCards))
+        }
+
+        func isSwipe(_ translation: CGSize) -> Bool {
+            abs(translation.width) > abs(translation.height)
+        }
+
+        func showsNextCard(after translation: CGSize) -> Bool {
+            isSwipe(translation)
+                && abs(translation.width) > Constants.PersonalRecords.swipeThreshold
+                && records.count > 1
+        }
+
+        func cardOffset(for translation: CGSize) -> CGSize {
+            CGSize(width: translation.width, height: translation.height / Constants.PersonalRecords.dragVerticalDamping)
+        }
+
+        func cardTilt(for offset: CGSize) -> CGSize {
+            CGSize(
+                width: offset.width / Constants.Holographic.dragDistance,
+                height: offset.height / Constants.Holographic.dragDistance
+            )
+        }
+
         func weight(from text: String) -> Double? {
             // the decimal pad types the region's separator, e.g. "135,5"
             let formatter = NumberFormatter()

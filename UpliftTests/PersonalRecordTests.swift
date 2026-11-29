@@ -110,4 +110,27 @@ struct PersonalRecordTests {
         #expect(viewModel.progressText(of: record).hasPrefix("+40 lb since"))
     }
 
+    @MainActor @Test func rotatesTheCardStack() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults)
+        ["Squat", "Bench Press", "Deadlift", "Pull Up"].forEach { viewModel.log(lift: $0, weight: 135, reps: 5) }
+
+        #expect(viewModel.stackedRecords(from: 0).map(\.lift) == ["Pull Up", "Deadlift", "Bench Press"])
+        #expect(viewModel.stackedRecords(from: 5).map(\.lift) == ["Deadlift", "Bench Press", "Squat"])
+    }
+
+    @MainActor @Test func onlyLongSidewaysSwipesShowTheNextCard() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults)
+        let threshold = Constants.PersonalRecords.swipeThreshold
+        viewModel.log(lift: "Squat", weight: 135, reps: 5)
+
+        #expect(!viewModel.showsNextCard(after: CGSize(width: threshold + 1, height: 0)))
+
+        viewModel.log(lift: "Deadlift", weight: 135, reps: 5)
+        #expect(viewModel.showsNextCard(after: CGSize(width: -(threshold + 1), height: 10)))
+        #expect(!viewModel.showsNextCard(after: CGSize(width: threshold - 1, height: 0)))
+        #expect(!viewModel.showsNextCard(after: CGSize(width: threshold + 1, height: threshold + 2)))
+    }
+
 }
