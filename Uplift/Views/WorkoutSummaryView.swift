@@ -16,17 +16,13 @@ struct WorkoutSummaryView: View {
     @State private var isSlidingAway = false
     @StateObject private var viewModel: ViewModel
 
-    let namespace: Namespace.ID?
-    let onMinimize: (() -> Void)?
-    let onClose: (() -> Void)?
+    let presentation: Presentation
 
     // MARK: - Init
 
     init(summary: WorkoutSummary) {
         _viewModel = StateObject(wrappedValue: ViewModel(summary: summary))
-        self.namespace = nil
-        self.onMinimize = nil
-        self.onClose = nil
+        self.presentation = .pushed
     }
 
     init(
@@ -36,9 +32,12 @@ struct WorkoutSummaryView: View {
         onClose: @escaping () -> Void
     ) {
         _viewModel = StateObject(wrappedValue: viewModel)
-        self.namespace = namespace
-        self.onMinimize = onMinimize
-        self.onClose = onClose
+        self.presentation = .workoutCard(namespace: namespace, onMinimize: onMinimize, onClose: onClose)
+    }
+
+    private var namespace: Namespace.ID? {
+        guard case .workoutCard(let namespace, _, _) = presentation else { return nil }
+        return namespace
     }
 
     // MARK: - UI
@@ -157,6 +156,18 @@ struct WorkoutSummaryView: View {
         .clipShape(RoundedRectangle(cornerRadius: Constants.WorkoutSummary.bannerCornerRadius))
     }
 
+    private var infoSection: some View {
+        VStack(alignment: .leading, spacing: Constants.WorkoutSummary.infoSpacing) {
+            infoRow(label: "Location", value: viewModel.locationText)
+
+            if let durationText = viewModel.durationText {
+                infoRow(label: "Duration", value: durationText)
+            }
+
+            infoRow(label: "Date", value: viewModel.dateText)
+        }
+    }
+
     private var noDetails: some View {
         VStack(spacing: Constants.WorkoutSummary.noDetailsSpacing) {
             Constants.Images.startWorkout
@@ -205,18 +216,6 @@ struct WorkoutSummaryView: View {
             DividerLine()
 
             ratingStars(ratingText)
-        }
-    }
-
-    private var infoSection: some View {
-        VStack(alignment: .leading, spacing: Constants.WorkoutSummary.infoSpacing) {
-            infoRow(label: "Location", value: viewModel.locationText)
-
-            if let durationText = viewModel.durationText {
-                infoRow(label: "Duration", value: durationText)
-            }
-
-            infoRow(label: "Date", value: viewModel.dateText)
         }
     }
 
@@ -345,18 +344,20 @@ struct WorkoutSummaryView: View {
     }
 
     private func minimize() {
-        if let onMinimize {
+        switch presentation {
+        case .pushed:
+            dismiss()
+        case .workoutCard(_, let onMinimize, _):
             onMinimize()
-        } else {
-            close()
         }
     }
 
     private func close() {
-        if let onClose {
-            $isSlidingAway.slideAway(then: onClose)
-        } else {
+        switch presentation {
+        case .pushed:
             dismiss()
+        case .workoutCard(_, _, let onClose):
+            $isSlidingAway.slideAway(then: onClose)
         }
     }
 
@@ -443,18 +444,13 @@ struct WorkoutSummaryView: View {
 
 }
 
-#Preview {
-    WorkoutSummaryView(
-        summary: WorkoutSummary(
-            activeWorkout: ActiveWorkout(
-                gymName: "Helen Newman Hall",
-                closeTime: nil,
-                workoutId: nil,
-                startDate: Date.now.addingTimeInterval(-2715)
-            ),
-            endDate: Date.now
-        )
-    )
+extension WorkoutSummaryView {
+
+    enum Presentation {
+        case pushed
+        case workoutCard(namespace: Namespace.ID, onMinimize: () -> Void, onClose: () -> Void)
+    }
+
 }
 
 private extension View {
@@ -468,4 +464,18 @@ private extension View {
         }
     }
 
+}
+
+#Preview {
+    WorkoutSummaryView(
+        summary: WorkoutSummary(
+            activeWorkout: ActiveWorkout(
+                gymName: "Helen Newman Hall",
+                closeTime: nil,
+                workoutId: nil,
+                startDate: Date.now.addingTimeInterval(-2715)
+            ),
+            endDate: Date.now
+        )
+    )
 }
