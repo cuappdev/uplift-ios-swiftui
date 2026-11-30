@@ -57,6 +57,7 @@ struct WorkoutHistoryView: View {
         }
         .ignoresSafeArea(.all, edges: [.top, .bottom])
         .onAppear {
+            viewModel.loadSummaries()
             if let user = user, let userId = Int(user.id) {
                 viewModel.workouts = user.workoutHistory
                 // TODO: Remove after testing
@@ -199,8 +200,10 @@ struct WorkoutHistoryView: View {
             .zIndex(1)
 
             if viewModel.weekHasSelectedDay(week), let workout = viewModel.selectedWorkout {
-                selectedDayDropdown(workout: workout)
-                    .zIndex(0)
+                summaryLink(for: workout) {
+                    selectedDayDropdown(workout: workout)
+                }
+                .zIndex(0)
             }
         }
     }
@@ -299,7 +302,9 @@ struct WorkoutHistoryView: View {
                             }
 
                             ForEach(section.workouts, id: \.id) { workout in
-                                historyListCell(workout: workout)
+                                summaryLink(for: workout) {
+                                    historyListCell(workout: workout)
+                                }
 
                                 Divider()
                             }
@@ -315,9 +320,6 @@ struct WorkoutHistoryView: View {
         .scrollIndicators(.hidden, axes: .vertical)
     }
 
-    // TODO: Make workout history cells tappable and navigate to
-    // WorkoutSummaryView in viewing mode once the backend supports
-    // retrieving saved workout summaries.
     private func historyListCell(workout: Workout) -> some View {
         VStack(spacing: 4) {
             HStack {
@@ -341,6 +343,19 @@ struct WorkoutHistoryView: View {
             }
         }
         .padding(.vertical, 12)
+    }
+
+    @ViewBuilder
+    private func summaryLink<Label: View>(for workout: Workout, @ViewBuilder label: () -> Label) -> some View {
+        if let summary = viewModel.summary(for: workout) {
+            NavigationLink {
+                WorkoutSummaryView(summary: summary)
+            } label: {
+                label()
+            }
+        } else {
+            label()
+        }
     }
 
     private var emptyState: some View {

@@ -163,7 +163,7 @@ struct WorkoutInProgressTests {
 
         let summary = try #require(viewModel.finishedSummary)
         #expect(summary.workoutId == "1")
-        #expect(summary.endDate >= summary.startDate)
+        #expect(try #require(summary.endDate) >= summary.startDate)
         #expect(WorkoutSummaryStore(defaults: defaults).summary(for: "1") == summary)
     }
 

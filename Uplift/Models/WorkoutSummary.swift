@@ -13,7 +13,7 @@ struct WorkoutSummary: Codable, Hashable, Identifiable {
     // MARK: - Properties
 
     var description: String
-    let endDate: Date
+    let endDate: Date?
     let gymName: String?
     let id: UUID
     let isAutoLogged: Bool
@@ -43,6 +43,22 @@ extension WorkoutSummary {
             startDate: activeWorkout.startDate,
             title: "\(activeWorkout.startDate.formatted(.dateTime.month(.abbreviated).day())) Workout",
             workoutId: activeWorkout.workoutId
+        )
+    }
+
+    init?(workout: Workout) {
+        guard let startDate = WorkoutTimeFormatter.isoToDate(workout.workoutTime) else { return nil }
+        self.init(
+            description: "",
+            endDate: nil,
+            gymName: workout.gymName,
+            id: UUID(),
+            isAutoLogged: true,
+            muscleGroups: [],
+            rating: nil,
+            startDate: startDate,
+            title: "\(startDate.formatted(.dateTime.month(.abbreviated).day())) Workout",
+            workoutId: workout.id
         )
     }
 

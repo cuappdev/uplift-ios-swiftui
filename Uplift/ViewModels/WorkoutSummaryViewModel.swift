@@ -120,8 +120,9 @@ extension WorkoutSummaryView {
             summary.gymName ?? "Unknown location"
         }
 
-        var durationText: String {
-            let total = max(0, Int(summary.endDate.timeIntervalSince(summary.startDate)))
+        var durationText: String? {
+            guard let endDate = summary.endDate else { return nil }
+            let total = max(0, Int(endDate.timeIntervalSince(summary.startDate)))
             let hours = total / 3600
             let minutes = total % 3600 / 60
             let seconds = total % 60
@@ -130,8 +131,8 @@ extension WorkoutSummaryView {
 
         var dateText: String {
             let start = Self.dateFormatter.string(from: summary.startDate)
-            let end = Self.timeFormatter.string(from: summary.endDate)
-            return "\(start) - \(end)"
+            guard let endDate = summary.endDate else { return start }
+            return "\(start) - \(Self.timeFormatter.string(from: endDate))"
         }
 
     }

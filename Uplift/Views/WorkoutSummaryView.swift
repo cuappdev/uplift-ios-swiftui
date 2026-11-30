@@ -176,7 +176,9 @@ struct WorkoutSummaryView: View {
         VStack(alignment: .leading, spacing: Constants.WorkoutSummary.infoSpacing) {
             infoRow(label: "Location", value: viewModel.locationText)
 
-            infoRow(label: "Duration", value: viewModel.durationText)
+            if let durationText = viewModel.durationText {
+                infoRow(label: "Duration", value: durationText)
+            }
 
             infoRow(label: "Date", value: viewModel.dateText)
         }

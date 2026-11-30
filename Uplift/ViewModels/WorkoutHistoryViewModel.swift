@@ -22,9 +22,15 @@ extension WorkoutHistoryView {
         @Published var selectedDay: Foundation.Date?
         @Published var selectedMonth = Foundation.Date.now
         @Published var workouts: [Workout]?
+        @Published private var summaries: [WorkoutSummary] = []
         let calendar = Calendar.current
         private let startOfWeek = DayOfWeek.monday.rawValue
+        private let summaryStore: WorkoutSummaryStoring
         private var queryBag = Set<AnyCancellable>()
+
+        init(summaryStore: WorkoutSummaryStoring = WorkoutSummaryStore()) {
+            self.summaryStore = summaryStore
+        }
 
         /// The first day of the selected month.
         private var firstOfCurrMonth: Foundation.Date {
@@ -160,6 +166,14 @@ extension WorkoutHistoryView {
         func isSelectedDayOnRight() -> Bool {
             guard let selectedDay else { return false }
             return selectedDay.getDayOfWeek() == DayOfWeek.sunday
+        }
+
+        func loadSummaries() {
+            summaries = summaryStore.summaries()
+        }
+
+        func summary(for workout: Workout) -> WorkoutSummary? {
+            summaries.first { $0.workoutId == workout.id } ?? WorkoutSummary(workout: workout)
         }
 
         /// Moves the selected month forward by one month.
