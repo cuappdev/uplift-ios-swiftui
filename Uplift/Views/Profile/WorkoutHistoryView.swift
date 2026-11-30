@@ -352,6 +352,7 @@ struct WorkoutHistoryView: View {
                 WorkoutSummaryView(summary: summary)
             } label: {
                 label()
+                    .contentShape(Rectangle())
             }
         } else {
             label()
