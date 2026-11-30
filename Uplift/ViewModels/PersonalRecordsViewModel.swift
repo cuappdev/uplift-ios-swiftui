@@ -48,12 +48,15 @@ extension PersonalRecordsView {
 
         @discardableResult
         func log(lift: String, weight: Double, reps: Int, muscleGroup: WorkoutMuscleGroup? = nil) -> Bool {
-            let name = displayName(for: lift)
+            let name = collapsingSpaces(in: lift)
             guard !Lift.key(for: name).isEmpty, isValid(weight), reps > 0 else { return false }
 
             let date = now()
             let entry = PersonalRecord.Entry(date: date, reps: reps, weight: weight)
-            var record = record(named: name) ?? newRecord(named: name, muscleGroup: muscleGroup)
+            // only new names are cut to 40 characters, so lifts saved with longer names still match
+            var record = record(named: name)
+                ?? record(named: displayName(for: name))
+                ?? newRecord(named: displayName(for: name), muscleGroup: muscleGroup)
             // one set per lift per day, so logging again fixes today's set
             record.entries.removeAll { Calendar.current.isDate($0.date, inSameDayAs: date) }
             let isNewRecord = !record.beats(entry)
@@ -112,8 +115,8 @@ extension PersonalRecordsView {
         }
 
         func displayName(for lift: String) -> String {
-            let name = lift.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-            return String(name.prefix(Constants.PersonalRecords.maxNameLength))
+            String(collapsingSpaces(in: lift).prefix(Constants.PersonalRecords.maxNameLength))
+                .trimmingCharacters(in: .whitespaces)
         }
 
         func isToday(_ entry: PersonalRecord.Entry) -> Bool {
@@ -195,6 +198,10 @@ extension PersonalRecordsView {
                 return PersonalRecord(lift: name, muscleGroup: muscleGroup)
             }
             return PersonalRecord(lift: lift.name, muscleGroup: lift.muscleGroup)
+        }
+
+        private func collapsingSpaces(in lift: String) -> String {
+            lift.split(whereSeparator: \.isWhitespace).joined(separator: " ")
         }
 
         private func isValid(_ weight: Double) -> Bool {

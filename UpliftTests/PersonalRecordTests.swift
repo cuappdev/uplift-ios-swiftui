@@ -93,6 +93,24 @@ struct PersonalRecordTests {
         #expect(records.first?.muscleGroup == nil)
     }
 
+    @MainActor @Test func keepsLoggingToLiftsWithLongNames() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let longName = String(repeating: "Cable ", count: 9) + "Row"
+        let saved = [PersonalRecord(lift: longName)]
+        defaults.set(try JSONEncoder().encode(saved), forKey: "\(Constants.UserDefaultsKeys.personalRecords).abc123")
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")
+
+        viewModel.log(lift: longName, weight: 100, reps: 10)
+        #expect(viewModel.records.count == 1)
+        #expect(viewModel.records.first?.lift == longName)
+
+        let newName = String(repeating: "Machine ", count: 7)
+        viewModel.log(lift: newName, weight: 50, reps: 10)
+        viewModel.log(lift: newName, weight: 60, reps: 10)
+        #expect(viewModel.records.count == 2)
+        #expect(viewModel.records.first?.lift == "Machine Machine Machine Machine Machine")
+    }
+
     @MainActor @Test func takesNamesAndMuscleGroupsFromTheCatalog() throws {
         let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
         let viewModel = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")
