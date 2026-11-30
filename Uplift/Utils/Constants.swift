@@ -691,6 +691,7 @@ struct Constants {
 
         static let chipCornerRadius: CGFloat = 8
         static let chipHorizontalPadding: CGFloat = 12
+        static let chipIconSize: CGFloat = 18
         static let chipSpacing: CGFloat = 8
         static let chipVerticalPadding: CGFloat = 8
         static let editorSpacing: CGFloat = 24

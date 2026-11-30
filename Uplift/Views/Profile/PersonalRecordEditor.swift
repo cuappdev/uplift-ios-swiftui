@@ -84,6 +84,14 @@ struct PersonalRecordEditor: View {
 
                     DividerLine()
 
+                    if let preview = viewModel.preview {
+                        previewBox(preview)
+                    }
+
+                    if choice.isCustom {
+                        muscleChips(selected: choice.muscleGroup)
+                    }
+
                     weightSection(choice)
                     repsSection
                 }
@@ -130,6 +138,56 @@ struct PersonalRecordEditor: View {
                     .foregroundStyle(Constants.Colors.gray03)
             }
             .accessibilityLabel("Change lift")
+        }
+    }
+
+    private func previewBox(_ preview: ViewModel.Preview) -> some View {
+        HStack(alignment: .top, spacing: Constants.Friends.rowSpacing) {
+            if viewModel.isWarning(preview) {
+                Constants.Images.warning
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: Constants.Friends.iconSize, height: Constants.Friends.iconSize)
+            }
+
+            VStack(alignment: .leading, spacing: Constants.Achievements.textSpacing) {
+                Text(viewModel.title(for: preview))
+                    .font(Constants.Fonts.h3)
+                    .foregroundStyle(Constants.Colors.black)
+
+                Text(viewModel.detail(for: preview))
+                    .font(Constants.Fonts.labelNormal)
+                    .foregroundStyle(Constants.Colors.gray04)
+            }
+
+            Spacer(minLength: 0)
+        }
+        .padding(Constants.Achievements.cardPadding)
+        .background(viewModel.isRecord(preview) ? Constants.Colors.lightYellow : Constants.Colors.gray00)
+        .clipShape(RoundedRectangle(cornerRadius: Constants.Achievements.cardCornerRadius))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func muscleChips(selected: WorkoutMuscleGroup?) -> some View {
+        VStack(alignment: .leading, spacing: Constants.PersonalRecords.fieldSpacing) {
+            HStack(spacing: Constants.PersonalRecords.chipSpacing) {
+                label("Which muscle?")
+
+                Text("Optional")
+                    .font(Constants.Fonts.labelNormal)
+                    .foregroundStyle(Constants.Colors.gray03)
+            }
+
+            FlowLayout(spacing: Constants.PersonalRecords.chipSpacing) {
+                ForEach(viewModel.muscleGroups, id: \.self) { muscleGroup in
+                    Button {
+                        viewModel.pick(muscleGroup)
+                    } label: {
+                        muscleChip(muscleGroup, isSelected: muscleGroup == selected)
+                    }
+                    .accessibilityAddTraits(muscleGroup == selected ? .isSelected : [])
+                }
+            }
         }
     }
 
@@ -231,6 +289,29 @@ struct PersonalRecordEditor: View {
         Rectangle()
             .fill(Constants.Colors.gray02)
             .frame(height: Constants.PersonalRecords.fieldBorderWidth)
+    }
+
+    private func muscleChip(_ muscleGroup: WorkoutMuscleGroup, isSelected: Bool) -> some View {
+        HStack(spacing: Constants.PersonalRecords.underlinePadding) {
+            muscleGroup.image
+                .resizable()
+                .scaledToFit()
+                .frame(width: Constants.PersonalRecords.chipIconSize, height: Constants.PersonalRecords.chipIconSize)
+
+            Text(muscleGroup.title)
+                .font(Constants.Fonts.labelMedium)
+        }
+        .foregroundStyle(Constants.Colors.black)
+        .padding(.horizontal, Constants.PersonalRecords.chipHorizontalPadding)
+        .padding(.vertical, Constants.PersonalRecords.chipVerticalPadding)
+        .background(isSelected ? Constants.Colors.yellow : Constants.Colors.white)
+        .clipShape(RoundedRectangle(cornerRadius: Constants.PersonalRecords.chipCornerRadius))
+        .overlay {
+            if !isSelected {
+                RoundedRectangle(cornerRadius: Constants.PersonalRecords.chipCornerRadius)
+                    .stroke(Constants.Colors.gray03, lineWidth: Constants.PersonalRecords.fieldBorderWidth)
+            }
+        }
     }
 
     private func stepButton(_ symbol: String, label: String, action: @escaping () -> Void) -> some View {
