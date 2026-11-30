@@ -32,6 +32,10 @@ struct WorkoutSummaryTests {
         )
     }
 
+    private func makeWorkout(id: String) -> Workout {
+        Workout(id: id, userId: 1, workoutTime: "2024-03-29T18:00:00-04:00", facilityId: 1, gymName: "Teagle")
+    }
+
     // MARK: - Model
 
     @Test("a new summary is named after its day & has no details")
@@ -153,6 +157,21 @@ struct WorkoutSummaryTests {
 
         viewModel.rating = 3
         #expect(viewModel.ratingText == "3 · Good")
+    }
+
+    // MARK: - History
+
+    @Test("history opens the saved summary, or an automatic one when there isn't one")
+    func historyFindsSummaries() throws {
+        let store = makeStore()
+        store.save(makeSummary())
+        let viewModel = WorkoutHistoryView.ViewModel(summaryStore: store)
+        viewModel.loadSummaries()
+        let saved = makeWorkout(id: "1")
+        let unsaved = makeWorkout(id: "2")
+
+        #expect(viewModel.summary(for: saved) == store.summary(for: "1"))
+        #expect(try #require(viewModel.summary(for: unsaved)).isAutoLogged)
     }
 
     // MARK: - Store

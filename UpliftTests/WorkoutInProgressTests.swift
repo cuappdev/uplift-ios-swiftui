@@ -289,6 +289,20 @@ struct WorkoutInProgressTests {
         #expect(defaults.data(forKey: Constants.UserDefaultsKeys.activeWorkout) == nil)
     }
 
+    @Test("a workout that ended while the app was closed opens as an automatic summary")
+    func logsExpiredOnLaunch() throws {
+        let defaults = makeDefaults()
+        let viewModel = makeViewModel(defaults: defaults)
+        viewModel.start(gym: nil, workoutId: "1")
+
+        let relaunched = makeViewModel(defaults: defaults, at: now + maxDuration)
+
+        let summary = try #require(relaunched.finishedSummary)
+        #expect(summary.isAutoLogged)
+        #expect(relaunched.isSummaryExpanded)
+        #expect(WorkoutSummaryStore(defaults: defaults).summary(for: "1") == summary)
+    }
+
     @Test("timer and duration text format the elapsed time")
     func formatsElapsedTime() {
         let viewModel = makeViewModel()
