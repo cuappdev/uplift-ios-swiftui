@@ -208,6 +208,20 @@ struct WorkoutInProgressTests {
         #expect(viewModel.barTitle == Constants.WorkoutInProgress.title)
     }
 
+    @Test("discarding also drops the save card so it can't carry over to the next account")
+    func discardClearsSummary() {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: nil)
+        viewModel.finish()
+        viewModel.isSummaryExpanded = false
+
+        viewModel.discard()
+
+        #expect(viewModel.finishedSummary == nil)
+        #expect(viewModel.summaryViewModel == nil)
+        #expect(!viewModel.showsMinimizedBar)
+    }
+
     @Test("discarding clears the workout and closes the screen")
     func discardClears() {
         let viewModel = makeViewModel()

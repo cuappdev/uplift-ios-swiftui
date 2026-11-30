@@ -62,7 +62,10 @@ extension MainView {
 
         init(defaults: UserDefaults = .standard) {
             self.defaults = defaults
-            workoutViewModel = WorkoutInProgressView.ViewModel(defaults: defaults)
+            workoutViewModel = WorkoutInProgressView.ViewModel(
+                defaults: defaults,
+                summaryStore: WorkoutSummaryStore(defaults: defaults)
+            )
             sessionState = defaults.bool(forKey: Constants.UserDefaultsKeys.skippedLogin) ? .guest : .restoring
         }
 
@@ -81,7 +84,7 @@ extension MainView {
             GymProximityManager.shared.disable()
             WorkoutReminderViewModel().clearWorkoutReminders()
             workoutViewModel.discard()
-            WorkoutSummaryStore().clear()
+            WorkoutSummaryStore(defaults: defaults).clear()
             resetOnboardingDraftState()
             sessionState = .signedOut
         }

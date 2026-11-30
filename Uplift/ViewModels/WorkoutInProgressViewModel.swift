@@ -137,6 +137,7 @@ extension WorkoutInProgressView {
         func discard() {
             activeWorkout = nil
             expanded = false
+            closeSummary()
             activityManager.cancel()
         }
 
