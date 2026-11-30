@@ -14,6 +14,7 @@ struct PersonalRecordsView: View {
 
     @ObservedObject var viewModel: ViewModel
     @State private var editorRequest: PersonalRecordEditor.Request?
+    @State private var recordToDelete: PersonalRecord?
 
     // MARK: - UI
 
@@ -26,6 +27,29 @@ struct PersonalRecordsView: View {
         .personalRecordCelebration(viewModel)
         .fullScreenCover(item: $editorRequest) { request in
             PersonalRecordEditor(viewModel: viewModel, lift: request.lift)
+        }
+        .alert(
+            recordToDelete.map(viewModel.deleteTitle) ?? "",
+            isPresented: isDeleting,
+            presenting: recordToDelete
+        ) { record in
+            Button("Delete", role: .destructive) {
+                viewModel.delete(record)
+            }
+
+            Button("Cancel", role: .cancel) {}
+        } message: { record in
+            Text(viewModel.deleteMessage(for: record))
+        }
+    }
+
+    private var isDeleting: Binding<Bool> {
+        Binding {
+            recordToDelete != nil
+        } set: { isShown in
+            if !isShown {
+                recordToDelete = nil
+            }
         }
     }
 
@@ -62,11 +86,12 @@ struct PersonalRecordsView: View {
                     }
                     .listRowSeparator(.hidden)
                     .swipeActions {
-                        Button(role: .destructive) {
-                            viewModel.delete(record)
+                        Button {
+                            recordToDelete = record
                         } label: {
                             Label("Delete", systemImage: "trash")
                         }
+                        .tint(Constants.Colors.red)
                     }
                 }
             }

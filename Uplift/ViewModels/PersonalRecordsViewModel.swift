@@ -170,6 +170,16 @@ extension PersonalRecordsView {
             Lift.named(lift)?.isPerHand == true ? "lb each" : "lb"
         }
 
+        func deleteTitle(for record: PersonalRecord) -> String {
+            "Delete \(record.lift)?"
+        }
+
+        func deleteMessage(for record: PersonalRecord) -> String {
+            record.entries.count == 1
+                ? "This deletes the set you logged."
+                : "This deletes all \(record.entries.count) sets you logged."
+        }
+
         func progressText(of record: PersonalRecord) -> String {
             guard let first = record.history.first, let best = record.best, record.entries.count > 1 else {
                 return "Log more sets to see your progress"

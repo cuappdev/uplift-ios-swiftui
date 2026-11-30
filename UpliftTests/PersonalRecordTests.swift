@@ -138,6 +138,7 @@ struct PersonalRecordTests {
         let sled = try #require(viewModel.record(named: "Sled Push"))
         #expect(viewModel.subtitle(of: row) == "Back · 70 lb each / 8 reps")
         #expect(viewModel.subtitle(of: sled) == "270 lb / 1 rep")
+        #expect(viewModel.deleteMessage(for: sled) == "This deletes the set you logged.")
     }
 
     @MainActor @Test func keepsUnreadableRecordsInsteadOfOverwritingThem() throws {
