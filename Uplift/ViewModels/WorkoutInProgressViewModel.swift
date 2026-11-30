@@ -117,7 +117,7 @@ extension WorkoutInProgressView {
 
         func expandIfActive() {
             finishIfExpired(at: now())
-            isExpanded = activeWorkout != nil
+            expandBar()
         }
 
         func expandBar() {

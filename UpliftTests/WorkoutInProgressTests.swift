@@ -195,6 +195,18 @@ struct WorkoutInProgressTests {
         #expect(viewModel.isSummaryExpanded)
     }
 
+    @Test("opening the app from the live activity reopens a minimized save card")
+    func liveActivityReopensSummary() {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: nil)
+        viewModel.finish()
+        viewModel.minimizeSummary()
+
+        viewModel.expandIfActive()
+
+        #expect(viewModel.isSummaryExpanded)
+    }
+
     @Test("starting a new workout drops the unsaved summary")
     func startClearsSummary() {
         let viewModel = makeViewModel()
