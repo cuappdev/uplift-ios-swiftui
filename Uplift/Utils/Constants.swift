@@ -317,6 +317,11 @@ struct Constants {
     enum WorkoutSummary {
         static let buttonHeight: CGFloat = 46
         static let buttonWidth: CGFloat = 232
+        static let chipCornerRadius: CGFloat = 8
+        static let chipHorizontalPadding: CGFloat = 12
+        static let chipIconSize: CGFloat = 20
+        static let chipSpacing: CGFloat = 8
+        static let chipVerticalPadding: CGFloat = 8
         static let headerIconSize: CGFloat = 24
         static let headerPadding: CGFloat = 16
         static let horizontalPadding: CGFloat = 24

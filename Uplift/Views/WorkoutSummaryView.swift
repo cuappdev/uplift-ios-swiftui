@@ -93,6 +93,10 @@ struct WorkoutSummaryView: View {
 
             infoSection
 
+            if viewModel.isEditing {
+                muscleGroupPicker
+            }
+
             DividerLine()
 
             descriptionSection
@@ -115,6 +119,24 @@ struct WorkoutSummaryView: View {
             infoRow(label: "Duration", value: viewModel.durationText)
 
             infoRow(label: "Date", value: viewModel.dateText)
+        }
+    }
+
+    private var muscleGroupPicker: some View {
+        VStack(alignment: .leading, spacing: Constants.WorkoutSummary.labelSpacing) {
+            Text("Muscle Group")
+                .font(Constants.Fonts.f2Regular)
+                .foregroundStyle(Constants.Colors.black)
+
+            FlowLayout(spacing: Constants.WorkoutSummary.chipSpacing) {
+                ForEach(WorkoutMuscleGroup.allCases, id: \.self) { muscleGroup in
+                    Button {
+                        viewModel.toggle(muscleGroup)
+                    } label: {
+                        muscleGroupChip(muscleGroup, isSelected: viewModel.muscleGroups.contains(muscleGroup))
+                    }
+                }
+            }
         }
     }
 
@@ -199,6 +221,30 @@ struct WorkoutSummaryView: View {
                 width: Constants.WorkoutSummary.headerIconSize,
                 height: Constants.WorkoutSummary.headerIconSize
             )
+    }
+
+    private func muscleGroupChip(_ muscleGroup: WorkoutMuscleGroup, isSelected: Bool) -> some View {
+        HStack(spacing: Constants.WorkoutSummary.chipSpacing) {
+            muscleGroup.image
+                .resizable()
+                .scaledToFit()
+                .frame(
+                    width: Constants.WorkoutSummary.chipIconSize,
+                    height: Constants.WorkoutSummary.chipIconSize
+                )
+
+            Text(muscleGroup.title)
+                .font(Constants.Fonts.bodyMedium)
+        }
+        .foregroundStyle(Constants.Colors.black)
+        .padding(.horizontal, Constants.WorkoutSummary.chipHorizontalPadding)
+        .padding(.vertical, Constants.WorkoutSummary.chipVerticalPadding)
+        .background(isSelected ? Constants.Colors.yellow : Constants.Colors.white)
+        .clipShape(RoundedRectangle(cornerRadius: Constants.WorkoutSummary.chipCornerRadius))
+        .overlay {
+            RoundedRectangle(cornerRadius: Constants.WorkoutSummary.chipCornerRadius)
+                .stroke(isSelected ? Constants.Colors.yellow : Constants.Colors.gray03, lineWidth: 1)
+        }
     }
 
     private func infoRow(label: String, value: String) -> some View {

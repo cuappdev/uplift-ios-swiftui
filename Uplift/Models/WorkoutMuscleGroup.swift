@@ -6,28 +6,32 @@
 //  Copyright © 2026 Cornell AppDev. All rights reserved.
 //
 
-import Foundation
+import SwiftUI
 
 enum WorkoutMuscleGroup: String, CaseIterable, Codable, Hashable {
 
     case arm = "ARM"
+    case leg = "LEG"
     case back = "BACK"
     case chest = "CHEST"
-    case leg = "LEG"
     case shoulder = "SHOULDER"
 
     var title: String {
+        rawValue.capitalized
+    }
+
+    var image: Image {
         switch self {
         case .arm:
-            return "Arms"
+            return Constants.Images.arm
         case .back:
-            return "Back"
+            return Constants.Images.back
         case .chest:
-            return "Chest"
+            return Constants.Images.chest
         case .leg:
-            return "Legs"
+            return Constants.Images.leg
         case .shoulder:
-            return "Shoulders"
+            return Constants.Images.shoulder
         }
     }
 

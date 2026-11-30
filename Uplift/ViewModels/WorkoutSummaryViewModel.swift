@@ -57,6 +57,14 @@ extension WorkoutSummaryView {
             mode = .edit
         }
 
+        func toggle(_ muscleGroup: WorkoutMuscleGroup) {
+            if muscleGroups.contains(muscleGroup) {
+                muscleGroups.removeAll { $0 == muscleGroup }
+            } else {
+                muscleGroups = WorkoutMuscleGroup.allCases.filter { muscleGroups.contains($0) || $0 == muscleGroup }
+            }
+        }
+
         func cancelEdit() {
             description = summary.description
             muscleGroups = summary.muscleGroups
