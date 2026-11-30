@@ -43,7 +43,6 @@ struct PersonalRecord: Codable, Hashable, Identifiable {
     var entries: [Entry]
     let id: UUID
     let lift: String
-    // nil for your own lifts when no muscle was picked
     var muscleGroup: WorkoutMuscleGroup?
 
     // MARK: - Init

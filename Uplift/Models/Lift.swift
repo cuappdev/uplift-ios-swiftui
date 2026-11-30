@@ -28,7 +28,6 @@ struct Lift: Hashable {
 
     // MARK: - Functions
 
-    // "Bench  Press", "bench-press" and "BENCH PRESS" are all the same lift
     static func key(for name: String) -> String {
         name.lowercased().filter { $0.isLetter || $0.isNumber }
     }

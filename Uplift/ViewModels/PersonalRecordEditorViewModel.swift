@@ -170,7 +170,6 @@ extension PersonalRecordEditor {
             return name.split(separator: " ").map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
         }
 
-        // exact, then starts with, then a word starts with, then nicknames, then anywhere
         private func rank(_ name: String, nicknames: [String] = []) -> Int? {
             let name = name.lowercased().replacingOccurrences(of: "-", with: " ")
             let query = expandedQuery
