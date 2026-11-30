@@ -8,7 +8,6 @@
 
 import Foundation
 
-/// A muscle group a user can tag a workout with, matching the backend's `MuscleGroupEnum`.
 enum WorkoutMuscleGroup: String, CaseIterable, Codable, Hashable {
 
     case arm = "ARM"

@@ -21,7 +21,7 @@ extension WorkoutInProgressView {
             }
         }
 
-        @Published private(set) var finishedWorkout: FinishedWorkout?
+        @Published var finishedSummary: WorkoutSummary?
 
         @Published private var expanded = false
         @Published var showsQuickStart = false
@@ -98,10 +98,7 @@ extension WorkoutInProgressView {
                 return nil
             }
 
-            finishedWorkout = FinishedWorkout(
-                workout: workout,
-                endDate: min(now(), workout.autoEndDate)
-            )
+            finishedSummary = WorkoutSummary(activeWorkout: workout, endDate: min(now(), workout.autoEndDate))
 
             return workout
         }
@@ -120,10 +117,6 @@ extension WorkoutInProgressView {
             activeWorkout = nil
             expanded = false
             activityManager.cancel()
-        }
-
-        func clearFinishedWorkout() {
-            finishedWorkout = nil
         }
 
         var showsMinimizedBar: Bool {

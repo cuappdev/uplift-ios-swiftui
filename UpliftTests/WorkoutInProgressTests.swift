@@ -151,6 +151,18 @@ struct WorkoutInProgressTests {
         #expect(defaults.data(forKey: Constants.UserDefaultsKeys.activeWorkout) == nil)
     }
 
+    @Test("finishing hands the workout off to a summary")
+    func finishShowsSummary() throws {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: "1")
+
+        viewModel.finish()
+
+        let summary = try #require(viewModel.finishedSummary)
+        #expect(summary.workoutId == "1")
+        #expect(summary.endDate >= summary.startDate)
+    }
+
     @Test("discarding clears the workout and closes the screen")
     func discardClears() {
         let viewModel = makeViewModel()
