@@ -26,7 +26,52 @@ extension WorkoutSummaryView {
         @Published var description: String
         @Published var muscleGroups: [WorkoutMuscleGroup]
         @Published var rating: Int
-        @Published var title: String
+
+        private static let dateFormatter: DateFormatter = {
+            let formatter = DateFormatter()
+            formatter.dateFormat = "d MMM yyyy, h:mma"
+            formatter.amSymbol = "am"
+            formatter.pmSymbol = "pm"
+            return formatter
+        }()
+
+        private static let timeFormatter: DateFormatter = {
+            let formatter = DateFormatter()
+            formatter.dateFormat = "h:mma"
+            formatter.amSymbol = "am"
+            formatter.pmSymbol = "pm"
+            return formatter
+        }()
+
+        init(summary: WorkoutSummary, mode: Mode) {
+            self.mode = mode
+            self.summary = summary
+            self.description = summary.description
+            self.muscleGroups = summary.muscleGroups
+            self.rating = summary.rating
+        }
+
+        // MARK: - Functions
+
+        func edit() {
+            mode = .edit
+        }
+
+        func cancelEdit() {
+            description = summary.description
+            muscleGroups = summary.muscleGroups
+            rating = summary.rating
+            mode = .view
+        }
+
+        func save() {
+            summary.description = description
+            summary.muscleGroups = muscleGroups
+            summary.rating = rating
+            mode = .view
+        }
+
+        // MARK: - Helpers
 
         var isEditing: Bool {
             mode != .view
@@ -37,27 +82,26 @@ extension WorkoutSummaryView {
             set { rating = Int(newValue) }
         }
 
-        init(summary: WorkoutSummary, mode: Mode) {
-            self.mode = mode
-            self.summary = summary
-            self.description = summary.description
-            self.muscleGroups = summary.muscleGroups
-            self.rating = summary.rating
-            self.title = summary.title
+        var headerTitle: String {
+            isEditing ? "Save Workout" : summary.title
         }
 
-        // MARK: - Functions
-
-        func edit() {
-            mode = .edit
+        var locationText: String {
+            summary.gymName ?? "Unknown location"
         }
 
-        func save() {
-            summary.description = description
-            summary.muscleGroups = muscleGroups
-            summary.rating = rating
-            summary.title = title
-            mode = .view
+        var durationText: String {
+            let total = max(0, Int(summary.endDate.timeIntervalSince(summary.startDate)))
+            let hours = total / 3600
+            let minutes = total % 3600 / 60
+            let seconds = total % 60
+            return hours > 0 ? "\(hours) hr \(minutes) min \(seconds) sec" : "\(minutes) min \(seconds) sec"
+        }
+
+        var dateText: String {
+            let start = Self.dateFormatter.string(from: summary.startDate)
+            let end = Self.timeFormatter.string(from: summary.endDate)
+            return "\(start) - \(end)"
         }
 
     }

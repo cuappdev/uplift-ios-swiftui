@@ -5,186 +5,124 @@
 //  Created by Kaylee Ulep on 10/28/26.
 //  Copyright © 2026 Cornell AppDev. All rights reserved.
 //
+
 import SwiftUI
 
 struct WorkoutSummaryView: View {
+
     // MARK: - Properties
-//    let activeWorkout: ActiveWorkout
-//    let endDate: Date
-    let summary: WorkoutSummary
 
     @Environment(\.dismiss) private var dismiss
-
     @StateObject private var viewModel: ViewModel
 
-    //dummy
-//    private let location = "Helen Newman Hall"
-//    private let duration = "45 min 15 sec"
-//    private let date = "29 Mar 2024, 6:00pm - 6:45pm"
+    // MARK: - Constants
 
-    private var location: String {
-        summary.gymName ?? "Unknown location"
-    }
-
-    private var duration: String {
-        let seconds = max(
-            0,
-            Int(summary.endDate.timeIntervalSince(summary.startDate))
-        )
-        let hours = seconds / 3600
-        let minutes = (seconds % 3600) / 60
-        let remainingSeconds = seconds % 60
-
-        if hours > 0 {
-            return "\(hours) hr \(minutes) min \(remainingSeconds) sec"
-        }
-
-        return "\(minutes) min \(remainingSeconds) sec"
-    }
-
-    private var date: String {
-        let day = summary.startDate.formatted(
-            .dateTime.day().month(.abbreviated).year()
-        )
-
-        let start = summary.startDate.formatted(
-            .dateTime.hour().minute()
-        )
-
-        let end = summary.endDate.formatted(
-            .dateTime.hour().minute()
-        )
-
-        return "\(day), \(start) - \(end)"
-    }
-
-    private let satisfactionLabels = [
-        "Off day",
-        "Low",
-        "Decent",
-        "Good",
-        "Great",
-        "Excellent"
-    ]
-
-    private func informationRow(
-        label: String,
-        value: String
-    ) -> some View {
-        HStack(spacing: 4) {
-            Text("\(label):")
-                .foregroundStyle(Constants.Colors.gray04)
-
-            Text(value)
-                .foregroundStyle(Constants.Colors.black)
-        }
-        .font(Constants.Fonts.f2Regular)
-    }
+    private let ratingLabels = ["Off day", "Low", "Decent", "Good", "Great", "Excellent"]
 
     // MARK: - Init
 
-    init(
-        summary: WorkoutSummary,
-        mode: ViewModel.Mode = .view
-    ) {
-        self.summary = summary
-
-        _viewModel = StateObject(
-            wrappedValue: ViewModel(
-                summary: summary,
-                mode: mode
-            )
-        )
+    init(summary: WorkoutSummary, mode: ViewModel.Mode = .view) {
+        _viewModel = StateObject(wrappedValue: ViewModel(summary: summary, mode: mode))
     }
 
     // MARK: - UI
 
     var body: some View {
-        VStack {
+        VStack(spacing: 0) {
             header
-            content
-        }
-        .ignoresSafeArea(.all, edges: .top)
-        .navigationBarBackButtonHidden(true)
-        .toolbar(.hidden, for: .navigationBar)
-        .safeAreaInset(edge: .top) {
-            HStack {
-                NavBackButton(color: Constants.Colors.black, dismiss: dismiss)
 
-                Spacer()
+            ScrollView {
+                content
+                    .padding(.horizontal, Constants.WorkoutSummary.horizontalPadding)
+                    .padding(.vertical, Constants.WorkoutSummary.sectionSpacing)
             }
-            .padding(.horizontal, Constants.WorkoutReminders.backButtonHorizontalPadding)
-            .padding(.top, Constants.WorkoutReminders.backButtonTopPadding)
         }
         .background(Constants.Colors.white)
-
+        .navigationBarBackButtonHidden(true)
+        .toolbar(.hidden, for: .navigationBar)
     }
 
-    // .title, location, duration, date, muscle group
-    private var informationSection: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            if viewModel.isEditing {
-                title
-                    .padding(.bottom, 12)
+    private var header: some View {
+        HStack {
+            Button {
+                if viewModel.mode == .edit {
+                    viewModel.cancelEdit()
+                } else {
+                    dismiss()
+                }
+            } label: {
+                headerIcon(viewModel.isEditing ? Constants.Images.chevronDown : Constants.Images.arrowLeft)
             }
 
-            informationRow(
-                label: "Location",
-                value: location
-            )
+            Spacer()
 
-            informationRow(
-                label: "Duration",
-                value: duration
-            )
+            Text(viewModel.headerTitle)
+                .font(Constants.Fonts.h2)
+                .foregroundStyle(Constants.Colors.black)
+                .lineLimit(1)
 
-            informationRow(
-                label: "Date",
-                value: date
-            )
+            Spacer()
+
+            Button {
+                viewModel.edit()
+            } label: {
+                headerIcon(Constants.Images.pencil)
+            }
+            .opacity(viewModel.isEditing ? 0 : 1)
+            .disabled(viewModel.isEditing)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(Constants.WorkoutSummary.headerPadding)
+        .background {
+            (viewModel.isEditing ? Constants.Colors.white : Constants.Colors.lightGray)
+                .ignoresSafeArea(edges: .top)
+        }
+        .overlay(alignment: .bottom) {
+            if viewModel.isEditing {
+                DividerLine()
+            }
+        }
     }
 
-    private var title: some View {
-        VStack(alignment: .leading, spacing: 4) {
+    private var content: some View {
+        VStack(alignment: .leading, spacing: Constants.WorkoutSummary.sectionSpacing) {
             if viewModel.isEditing {
-                Text("Workout Title")
-                    .font(Constants.Fonts.bodyNormal)
-                    .foregroundStyle(Constants.Colors.black)
-
-                HStack(spacing: 8) {
-                    TextField("Name your workout", text: $viewModel.title)
-                        .font(Constants.Fonts.f2Regular)
-                        .frame(maxWidth: 200)
-
-                    Constants.Images.pencil
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 16, height: 16)
-                }
-                .padding(.bottom, 4)
-                .overlay(alignment: .bottom) {
-                    Rectangle()
-                        .fill(Constants.Colors.gray02)
-                        .frame(height: 1)
-                }
-            } else {
-                Text(viewModel.title.isEmpty ? "Workout Title" : viewModel.title)
+                Text(viewModel.summary.title)
                     .font(Constants.Fonts.f2Regular)
                     .foregroundStyle(Constants.Colors.black)
             }
+
+            infoSection
+
+            DividerLine()
+
+            descriptionSection
+
+            DividerLine()
+
+            ratingSection
+
+            if viewModel.isEditing {
+                saveButton
+                    .padding(.top, Constants.WorkoutSummary.saveButtonTopPadding)
+            }
         }
     }
 
-    // TODO: Implement muscle group selection in editing mode
-    // and display selected muscle groups in viewing mode.
+    private var infoSection: some View {
+        VStack(alignment: .leading, spacing: Constants.WorkoutSummary.infoSpacing) {
+            infoRow(label: "Location", value: viewModel.locationText)
+
+            infoRow(label: "Duration", value: viewModel.durationText)
+
+            infoRow(label: "Date", value: viewModel.dateText)
+        }
+    }
 
     private var descriptionSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(viewModel.isEditing ? "Description" : "Description:")
+        VStack(alignment: .leading, spacing: Constants.WorkoutSummary.labelSpacing) {
+            Text("Description")
                 .font(Constants.Fonts.f2Regular)
-                .foregroundStyle(Constants.Colors.gray04)
+                .foregroundStyle(viewModel.isEditing ? Constants.Colors.gray04 : Constants.Colors.black)
 
             if viewModel.isEditing {
                 TextField(
@@ -196,124 +134,32 @@ struct WorkoutSummaryView: View {
                 .foregroundStyle(Constants.Colors.black)
                 .lineLimit(2...6)
             } else {
-                Text(viewModel.description.isEmpty
-                     ? "How did your workout go? Leave some notes here..."
-                     : viewModel.description)
+                Text(viewModel.description)
                     .font(Constants.Fonts.bodyNormal)
-                    .foregroundStyle(
-                        viewModel.description.isEmpty
-                        ? Constants.Colors.gray03
-                        : Constants.Colors.black
-                    )
+                    .foregroundStyle(Constants.Colors.black)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, 24)
     }
 
-    private var content: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                informationSection
-                    .padding(.bottom, 32)
-
-                DividerLine()
-
-                // muscleGroup
-                // .padding(.bottom, 24)
-
-                descriptionSection
-
-                DividerLine()
-
-                satisfactionSection
-                .padding(.top, 32)
-
-                actionButton
-                    .padding(.top, 64)
-
-                Spacer()
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 20)
-            .padding(.top, 20)
-        }
-    }
-
-    //would be nice to make a save button later
-    private var actionButton: some View {
-        Button {
-            if viewModel.isEditing {
-                viewModel.save()
-            } else {
-                viewModel.edit()
-            }
-        } label: {
-            HStack(spacing: 8) {
-                if !viewModel.isEditing {
-                    Constants.Images.pencil
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                }
-
-                Text(viewModel.isEditing ? "Save" : "Edit")
-                    .font(Constants.Fonts.h2)
-            }
-            .foregroundStyle(Constants.Colors.black)
-            .frame(maxWidth: 253)
-            .frame(height: 50)
-            .background(Constants.Colors.yellow)
-            .clipShape(Capsule())
-        }
-        .frame(maxWidth: .infinity)
-    }
-
-    private var header: some View {
-        VStack {
-            Spacer()
-
-            HStack {
-                Spacer()
-
-                Text(viewModel.isEditing ? "Save Workout" : viewModel.title)
-                    .foregroundStyle(Constants.Colors.black)
-                    .font(Constants.Fonts.h2)
-                    .lineLimit(1)
-
-                Spacer()
-            }
-        }
-        .padding(.horizontal, 48)
-        .padding(.bottom, Constants.WorkoutReminders.headerBottomPadding)
-        .background(Constants.Colors.lightGray)
-        .frame(height: Constants.WorkoutReminders.headerHeight)
-    }
-
-    private var satisfactionSection: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Text(viewModel.isEditing
-                 ? "How satisfied were you with today’s workout?"
-                 : "Rating:")
+    private var ratingSection: some View {
+        VStack(alignment: .leading, spacing: Constants.WorkoutSummary.ratingSpacing) {
+            Text("How satisfied were you with today’s workout?")
                 .font(Constants.Fonts.f2Regular)
                 .foregroundStyle(Constants.Colors.gray04)
 
-            Slider(
-                value: $viewModel.sliderRating,
-                in: 0...5,
-                step: 1
-            )
-            .tint(Constants.Colors.yellow)
-            .disabled(!viewModel.isEditing)
+            Slider(value: $viewModel.sliderRating, in: 0...5, step: 1)
+                .tint(Constants.Colors.yellow)
+                .disabled(!viewModel.isEditing)
 
             HStack(spacing: 0) {
-                ForEach(0..<6, id: \.self) { index in
-                    VStack(spacing: 8) {
+                ForEach(ratingLabels.indices, id: \.self) { index in
+                    VStack(spacing: Constants.WorkoutSummary.ratingLabelSpacing) {
                         Text("\(index)")
                             .font(Constants.Fonts.bodySemibold)
                             .foregroundStyle(Constants.Colors.gray05)
 
-                        Text(satisfactionLabels[index])
+                        Text(ratingLabels[index])
                             .font(Constants.Fonts.labelLight)
                             .foregroundStyle(Constants.Colors.gray05)
                             .lineLimit(1)
@@ -323,6 +169,47 @@ struct WorkoutSummaryView: View {
                 }
             }
         }
+    }
+
+    private var saveButton: some View {
+        Button {
+            viewModel.save()
+        } label: {
+            Text("Save")
+                .font(Constants.Fonts.h2)
+                .foregroundStyle(Constants.Colors.black)
+                .frame(
+                    width: Constants.WorkoutSummary.buttonWidth,
+                    height: Constants.WorkoutSummary.buttonHeight
+                )
+                .background(Constants.Colors.yellow)
+                .clipShape(Capsule())
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - Supporting
+
+    private func headerIcon(_ image: Image) -> some View {
+        image
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(Constants.Colors.black)
+            .frame(
+                width: Constants.WorkoutSummary.headerIconSize,
+                height: Constants.WorkoutSummary.headerIconSize
+            )
+    }
+
+    private func infoRow(label: String, value: String) -> some View {
+        HStack(spacing: Constants.WorkoutSummary.infoRowSpacing) {
+            Text("\(label):")
+                .foregroundStyle(Constants.Colors.gray04)
+
+            Text(value)
+                .foregroundStyle(Constants.Colors.black)
+        }
+        .font(Constants.Fonts.f2Regular)
     }
 
 }

@@ -313,6 +313,22 @@ struct Constants {
         static let titleId = "workoutTitle"
     }
 
+    /// Constants used for a workout summary
+    enum WorkoutSummary {
+        static let buttonHeight: CGFloat = 46
+        static let buttonWidth: CGFloat = 232
+        static let headerIconSize: CGFloat = 24
+        static let headerPadding: CGFloat = 16
+        static let horizontalPadding: CGFloat = 24
+        static let infoRowSpacing: CGFloat = 4
+        static let infoSpacing: CGFloat = 16
+        static let labelSpacing: CGFloat = 12
+        static let ratingLabelSpacing: CGFloat = 8
+        static let ratingSpacing: CGFloat = 20
+        static let saveButtonTopPadding: CGFloat = 48
+        static let sectionSpacing: CGFloat = 24
+    }
+
     /// Constants used in IntroAnimation
     enum IntroAnimation {
         static let entranceDuration: Double = 1.0

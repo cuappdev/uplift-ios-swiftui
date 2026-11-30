@@ -35,7 +35,7 @@ extension WorkoutSummary {
             muscleGroups: [],
             rating: 0,
             startDate: activeWorkout.startDate,
-            title: "",
+            title: "\(activeWorkout.startDate.formatted(.dateTime.month(.abbreviated).day())) Workout",
             workoutId: activeWorkout.workoutId
         )
     }
