@@ -121,6 +121,7 @@ struct WorkoutSummaryView: View {
     private var autoLoggedBanner: some View {
         HStack(spacing: Constants.WorkoutSummary.noDetailsSpacing) {
             Constants.Images.check
+                .renderingMode(.template)
                 .resizable()
                 .scaledToFit()
                 .frame(
