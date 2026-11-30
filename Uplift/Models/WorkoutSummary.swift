@@ -17,7 +17,7 @@ struct WorkoutSummary: Codable, Hashable, Identifiable {
     let gymName: String?
     let id: UUID
     var muscleGroups: [WorkoutMuscleGroup]
-    var rating: Int
+    var rating: Int?
     let startDate: Date
     var title: String
     let workoutId: String?
@@ -33,7 +33,7 @@ extension WorkoutSummary {
             gymName: activeWorkout.gymName,
             id: UUID(),
             muscleGroups: [],
-            rating: 0,
+            rating: nil,
             startDate: activeWorkout.startDate,
             title: "\(activeWorkout.startDate.formatted(.dateTime.month(.abbreviated).day())) Workout",
             workoutId: activeWorkout.workoutId

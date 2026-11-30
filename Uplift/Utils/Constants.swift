@@ -166,6 +166,7 @@ struct Constants {
         static let replay = Image("replay")
         static let shoulder = Image("shoulder")
         static let shower = Image("shower")
+        static let star = Image(systemName: "star.fill")
         static let startWorkout = Image("start_workout")
         static let trash = Image("trash")
         static let spokes = Image("spokes")
@@ -332,6 +333,8 @@ struct Constants {
         static let ratingSpacing: CGFloat = 20
         static let saveButtonTopPadding: CGFloat = 48
         static let sectionSpacing: CGFloat = 24
+        static let starSize: CGFloat = 40
+        static let starSpacing: CGFloat = 24
     }
 
     /// Constants used in IntroAnimation

@@ -15,10 +15,6 @@ struct WorkoutSummaryView: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var viewModel: ViewModel
 
-    // MARK: - Constants
-
-    private let ratingLabels = ["Off day", "Low", "Decent", "Good", "Great", "Excellent"]
-
     // MARK: - Init
 
     init(summary: WorkoutSummary, mode: ViewModel.Mode = .view) {
@@ -95,19 +91,25 @@ struct WorkoutSummaryView: View {
 
             if viewModel.isEditing {
                 muscleGroupPicker
+            } else if !viewModel.muscleGroups.isEmpty {
+                muscleGroupList
             }
 
             DividerLine()
 
             descriptionSection
 
-            DividerLine()
-
-            ratingSection
-
             if viewModel.isEditing {
+                DividerLine()
+
+                ratingSlider
+
                 saveButton
                     .padding(.top, Constants.WorkoutSummary.saveButtonTopPadding)
+            } else if let ratingText = viewModel.ratingText {
+                DividerLine()
+
+                ratingStars(ratingText)
             }
         }
     }
@@ -140,6 +142,14 @@ struct WorkoutSummaryView: View {
         }
     }
 
+    private var muscleGroupList: some View {
+        FlowLayout(spacing: Constants.WorkoutSummary.chipSpacing) {
+            ForEach(viewModel.muscleGroups, id: \.self) { muscleGroup in
+                muscleGroupChip(muscleGroup, isSelected: false)
+            }
+        }
+    }
+
     private var descriptionSection: some View {
         VStack(alignment: .leading, spacing: Constants.WorkoutSummary.labelSpacing) {
             Text("Description")
@@ -164,7 +174,7 @@ struct WorkoutSummaryView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var ratingSection: some View {
+    private var ratingSlider: some View {
         VStack(alignment: .leading, spacing: Constants.WorkoutSummary.ratingSpacing) {
             Text("How satisfied were you with today’s workout?")
                 .font(Constants.Fonts.f2Regular)
@@ -175,13 +185,13 @@ struct WorkoutSummaryView: View {
                 .disabled(!viewModel.isEditing)
 
             HStack(spacing: 0) {
-                ForEach(ratingLabels.indices, id: \.self) { index in
+                ForEach(viewModel.ratingLabels.indices, id: \.self) { index in
                     VStack(spacing: Constants.WorkoutSummary.ratingLabelSpacing) {
                         Text("\(index)")
                             .font(Constants.Fonts.bodySemibold)
                             .foregroundStyle(Constants.Colors.gray05)
 
-                        Text(ratingLabels[index])
+                        Text(viewModel.ratingLabels[index])
                             .font(Constants.Fonts.labelLight)
                             .foregroundStyle(Constants.Colors.gray05)
                             .lineLimit(1)
@@ -208,6 +218,33 @@ struct WorkoutSummaryView: View {
                 .clipShape(Capsule())
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private func ratingStars(_ ratingText: String) -> some View {
+        VStack(spacing: Constants.WorkoutSummary.ratingSpacing) {
+            HStack {
+                Text("Rating")
+
+                Spacer()
+
+                Text(ratingText)
+            }
+            .font(Constants.Fonts.f2Regular)
+            .foregroundStyle(Constants.Colors.gray04)
+
+            HStack(spacing: Constants.WorkoutSummary.starSpacing) {
+                ForEach(1...5, id: \.self) { star in
+                    Constants.Images.star
+                        .resizable()
+                        .scaledToFit()
+                        .frame(
+                            width: Constants.WorkoutSummary.starSize,
+                            height: Constants.WorkoutSummary.starSize
+                        )
+                        .foregroundStyle(starColor(star))
+                }
+            }
+        }
     }
 
     // MARK: - Supporting
@@ -239,12 +276,25 @@ struct WorkoutSummaryView: View {
         .foregroundStyle(Constants.Colors.black)
         .padding(.horizontal, Constants.WorkoutSummary.chipHorizontalPadding)
         .padding(.vertical, Constants.WorkoutSummary.chipVerticalPadding)
-        .background(isSelected ? Constants.Colors.yellow : Constants.Colors.white)
+        .background(chipColor(isSelected: isSelected))
         .clipShape(RoundedRectangle(cornerRadius: Constants.WorkoutSummary.chipCornerRadius))
         .overlay {
-            RoundedRectangle(cornerRadius: Constants.WorkoutSummary.chipCornerRadius)
-                .stroke(isSelected ? Constants.Colors.yellow : Constants.Colors.gray03, lineWidth: 1)
+            if viewModel.isEditing && !isSelected {
+                RoundedRectangle(cornerRadius: Constants.WorkoutSummary.chipCornerRadius)
+                    .stroke(Constants.Colors.gray03, lineWidth: 1)
+            }
         }
+    }
+
+    private func starColor(_ star: Int) -> Color {
+        star <= (viewModel.rating ?? 0) ? Constants.Colors.yellow : Constants.Colors.gray01
+    }
+
+    private func chipColor(isSelected: Bool) -> Color {
+        if !viewModel.isEditing {
+            return Constants.Colors.gray01
+        }
+        return isSelected ? Constants.Colors.yellow : Constants.Colors.white
     }
 
     private func infoRow(label: String, value: String) -> some View {

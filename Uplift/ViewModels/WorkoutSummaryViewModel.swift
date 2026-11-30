@@ -25,7 +25,9 @@ extension WorkoutSummaryView {
         @Published private(set) var summary: WorkoutSummary
         @Published var description: String
         @Published var muscleGroups: [WorkoutMuscleGroup]
-        @Published var rating: Int
+        @Published var rating: Int?
+
+        let ratingLabels = ["Off day", "Low", "Decent", "Good", "Great", "Excellent"]
 
         private static let dateFormatter: DateFormatter = {
             let formatter = DateFormatter()
@@ -86,8 +88,12 @@ extension WorkoutSummaryView {
         }
 
         var sliderRating: Double {
-            get { Double(rating) }
+            get { Double(rating ?? 0) }
             set { rating = Int(newValue) }
+        }
+
+        var ratingText: String? {
+            rating.map { "\($0) · \(ratingLabels[$0])" }
         }
 
         var headerTitle: String {
