@@ -52,6 +52,7 @@ struct WorkoutSummaryView: View {
                     .padding(.horizontal, Constants.WorkoutSummary.horizontalPadding)
                     .padding(.vertical, Constants.WorkoutSummary.sectionSpacing)
             }
+            .scrollDismissesKeyboard(.interactively)
             .fadeInOnAppear()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
