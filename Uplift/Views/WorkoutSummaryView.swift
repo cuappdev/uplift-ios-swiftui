@@ -85,7 +85,7 @@ struct WorkoutSummaryView: View {
 
     init(
         summary: WorkoutSummary,
-        mode: ViewModel.Mode = .edit
+        mode: ViewModel.Mode = .view
     ) {
         self.summary = summary
 
@@ -244,11 +244,9 @@ struct WorkoutSummaryView: View {
     private var actionButton: some View {
         Button {
             if viewModel.isEditing {
-                // TODO: Save workout
-                viewModel.isEditing = false
-
+                viewModel.save()
             } else {
-                viewModel.isEditing = true
+                viewModel.edit()
             }
         } label: {
             HStack(spacing: 8) {

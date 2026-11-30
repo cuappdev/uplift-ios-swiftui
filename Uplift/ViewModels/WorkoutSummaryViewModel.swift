@@ -7,66 +7,59 @@
 //
 
 import Foundation
-import Combine
 
 extension WorkoutSummaryView {
+
     @MainActor
     class ViewModel: ObservableObject {
+
         enum Mode {
             case create
             case edit
+            case view
         }
 
-        @Published var isEditing: Bool
-        @Published var title: String
+        // MARK: - Properties
+
+        @Published private(set) var mode: Mode
+        @Published private(set) var summary: WorkoutSummary
         @Published var description: String
         @Published var muscleGroups: [WorkoutMuscleGroup]
         @Published var rating: Int
+        @Published var title: String
+
+        var isEditing: Bool {
+            mode != .view
+        }
 
         var sliderRating: Double {
             get { Double(rating) }
             set { rating = Int(newValue) }
         }
 
-        let summary: WorkoutSummary
-        let mode: Mode
-
         init(summary: WorkoutSummary, mode: Mode) {
-            self.summary = summary
             self.mode = mode
-
-            self.isEditing = mode == .create
-            self.title = summary.title
+            self.summary = summary
             self.description = summary.description
             self.muscleGroups = summary.muscleGroups
             self.rating = summary.rating
+            self.title = summary.title
         }
 
-        func makeWorkoutSummary() -> WorkoutSummary {
-            var updatedSummary = summary
-            updatedSummary.title = title
-            updatedSummary.description = description
-            updatedSummary.muscleGroups = muscleGroups
-            updatedSummary.rating = rating
+        // MARK: - Functions
 
-            return updatedSummary
+        func edit() {
+            mode = .edit
         }
 
-        func saveWorkout() {
-            let updatedSummary = makeWorkoutSummary()
-
-            switch mode {
-            case .create:
-                // TODO: Backend create workout mutation
-                break
-
-            case .edit:
-                // TODO: Backend update workout mutation
-                break
-            }
-
-            // TODO: Handle loading, success, and error states.
-            // Only exit editing mode after a successful save.
+        func save() {
+            summary.description = description
+            summary.muscleGroups = muscleGroups
+            summary.rating = rating
+            summary.title = title
+            mode = .view
         }
+
     }
+
 }
