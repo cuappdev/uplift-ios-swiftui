@@ -189,7 +189,7 @@ struct WorkoutInProgressTests {
 
         viewModel.isSummaryExpanded = false
         #expect(viewModel.showsMinimizedBar)
-        #expect(viewModel.barTitle == "Save Workout")
+        #expect(viewModel.barTitle == Constants.WorkoutSummary.saveTitle)
 
         viewModel.expandBar()
         #expect(viewModel.isSummaryExpanded)

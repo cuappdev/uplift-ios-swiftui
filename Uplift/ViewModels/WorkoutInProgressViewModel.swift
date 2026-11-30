@@ -146,7 +146,7 @@ extension WorkoutInProgressView {
         }
 
         var barTitle: String {
-            activeWorkout != nil ? Constants.WorkoutInProgress.title : "Save Workout"
+            activeWorkout != nil ? Constants.WorkoutInProgress.title : Constants.WorkoutSummary.saveTitle
         }
 
         var subtitleText: String {

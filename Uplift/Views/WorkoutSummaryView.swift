@@ -77,21 +77,8 @@ struct WorkoutSummaryView: View {
                 .padding(.horizontal, Constants.WorkoutSummary.headerTitlePadding)
 
             HStack {
-                Button {
-                    switch viewModel.mode {
-                    case .create:
-                        minimize()
-                    case .edit:
-                        viewModel.cancelEdit()
-                    case .view:
-                        close()
-                    }
-                } label: {
-                    if viewModel.isEditing {
-                        headerIcon(Constants.Images.chevronDown, size: Constants.WorkoutSummary.chevronSize)
-                    } else {
-                        headerIcon(Constants.Images.arrowLeft, size: Constants.WorkoutSummary.headerIconSize)
-                    }
+                Button(action: backTapped) {
+                    backIcon
                 }
 
                 Spacer()
@@ -115,6 +102,15 @@ struct WorkoutSummaryView: View {
             if viewModel.isEditing {
                 DividerLine()
             }
+        }
+    }
+
+    @ViewBuilder
+    private var backIcon: some View {
+        if viewModel.isEditing {
+            headerIcon(Constants.Images.chevronDown, size: Constants.WorkoutSummary.chevronSize)
+        } else {
+            headerIcon(Constants.Images.arrowLeft, size: Constants.WorkoutSummary.headerIconSize)
         }
     }
 
@@ -286,7 +282,7 @@ struct WorkoutSummaryView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(Constants.WorkoutSummary.ratingQuestionScale)
 
-            Slider(value: $viewModel.sliderRating, in: 0...5, step: 1)
+            Slider(value: $viewModel.sliderRating, in: viewModel.sliderRange, step: 1)
                 .tint(Constants.Colors.yellow)
 
             HStack(spacing: 0) {
@@ -321,7 +317,7 @@ struct WorkoutSummaryView: View {
             .foregroundStyle(Constants.Colors.gray04)
 
             HStack(spacing: Constants.WorkoutSummary.starSpacing) {
-                ForEach(1...5, id: \.self) { star in
+                ForEach(viewModel.stars, id: \.self) { star in
                     Constants.Images.star
                         .resizable()
                         .scaledToFit()
@@ -336,6 +332,17 @@ struct WorkoutSummaryView: View {
     }
 
     // MARK: - Supporting
+
+    private func backTapped() {
+        switch viewModel.mode {
+        case .create:
+            minimize()
+        case .edit:
+            viewModel.cancelEdit()
+        case .view:
+            close()
+        }
+    }
 
     private func minimize() {
         if let onMinimize {
@@ -413,7 +420,7 @@ struct WorkoutSummaryView: View {
     }
 
     private func starColor(_ star: Int) -> Color {
-        star <= (viewModel.rating ?? 0) ? Constants.Colors.yellow : Constants.Colors.gray01
+        viewModel.isStarFilled(star) ? Constants.Colors.yellow : Constants.Colors.gray01
     }
 
     private func chipColor(isSelected: Bool) -> Color {

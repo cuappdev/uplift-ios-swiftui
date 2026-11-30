@@ -349,6 +349,7 @@ struct Constants {
         static let ratingLabelSpacing: CGFloat = 8
         static let ratingQuestionScale: CGFloat = 0.8
         static let ratingSpacing: CGFloat = 20
+        static let saveTitle = "Save Workout"
         static let sectionSpacing: CGFloat = 24
         static let starSize: CGFloat = 40
         static let starSpacing: CGFloat = 24

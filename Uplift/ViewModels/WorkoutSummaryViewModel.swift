@@ -72,7 +72,7 @@ extension WorkoutSummaryView {
             mode = .view
         }
 
-        // MARK: - Helpers
+        // MARK: - Computed Properties
 
         var isEditing: Bool {
             mode != .view
@@ -95,12 +95,20 @@ extension WorkoutSummaryView {
             set { rating = Int(newValue.rounded()) }
         }
 
+        var sliderRange: ClosedRange<Double> {
+            0...Double(ratingLabels.count - 1)
+        }
+
+        var stars: ClosedRange<Int> {
+            1...(ratingLabels.count - 1)
+        }
+
         var ratingText: String? {
             rating.map { "\($0) · \(ratingLabels[$0])" }
         }
 
         var headerTitle: String {
-            isEditing ? "Save Workout" : summary.title
+            isEditing ? Constants.WorkoutSummary.saveTitle : summary.title
         }
 
         var locationText: String {
@@ -120,6 +128,12 @@ extension WorkoutSummaryView {
             let start = Self.dateFormatter.string(from: summary.startDate)
             guard let endDate = summary.endDate else { return start }
             return "\(start) - \(Self.timeFormatter.string(from: endDate))"
+        }
+
+        // MARK: - Helpers
+
+        func isStarFilled(_ star: Int) -> Bool {
+            star <= (rating ?? 0)
         }
 
         private static func makeFormatter(_ format: String) -> DateFormatter {
