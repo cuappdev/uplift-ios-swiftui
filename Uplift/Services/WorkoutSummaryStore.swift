@@ -12,7 +12,6 @@ import OSLog
 protocol WorkoutSummaryStoring {
     func summaries() -> [WorkoutSummary]
     func save(_ summary: WorkoutSummary)
-    func clear()
 }
 
 extension WorkoutSummaryStoring {
@@ -31,9 +30,20 @@ final class WorkoutSummaryStore: WorkoutSummaryStoring {
 
     // MARK: - Properties
 
+    private let account: () -> String?
     private let defaults: UserDefaults
 
-    init(defaults: UserDefaults = .standard) {
+    // summaries are kept per account so another account on the same phone never sees them
+    private var key: String {
+        "\(Constants.UserDefaultsKeys.workoutSummaries).\(account() ?? "")"
+    }
+
+    private var unreadableKey: String {
+        "\(Constants.UserDefaultsKeys.unreadableWorkoutSummaries).\(account() ?? "")"
+    }
+
+    init(defaults: UserDefaults = .standard, account: @escaping () -> String? = { UserSessionManager.shared.netID }) {
+        self.account = account
         self.defaults = defaults
     }
 
@@ -50,29 +60,24 @@ final class WorkoutSummaryStore: WorkoutSummaryStoring {
 
         do {
             let data = try JSONEncoder().encode(summaries)
-            defaults.set(data, forKey: Constants.UserDefaultsKeys.workoutSummaries)
+            defaults.set(data, forKey: key)
         } catch {
             Logger.services.error("Error in WorkoutSummaryStore.save: \(error.localizedDescription)")
         }
     }
 
-    func clear() {
-        defaults.removeObject(forKey: Constants.UserDefaultsKeys.workoutSummaries)
-        defaults.removeObject(forKey: Constants.UserDefaultsKeys.unreadableWorkoutSummaries)
-    }
-
     // MARK: - Helpers
 
     private func storedSummaries() -> [WorkoutSummary] {
-        guard let data = defaults.data(forKey: Constants.UserDefaultsKeys.workoutSummaries) else { return [] }
+        guard let data = defaults.data(forKey: key) else { return [] }
 
         do {
             return try JSONDecoder().decode([WorkoutSummary].self, from: data)
         } catch {
             Logger.services.error("Error in WorkoutSummaryStore.storedSummaries: \(error.localizedDescription)")
             // set the unreadable data aside instead of overwriting it, so new saves still go through
-            defaults.set(data, forKey: Constants.UserDefaultsKeys.unreadableWorkoutSummaries)
-            defaults.removeObject(forKey: Constants.UserDefaultsKeys.workoutSummaries)
+            defaults.set(data, forKey: unreadableKey)
+            defaults.removeObject(forKey: key)
             return []
         }
     }

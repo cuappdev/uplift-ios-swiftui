@@ -15,8 +15,12 @@ struct WorkoutSummaryTests {
 
     private let start = Calendar.current.date(from: DateComponents(year: 2024, month: 3, day: 29, hour: 18))!
 
-    private func makeStore() -> WorkoutSummaryStore {
-        WorkoutSummaryStore(defaults: UserDefaults(suiteName: "WorkoutSummaryTests.\(UUID().uuidString)")!)
+    private func makeStore(account: String = "abc123") -> WorkoutSummaryStore {
+        WorkoutSummaryStore(defaults: makeDefaults(), account: { account })
+    }
+
+    private func makeDefaults() -> UserDefaults {
+        UserDefaults(suiteName: "WorkoutSummaryTests.\(UUID().uuidString)")!
     }
 
     private func makeSummary(duration: TimeInterval = 2715, isAutoLogged: Bool = false) -> WorkoutSummary {
@@ -177,31 +181,43 @@ struct WorkoutSummaryTests {
 
     // MARK: - Store
 
-    @Test("the store replaces a summary by id & clears everything")
-    func storeReplacesAndClears() {
+    @Test("the store replaces a summary by id")
+    func storeReplacesById() {
         let store = makeStore()
         var summary = makeSummary()
 
         store.save(summary)
         summary.description = "Updated"
         store.save(summary)
-        #expect(store.summaries() == [summary])
 
-        store.clear()
+        #expect(store.summaries() == [summary])
+    }
+
+    @Test("each account only sees its own summaries, & gets them back after signing in again")
+    func storeKeepsSummariesPerAccount() {
+        let defaults = makeDefaults()
+        var account: String? = "abc123"
+        let store = WorkoutSummaryStore(defaults: defaults) { account }
+        store.save(makeSummary())
+
+        account = "xyz789"
         #expect(store.summaries().isEmpty)
+
+        account = "abc123"
+        #expect(store.summaries().count == 1)
     }
 
     @Test("unreadable saved data is set aside & new summaries still save")
     func storeRecoversFromUnreadableData() {
-        let defaults = UserDefaults(suiteName: "WorkoutSummaryTests.\(UUID().uuidString)")!
+        let defaults = makeDefaults()
         let unreadable = Data("not json".utf8)
-        defaults.set(unreadable, forKey: Constants.UserDefaultsKeys.workoutSummaries)
-        let store = WorkoutSummaryStore(defaults: defaults)
+        defaults.set(unreadable, forKey: "\(Constants.UserDefaultsKeys.workoutSummaries).abc123")
+        let store = WorkoutSummaryStore(defaults: defaults) { "abc123" }
 
         store.save(makeSummary())
 
         #expect(store.summaries().count == 1)
-        #expect(defaults.data(forKey: Constants.UserDefaultsKeys.unreadableWorkoutSummaries) == unreadable)
+        #expect(defaults.data(forKey: "\(Constants.UserDefaultsKeys.unreadableWorkoutSummaries).abc123") == unreadable)
     }
 
     @Test("saving another summary for the same workout replaces the old one")

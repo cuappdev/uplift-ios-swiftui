@@ -84,7 +84,6 @@ extension MainView {
             GymProximityManager.shared.disable()
             WorkoutReminderViewModel().clearWorkoutReminders()
             workoutViewModel.discard()
-            WorkoutSummaryStore(defaults: defaults).clear()
             resetOnboardingDraftState()
             sessionState = .signedOut
         }
