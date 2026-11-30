@@ -32,15 +32,14 @@ struct PersonalRecordEditorTests {
 
     @Test func ranksYourLiftsBeforeTheCatalog() throws {
         let records = try makeRecords()
-        records.log(lift: "Bench Press", weight: 225, reps: 2)
+        records.log(lift: "Hack Squat", weight: 225, reps: 2)
         let editor = PersonalRecordEditor.ViewModel(records: records, lift: "")
 
-        editor.searchText = "press"
+        editor.searchText = "squat"
         let names = editor.searchResults.map(\.name)
 
-        #expect(names.first == "Bench Press")
-        #expect(names.filter { $0 == "Bench Press" }.count == 1)
-        #expect(names.contains("Leg Press"))
+        #expect(names.prefix(2) == ["Hack Squat", "Squat"])
+        #expect(names.filter { $0 == "Hack Squat" }.count == 1)
         #expect(editor.searchResults.first?.detail == "PR 225 lb")
     }
 
@@ -78,6 +77,9 @@ struct PersonalRecordEditorTests {
             editor.searchText = nickname
             #expect(editor.addTitle == nil)
         }
+
+        editor.searchText = "5x5 squat"
+        #expect(editor.addTitle == "Add “5x5 Squat”")
 
         editor.searchText = String(repeating: "a", count: 60)
         #expect(editor.searchText.count == Constants.PersonalRecords.maxNameLength)
@@ -156,6 +158,10 @@ struct PersonalRecordEditorTests {
         #expect(editor.weightText.isEmpty)
         editor.stepWeight(by: -1)
         #expect(editor.weightText.isEmpty)
+
+        editor.weightText = "1998"
+        editor.stepWeight(by: 1)
+        #expect(editor.weightText == "2000")
 
         editor.stepReps(by: -1)
         #expect(editor.reps == 1)

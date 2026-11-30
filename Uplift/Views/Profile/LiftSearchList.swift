@@ -40,7 +40,7 @@ struct LiftSearchList: View {
                 .foregroundStyle(Constants.Colors.gray04)
 
             TextField(
-                "",
+                "Search or add a lift",
                 text: $viewModel.searchText,
                 prompt: Text("Search or add a lift")
                     .foregroundColor(Constants.Colors.gray04)

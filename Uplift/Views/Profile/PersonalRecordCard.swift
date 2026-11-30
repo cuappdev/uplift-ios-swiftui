@@ -85,7 +85,10 @@ struct PersonalRecordCard: View {
 
                 if let best = record.best {
                     RuleMark(y: .value("PR", best.weight))
-                        .lineStyle(StrokeStyle(lineWidth: 1, dash: Constants.PersonalRecords.recordLineDash))
+                        .lineStyle(StrokeStyle(
+                            lineWidth: Constants.PersonalRecords.recordLineWidth,
+                            dash: Constants.PersonalRecords.recordLineDash
+                        ))
                 }
             }
             .foregroundStyle(textColor)

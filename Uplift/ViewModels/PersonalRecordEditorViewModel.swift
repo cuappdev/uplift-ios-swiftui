@@ -164,7 +164,10 @@ extension PersonalRecordEditor {
 
         private var newLiftName: String {
             let name = records.displayName(for: searchText)
-            return name == name.lowercased() ? name.capitalized : name
+            guard name == name.lowercased() else { return name }
+
+            // only the first letter of each word, so "5x5 squat" doesn't become "5X5 Squat"
+            return name.split(separator: " ").map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
         }
 
         // exact, then starts with, then a word starts with, then nicknames, then anywhere

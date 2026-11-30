@@ -666,6 +666,7 @@ struct Constants {
         static let historySpacing: CGFloat = 12
         static let liftScale: CGFloat = 0.7
         static let recordLineDash: [CGFloat] = [4, 3]
+        static let recordLineWidth: CGFloat = 1
         static let sealSize: CGFloat = 68
         static let subtitleOpacity = 0.75
         static let swipeAnimation = Animation.spring(response: 0.45, dampingFraction: 0.75)
