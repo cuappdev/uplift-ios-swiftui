@@ -50,10 +50,12 @@ struct WorkoutInProgressTests {
         activityManager: WorkoutActivityManaging? = nil
     ) -> WorkoutInProgressView.ViewModel {
         let date = date ?? now
+        let defaults = defaults ?? makeDefaults()
         return WorkoutInProgressView.ViewModel(
             activityManager: activityManager ?? MockWorkoutActivityManager(),
-            defaults: defaults ?? makeDefaults(),
-            now: { date }
+            defaults: defaults,
+            now: { date },
+            summaryStore: WorkoutSummaryStore(defaults: defaults)
         )
     }
 
@@ -151,9 +153,10 @@ struct WorkoutInProgressTests {
         #expect(defaults.data(forKey: Constants.UserDefaultsKeys.activeWorkout) == nil)
     }
 
-    @Test("finishing hands the workout off to a summary")
+    @Test("finishing hands the workout off to a summary & logs it")
     func finishShowsSummary() throws {
-        let viewModel = makeViewModel()
+        let defaults = makeDefaults()
+        let viewModel = makeViewModel(defaults: defaults)
         viewModel.start(gym: nil, workoutId: "1")
 
         viewModel.finish()
@@ -161,6 +164,7 @@ struct WorkoutInProgressTests {
         let summary = try #require(viewModel.finishedSummary)
         #expect(summary.workoutId == "1")
         #expect(summary.endDate >= summary.startDate)
+        #expect(WorkoutSummaryStore(defaults: defaults).summary(for: "1") == summary)
     }
 
     @Test("discarding clears the workout and closes the screen")

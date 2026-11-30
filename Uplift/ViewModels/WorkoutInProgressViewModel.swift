@@ -34,17 +34,20 @@ extension WorkoutInProgressView {
         private let activityManager: WorkoutActivityManaging
         private let defaults: UserDefaults
         private let now: () -> Date
+        private let summaryStore: WorkoutSummaryStoring
         private var quickStartGym: Gym?
         private var quickStartWorkoutId: String?
 
         init(
             activityManager: WorkoutActivityManaging = WorkoutActivityManager.shared,
             defaults: UserDefaults = .standard,
-            now: @escaping () -> Date = Date.init
+            now: @escaping () -> Date = Date.init,
+            summaryStore: WorkoutSummaryStoring = WorkoutSummaryStore()
         ) {
             self.activityManager = activityManager
             self.defaults = defaults
             self.now = now
+            self.summaryStore = summaryStore
 
             let data = defaults.data(forKey: Constants.UserDefaultsKeys.activeWorkout)
             let workout = data.flatMap { try? JSONDecoder().decode(ActiveWorkout.self, from: $0) }
@@ -98,7 +101,9 @@ extension WorkoutInProgressView {
                 return nil
             }
 
-            finishedSummary = WorkoutSummary(activeWorkout: workout, endDate: min(now(), workout.autoEndDate))
+            let summary = WorkoutSummary(activeWorkout: workout, endDate: min(now(), workout.autoEndDate))
+            summaryStore.save(summary)
+            finishedSummary = summary
 
             return workout
         }

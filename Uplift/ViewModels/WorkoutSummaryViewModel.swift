@@ -45,8 +45,11 @@ extension WorkoutSummaryView {
             return formatter
         }()
 
-        init(summary: WorkoutSummary, mode: Mode) {
+        private let store: WorkoutSummaryStoring
+
+        init(summary: WorkoutSummary, mode: Mode, store: WorkoutSummaryStoring = WorkoutSummaryStore()) {
             self.mode = mode
+            self.store = store
             self.summary = summary
             self.description = summary.description
             self.muscleGroups = summary.muscleGroups
@@ -78,6 +81,7 @@ extension WorkoutSummaryView {
             summary.description = description
             summary.muscleGroups = muscleGroups
             summary.rating = rating
+            store.save(summary)
             mode = .view
         }
 
