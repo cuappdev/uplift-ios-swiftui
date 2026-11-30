@@ -72,6 +72,7 @@ struct MainView: View {
         }
         .background(Color.white)
         .animation(Constants.WorkoutInProgress.expandAnimation, value: workoutViewModel.isExpanded)
+        .animation(Constants.WorkoutInProgress.expandAnimation, value: workoutViewModel.isSummaryExpanded)
         .showModal($workoutViewModel.showsQuickStart) {
             QuickStartWorkoutModal(onStart: startQuickStart, onDismiss: dismissQuickStart)
         }
@@ -116,13 +117,16 @@ struct MainView: View {
                 WorkoutInProgressView(viewModel: workoutViewModel, namespace: workoutNamespace)
                     .ignoresSafeArea(edges: .bottom)
                     .transition(.hideOnRemoval)
-            } else if let summary = workoutViewModel.finishedSummary {
-                WorkoutSummaryView(summary: summary) {
-                    workoutViewModel.finishedSummary = nil
-                }
-                .id(summary.id)
+            } else if workoutViewModel.isSummaryExpanded, let summaryViewModel = workoutViewModel.summaryViewModel {
+                WorkoutSummaryView(
+                    viewModel: summaryViewModel,
+                    namespace: workoutNamespace,
+                    onMinimize: { workoutViewModel.isSummaryExpanded = false },
+                    onClose: workoutViewModel.closeSummary
+                )
+                .id(ObjectIdentifier(summaryViewModel))
                 .ignoresSafeArea(.container, edges: .bottom)
-                .transition(.identity)
+                .transition(.hideOnRemoval)
             }
         }
     }

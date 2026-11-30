@@ -20,7 +20,7 @@ struct MinimizedWorkoutBar: View {
 
     var body: some View {
         Button {
-            viewModel.isExpanded = true
+            viewModel.expandBar()
         } label: {
             ZStack {
                 HStack {
@@ -66,15 +66,23 @@ struct MinimizedWorkoutBar: View {
 
     private var details: some View {
         VStack(spacing: 4) {
-            Text(Constants.WorkoutInProgress.title)
+            Text(viewModel.barTitle)
                 .font(Constants.Fonts.h2)
                 .foregroundStyle(Constants.Colors.black)
                 .matchedGeometryEffect(id: Constants.WorkoutInProgress.titleId, in: namespace)
 
-            TimelineView(.periodic(from: viewModel.activeWorkout?.startDate ?? .now, by: 1)) { context in
+            subtitle
+                .font(Constants.Fonts.bodyNormal)
+                .foregroundStyle(Constants.Colors.gray04)
+                .fadeInOnAppear()
+        }
+    }
+
+    @ViewBuilder
+    private var subtitle: some View {
+        if let workout = viewModel.activeWorkout {
+            TimelineView(.periodic(from: workout.startDate, by: 1)) { context in
                 Text("Duration: \(viewModel.durationText(at: context.date))")
-                    .font(Constants.Fonts.bodyNormal)
-                    .foregroundStyle(Constants.Colors.gray04)
                     .onChange(of: context.date) { date in
                         viewModel.finishIfExpired(at: date)
                     }
@@ -82,7 +90,8 @@ struct MinimizedWorkoutBar: View {
                         viewModel.finishIfExpired(at: context.date)
                     }
             }
-            .fadeInOnAppear()
+        } else if let summary = viewModel.finishedSummary {
+            Text(summary.title)
         }
     }
 

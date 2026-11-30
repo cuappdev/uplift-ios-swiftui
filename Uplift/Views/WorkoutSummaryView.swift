@@ -16,12 +16,28 @@ struct WorkoutSummaryView: View {
     @State private var isSlidingAway = false
     @StateObject private var viewModel: ViewModel
 
+    let namespace: Namespace.ID?
+    let onMinimize: (() -> Void)?
     let onClose: (() -> Void)?
 
     // MARK: - Init
 
-    init(summary: WorkoutSummary, mode: ViewModel.Mode? = nil, onClose: (() -> Void)? = nil) {
-        _viewModel = StateObject(wrappedValue: ViewModel(summary: summary, mode: mode))
+    init(summary: WorkoutSummary) {
+        _viewModel = StateObject(wrappedValue: ViewModel(summary: summary))
+        self.namespace = nil
+        self.onMinimize = nil
+        self.onClose = nil
+    }
+
+    init(
+        viewModel: ViewModel,
+        namespace: Namespace.ID,
+        onMinimize: @escaping () -> Void,
+        onClose: @escaping () -> Void
+    ) {
+        _viewModel = StateObject(wrappedValue: viewModel)
+        self.namespace = namespace
+        self.onMinimize = onMinimize
         self.onClose = onClose
     }
 
@@ -43,6 +59,7 @@ struct WorkoutSummaryView: View {
             Constants.WorkoutInProgress.cardShape
                 .fill(Constants.Colors.white)
                 .ignoresSafeArea()
+                .matchedGeometry(id: Constants.WorkoutInProgress.cardId, in: namespace)
         }
         .slidesAway(isSlidingAway)
         .navigationBarBackButtonHidden(true)
@@ -55,13 +72,17 @@ struct WorkoutSummaryView: View {
                 .font(Constants.Fonts.h2)
                 .foregroundStyle(Constants.Colors.black)
                 .lineLimit(1)
+                .matchedGeometry(id: Constants.WorkoutInProgress.titleId, in: namespace)
                 .padding(.horizontal, Constants.WorkoutSummary.headerTitlePadding)
 
             HStack {
                 Button {
-                    if viewModel.mode == .edit {
+                    switch viewModel.mode {
+                    case .create:
+                        minimize()
+                    case .edit:
                         viewModel.cancelEdit()
-                    } else {
+                    case .view:
                         close()
                     }
                 } label: {
@@ -316,6 +337,14 @@ struct WorkoutSummaryView: View {
 
     // MARK: - Supporting
 
+    private func minimize() {
+        if let onMinimize {
+            onMinimize()
+        } else {
+            close()
+        }
+    }
+
     private func close() {
         if let onClose {
             $isSlidingAway.slideAway(then: onClose)
@@ -417,7 +446,19 @@ struct WorkoutSummaryView: View {
                 startDate: Date.now.addingTimeInterval(-2715)
             ),
             endDate: Date.now
-        ),
-        mode: .create
+        )
     )
+}
+
+private extension View {
+
+    @ViewBuilder
+    func matchedGeometry(id: String, in namespace: Namespace.ID?) -> some View {
+        if let namespace {
+            matchedGeometryEffect(id: id, in: namespace)
+        } else {
+            self
+        }
+    }
+
 }

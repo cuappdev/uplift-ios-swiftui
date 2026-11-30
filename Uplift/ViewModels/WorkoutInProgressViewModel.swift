@@ -21,7 +21,9 @@ extension WorkoutInProgressView {
             }
         }
 
-        @Published var finishedSummary: WorkoutSummary?
+        @Published private(set) var finishedSummary: WorkoutSummary?
+        @Published private(set) var summaryViewModel: WorkoutSummaryView.ViewModel?
+        @Published var isSummaryExpanded = false
 
         @Published private var expanded = false
         @Published var showsQuickStart = false
@@ -81,6 +83,7 @@ extension WorkoutInProgressView {
                 startDate: now()
             )
             activeWorkout = workout
+            closeSummary()
             activityManager.start(workout)
         }
 
@@ -117,6 +120,20 @@ extension WorkoutInProgressView {
             isExpanded = activeWorkout != nil
         }
 
+        func expandBar() {
+            if activeWorkout != nil {
+                isExpanded = true
+            } else {
+                isSummaryExpanded = finishedSummary != nil
+            }
+        }
+
+        func closeSummary() {
+            finishedSummary = nil
+            summaryViewModel = nil
+            isSummaryExpanded = false
+        }
+
         func discard() {
             activeWorkout = nil
             expanded = false
@@ -124,7 +141,11 @@ extension WorkoutInProgressView {
         }
 
         var showsMinimizedBar: Bool {
-            activeWorkout != nil && !isExpanded
+            activeWorkout != nil ? !isExpanded : finishedSummary != nil && !isSummaryExpanded
+        }
+
+        var barTitle: String {
+            activeWorkout != nil ? Constants.WorkoutInProgress.title : "Save Workout"
         }
 
         var subtitleText: String {
@@ -159,6 +180,8 @@ extension WorkoutInProgressView {
         private func log(_ summary: WorkoutSummary) {
             summaryStore.save(summary)
             finishedSummary = summary
+            summaryViewModel = WorkoutSummaryView.ViewModel(summary: summary, store: summaryStore)
+            isSummaryExpanded = true
         }
 
         private func elapsedSeconds(at now: Date) -> Int {

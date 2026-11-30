@@ -179,6 +179,35 @@ struct WorkoutInProgressTests {
         #expect(WorkoutSummaryStore(defaults: defaults).summary(for: "1") == summary)
     }
 
+    @Test("minimizing the summary shows the bar until it's opened again")
+    func minimizesSummary() {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: nil)
+        viewModel.finish()
+        #expect(viewModel.isSummaryExpanded)
+        #expect(!viewModel.showsMinimizedBar)
+
+        viewModel.isSummaryExpanded = false
+        #expect(viewModel.showsMinimizedBar)
+        #expect(viewModel.barTitle == "Save Workout")
+
+        viewModel.expandBar()
+        #expect(viewModel.isSummaryExpanded)
+    }
+
+    @Test("starting a new workout drops the unsaved summary")
+    func startClearsSummary() {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: nil)
+        viewModel.finish()
+
+        viewModel.start(gym: nil, workoutId: nil)
+
+        #expect(viewModel.finishedSummary == nil)
+        #expect(viewModel.summaryViewModel == nil)
+        #expect(viewModel.barTitle == Constants.WorkoutInProgress.title)
+    }
+
     @Test("discarding clears the workout and closes the screen")
     func discardClears() {
         let viewModel = makeViewModel()
