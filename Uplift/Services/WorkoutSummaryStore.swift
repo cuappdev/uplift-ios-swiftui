@@ -36,12 +36,12 @@ final class WorkoutSummaryStore: WorkoutSummaryStoring {
     // MARK: - Functions
 
     func summaries() -> [WorkoutSummary] {
-        guard let data = defaults.data(forKey: Constants.UserDefaultsKeys.workoutSummaries) else { return [] }
-        return (try? JSONDecoder().decode([WorkoutSummary].self, from: data)) ?? []
+        storedSummaries() ?? []
     }
 
     func save(_ summary: WorkoutSummary) {
-        var summaries = summaries()
+        // writing over data that can't be read would wipe every saved summary
+        guard var summaries = storedSummaries() else { return }
         summaries.removeAll { $0.id == summary.id || ($0.workoutId != nil && $0.workoutId == summary.workoutId) }
         summaries.append(summary)
 
@@ -55,6 +55,19 @@ final class WorkoutSummaryStore: WorkoutSummaryStoring {
 
     func clear() {
         defaults.removeObject(forKey: Constants.UserDefaultsKeys.workoutSummaries)
+    }
+
+    // MARK: - Helpers
+
+    private func storedSummaries() -> [WorkoutSummary]? {
+        guard let data = defaults.data(forKey: Constants.UserDefaultsKeys.workoutSummaries) else { return [] }
+
+        do {
+            return try JSONDecoder().decode([WorkoutSummary].self, from: data)
+        } catch {
+            Logger.services.error("Error in WorkoutSummaryStore.storedSummaries: \(error.localizedDescription)")
+            return nil
+        }
     }
 
 }
