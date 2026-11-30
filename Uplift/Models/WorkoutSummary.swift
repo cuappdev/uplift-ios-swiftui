@@ -41,7 +41,7 @@ extension WorkoutSummary {
             muscleGroups: [],
             rating: nil,
             startDate: activeWorkout.startDate,
-            title: "\(activeWorkout.startDate.formatted(.dateTime.month(.abbreviated).day())) Workout",
+            title: Self.title(for: activeWorkout.startDate),
             workoutId: activeWorkout.workoutId
         )
     }
@@ -57,9 +57,14 @@ extension WorkoutSummary {
             muscleGroups: [],
             rating: nil,
             startDate: startDate,
-            title: "\(startDate.formatted(.dateTime.month(.abbreviated).day())) Workout",
+            title: Self.title(for: startDate),
             workoutId: workout.id
         )
+    }
+
+    private static func title(for date: Date) -> String {
+        let day = date.formatted(.dateTime.month(.abbreviated).day().locale(Locale(identifier: "en_US_POSIX")))
+        return "\(day) Workout"
     }
 
 }

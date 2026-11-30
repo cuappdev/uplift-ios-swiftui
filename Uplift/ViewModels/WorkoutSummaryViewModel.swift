@@ -29,21 +29,8 @@ extension WorkoutSummaryView {
 
         let ratingLabels = ["Off day", "Low", "Decent", "Good", "Great", "Excellent"]
 
-        private static let dateFormatter: DateFormatter = {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "d MMM yyyy, h:mma"
-            formatter.amSymbol = "am"
-            formatter.pmSymbol = "pm"
-            return formatter
-        }()
-
-        private static let timeFormatter: DateFormatter = {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "h:mma"
-            formatter.amSymbol = "am"
-            formatter.pmSymbol = "pm"
-            return formatter
-        }()
+        private static let dateFormatter = makeFormatter("d MMM yyyy, h:mma")
+        private static let timeFormatter = makeFormatter("h:mma")
 
         private let store: WorkoutSummaryStoring
 
@@ -133,6 +120,15 @@ extension WorkoutSummaryView {
             let start = Self.dateFormatter.string(from: summary.startDate)
             guard let endDate = summary.endDate else { return start }
             return "\(start) - \(Self.timeFormatter.string(from: endDate))"
+        }
+
+        private static func makeFormatter(_ format: String) -> DateFormatter {
+            let formatter = DateFormatter()
+            formatter.locale = Locale(identifier: "en_US_POSIX")
+            formatter.dateFormat = format
+            formatter.amSymbol = "am"
+            formatter.pmSymbol = "pm"
+            return formatter
         }
 
     }
