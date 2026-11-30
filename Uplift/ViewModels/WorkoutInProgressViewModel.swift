@@ -131,6 +131,8 @@ extension WorkoutInProgressView {
             if activeWorkout != nil {
                 isExpanded = true
             } else {
+                // it may have been edited from history while it was minimized
+                summaryViewModel?.reloadSavedSummary()
                 isSummaryExpanded = finishedSummary != nil
             }
         }

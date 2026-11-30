@@ -21,6 +21,10 @@ extension WorkoutSummaryStoring {
         summaries().first { $0.workoutId == workoutId }
     }
 
+    func summary(matching summary: WorkoutSummary) -> WorkoutSummary? {
+        summaries().first { $0.id == summary.id || ($0.workoutId != nil && $0.workoutId == summary.workoutId) }
+    }
+
 }
 
 final class WorkoutSummaryStore: WorkoutSummaryStoring {

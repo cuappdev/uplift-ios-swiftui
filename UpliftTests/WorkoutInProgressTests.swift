@@ -226,6 +226,26 @@ struct WorkoutInProgressTests {
         #expect(viewModel.isSummaryExpanded)
     }
 
+    @Test("reopening the save card shows changes saved from history instead of overwriting them")
+    func reopenedSummaryUsesSavedChanges() throws {
+        let defaults = makeDefaults()
+        let viewModel = makeViewModel(defaults: defaults)
+        viewModel.start(gym: nil, workoutId: "1")
+        viewModel.finish()
+        viewModel.minimizeSummary()
+
+        let store = WorkoutSummaryStore(defaults: defaults)
+        let fromHistory = WorkoutSummaryView.ViewModel(summary: try #require(store.summary(for: "1")), store: store)
+        fromHistory.description = "Leg day"
+        fromHistory.save()
+
+        viewModel.expandBar()
+
+        let reopened = try #require(viewModel.summaryViewModel)
+        #expect(reopened.description == "Leg day")
+        #expect(reopened.mode == .view)
+    }
+
     @Test("starting a new workout drops the unsaved summary")
     func startClearsSummary() {
         let viewModel = makeViewModel()

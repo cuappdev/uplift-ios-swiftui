@@ -64,6 +64,18 @@ extension WorkoutSummaryView {
             mode = .view
         }
 
+        func reloadSavedSummary() {
+            guard let saved = store.summary(matching: summary), saved != summary else { return }
+
+            summary = saved
+            description = saved.description
+            muscleGroups = saved.muscleGroups
+            rating = saved.rating
+            if saved.hasDetails {
+                mode = .view
+            }
+        }
+
         func save() {
             summary.description = description
             summary.muscleGroups = muscleGroups
