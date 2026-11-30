@@ -39,35 +39,41 @@ struct WorkoutSummaryView: View {
     }
 
     private var header: some View {
-        HStack {
-            Button {
-                if viewModel.mode == .edit {
-                    viewModel.cancelEdit()
-                } else {
-                    dismiss()
-                }
-            } label: {
-                headerIcon(viewModel.isEditing ? Constants.Images.chevronDown : Constants.Images.arrowLeft)
-            }
-
-            Spacer()
-
+        ZStack {
             Text(viewModel.headerTitle)
                 .font(Constants.Fonts.h2)
                 .foregroundStyle(Constants.Colors.black)
                 .lineLimit(1)
+                .padding(.horizontal, Constants.WorkoutSummary.headerTitlePadding)
 
-            Spacer()
+            HStack {
+                Button {
+                    if viewModel.mode == .edit {
+                        viewModel.cancelEdit()
+                    } else {
+                        dismiss()
+                    }
+                } label: {
+                    if viewModel.isEditing {
+                        headerIcon(Constants.Images.chevronDown, size: Constants.WorkoutSummary.chevronSize)
+                    } else {
+                        headerIcon(Constants.Images.arrowLeft, size: Constants.WorkoutSummary.headerIconSize)
+                    }
+                }
 
-            Button {
-                viewModel.edit()
-            } label: {
-                headerIcon(Constants.Images.pencil)
+                Spacer()
+
+                Button {
+                    viewModel.edit()
+                } label: {
+                    headerIcon(Constants.Images.pencil, size: Constants.WorkoutSummary.headerIconSize)
+                }
+                .opacity(viewModel.showsEditIcon ? 1 : 0)
+                .disabled(!viewModel.showsEditIcon)
             }
-            .opacity(viewModel.showsEditIcon ? 1 : 0)
-            .disabled(!viewModel.showsEditIcon)
         }
-        .padding(Constants.WorkoutSummary.headerPadding)
+        .padding(.horizontal, Constants.WorkoutSummary.headerHorizontalPadding)
+        .padding(.vertical, Constants.WorkoutSummary.headerVerticalPadding)
         .background {
             (viewModel.isEditing ? Constants.Colors.white : Constants.Colors.lightGray)
                 .ignoresSafeArea(edges: .top)
@@ -217,14 +223,18 @@ struct WorkoutSummaryView: View {
                 .foregroundStyle(viewModel.isEditing ? Constants.Colors.gray04 : Constants.Colors.black)
 
             if viewModel.isEditing {
-                TextField(
-                    "How did your workout go? Leave some notes here...",
-                    text: $viewModel.description,
-                    axis: .vertical
-                )
-                .font(Constants.Fonts.bodyNormal)
-                .foregroundStyle(Constants.Colors.black)
-                .lineLimit(2...6)
+                TextField("", text: $viewModel.description, axis: .vertical)
+                    .font(Constants.Fonts.bodyNormal)
+                    .foregroundStyle(Constants.Colors.black)
+                    .lineLimit(2...6)
+                    .overlay(alignment: .topLeading) {
+                        if viewModel.description.isEmpty {
+                            Text("How did your workout go? Leave some notes here...")
+                                .font(Constants.Fonts.bodyNormal)
+                                .foregroundStyle(Constants.Colors.gray03)
+                                .allowsHitTesting(false)
+                        }
+                    }
             } else {
                 Text(viewModel.description)
                     .font(Constants.Fonts.bodyNormal)
@@ -239,6 +249,8 @@ struct WorkoutSummaryView: View {
             Text("How satisfied were you with today’s workout?")
                 .font(Constants.Fonts.f2Regular)
                 .foregroundStyle(Constants.Colors.gray04)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
 
             Slider(value: $viewModel.sliderRating, in: 0...5, step: 1)
                 .tint(Constants.Colors.yellow)
@@ -316,15 +328,13 @@ struct WorkoutSummaryView: View {
         .frame(maxWidth: .infinity)
     }
 
-    private func headerIcon(_ image: Image) -> some View {
+    private func headerIcon(_ image: Image, size: CGFloat) -> some View {
         image
+            .renderingMode(.template)
             .resizable()
             .scaledToFit()
             .foregroundStyle(Constants.Colors.black)
-            .frame(
-                width: Constants.WorkoutSummary.headerIconSize,
-                height: Constants.WorkoutSummary.headerIconSize
-            )
+            .frame(width: size, height: size)
     }
 
     private func muscleGroupChip(_ muscleGroup: WorkoutMuscleGroup, isSelected: Bool) -> some View {
@@ -338,7 +348,7 @@ struct WorkoutSummaryView: View {
                 )
 
             Text(muscleGroup.title)
-                .font(Constants.Fonts.bodyMedium)
+                .font(Constants.Fonts.labelMedium)
         }
         .foregroundStyle(Constants.Colors.black)
         .padding(.horizontal, Constants.WorkoutSummary.chipHorizontalPadding)
