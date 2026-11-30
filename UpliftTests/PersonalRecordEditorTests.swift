@@ -74,6 +74,11 @@ struct PersonalRecordEditorTests {
         editor.searchText = "landmine press"
         #expect(editor.addTitle == "Add “Landmine Press”")
 
+        for nickname in ["ohp", "db row", "military press"] {
+            editor.searchText = nickname
+            #expect(editor.addTitle == nil)
+        }
+
         editor.searchText = String(repeating: "a", count: 60)
         #expect(editor.searchText.count == Constants.PersonalRecords.maxNameLength)
     }

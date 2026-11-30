@@ -143,13 +143,23 @@ extension PersonalRecordEditor {
         }
 
         var addTitle: String? {
-            let key = Lift.key(for: query)
-            guard !key.isEmpty, !searchResults.contains(where: { Lift.key(for: $0.name) == key }) else { return nil }
-            return "Add “\(newLiftName)”"
+            let keys = [Lift.key(for: query), Lift.key(for: expandedQuery)]
+            guard !keys[0].isEmpty else { return nil }
+
+            let isExisting = searchResults.contains { row in
+                keys.contains(Lift.key(for: row.name)) || Lift.named(row.name)?.nicknames.contains(query) == true
+            }
+            return isExisting ? nil : "Add “\(newLiftName)”"
         }
 
         private var query: String {
             records.displayName(for: searchText.replacingOccurrences(of: "-", with: " ")).lowercased()
+        }
+
+        private var expandedQuery: String {
+            query.split(separator: " ")
+                .map { Constants.PersonalRecords.shorthands[String($0)] ?? String($0) }
+                .joined(separator: " ")
         }
 
         private var newLiftName: String {
@@ -160,9 +170,7 @@ extension PersonalRecordEditor {
         // exact, then starts with, then a word starts with, then nicknames, then anywhere
         private func rank(_ name: String, nicknames: [String] = []) -> Int? {
             let name = name.lowercased().replacingOccurrences(of: "-", with: " ")
-            let query = self.query.split(separator: " ")
-                .map { Constants.PersonalRecords.shorthands[String($0)] ?? String($0) }
-                .joined(separator: " ")
+            let query = expandedQuery
 
             if name == query { return 0 }
             if name.hasPrefix(query) { return 1 }
