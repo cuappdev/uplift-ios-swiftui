@@ -45,7 +45,13 @@ struct PersonalRecordEditorTests {
     }
 
     @Test func findsNicknamesAndShorthands() throws {
-        let editor = PersonalRecordEditor.ViewModel(records: try makeRecords(), lift: "")
+        let records = try makeRecords()
+        records.log(lift: "Overhead Press", weight: 95, reps: 5)
+        let editor = PersonalRecordEditor.ViewModel(records: records, lift: "")
+
+        editor.searchText = "ohp"
+        #expect(editor.searchResults.first?.name == "Overhead Press")
+        #expect(editor.searchResults.first?.detail == "PR 95 lb")
 
         editor.searchText = "rdl"
         #expect(editor.searchResults.first?.name == "Romanian Deadlift")

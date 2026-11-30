@@ -129,7 +129,10 @@ extension PersonalRecordEditor {
 
         var searchResults: [Row] {
             let yours = records.records
-                .compactMap { record in rank(record.lift).map { ($0, row(for: record)) } }
+                .compactMap { record in
+                    let nicknames = Lift.named(record.lift)?.nicknames ?? []
+                    return rank(record.lift, nicknames: nicknames).map { ($0, row(for: record)) }
+                }
             let yourKeys = Set(records.records.map { Lift.key(for: $0.lift) })
             let catalog = Lift.catalog
                 .filter { !yourKeys.contains(Lift.key(for: $0.name)) }
