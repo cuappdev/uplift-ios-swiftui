@@ -280,6 +280,7 @@ struct Constants {
 
         // Workout In Progress
         static let activeWorkout = "activeWorkout"
+        static let workoutSummaries = "workoutSummaries"
     }
 
     /// Constants used for the workout live activity
