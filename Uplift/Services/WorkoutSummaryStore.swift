@@ -41,7 +41,8 @@ final class WorkoutSummaryStore: WorkoutSummaryStoring {
     }
 
     func save(_ summary: WorkoutSummary) {
-        var summaries = summaries().filter { $0.id != summary.id }
+        var summaries = summaries()
+        summaries.removeAll { $0.id == summary.id || ($0.workoutId != nil && $0.workoutId == summary.workoutId) }
         summaries.append(summary)
 
         do {

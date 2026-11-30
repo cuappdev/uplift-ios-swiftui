@@ -150,4 +150,22 @@ struct WorkoutSummaryTests {
         #expect(store.summaries().isEmpty)
     }
 
+    @Test("saving another summary for the same workout replaces the old one")
+    func storeKeepsOneSummaryPerWorkout() throws {
+        let store = makeStore()
+        let workout = Workout(
+            id: "1",
+            userId: 1,
+            workoutTime: "2024-03-29T18:00:00-04:00",
+            facilityId: 1,
+            gymName: "Teagle"
+        )
+
+        store.save(try #require(WorkoutSummary(workout: workout)))
+        store.save(makeSummary())
+
+        #expect(store.summaries().count == 1)
+        #expect(store.summary(for: "1")?.isAutoLogged == false)
+    }
+
 }
