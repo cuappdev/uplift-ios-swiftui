@@ -140,6 +140,25 @@ struct WorkoutInProgressTests {
         #expect(!viewModel.isExpanded)
     }
 
+    @Test("finishing after the workout already auto-ended still logs an automatic summary")
+    func lateFinishIsAutoLogged() throws {
+        var clock = now
+        let viewModel = WorkoutInProgressView.ViewModel(
+            activityManager: MockWorkoutActivityManager(),
+            defaults: makeDefaults(),
+            now: { clock },
+            summaryStore: WorkoutSummaryStore(defaults: makeDefaults())
+        )
+        viewModel.start(gym: nil, workoutId: nil)
+
+        clock = now + maxDuration + 60
+        viewModel.finish()
+
+        let summary = try #require(viewModel.finishedSummary)
+        #expect(summary.isAutoLogged)
+        #expect(summary.endDate == now + maxDuration)
+    }
+
     @Test("an auto-ended workout is logged as an automatic summary")
     func autoFinishLogsSummary() throws {
         let viewModel = makeViewModel()

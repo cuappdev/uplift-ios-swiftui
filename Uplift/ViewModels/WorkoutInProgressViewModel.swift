@@ -101,11 +101,18 @@ extension WorkoutInProgressView {
 
         @discardableResult
         func finish() -> ActiveWorkout? {
-            guard let workout = finish(at: now()) else {
+            let date = now()
+            guard let workout = finish(at: date) else {
                 return nil
             }
 
-            log(WorkoutSummary(activeWorkout: workout, endDate: min(now(), workout.autoEndDate)))
+            log(
+                WorkoutSummary(
+                    activeWorkout: workout,
+                    endDate: min(date, workout.autoEndDate),
+                    isAutoLogged: workout.isFinished(at: date)
+                )
+            )
             return workout
         }
 
