@@ -191,8 +191,8 @@ struct WorkoutSummaryTests {
         #expect(store.summaries().isEmpty)
     }
 
-    @Test("saving doesn't overwrite summaries it can't read")
-    func storeKeepsUnreadableData() {
+    @Test("unreadable saved data is set aside & new summaries still save")
+    func storeRecoversFromUnreadableData() {
         let defaults = UserDefaults(suiteName: "WorkoutSummaryTests.\(UUID().uuidString)")!
         let unreadable = Data("not json".utf8)
         defaults.set(unreadable, forKey: Constants.UserDefaultsKeys.workoutSummaries)
@@ -200,8 +200,8 @@ struct WorkoutSummaryTests {
 
         store.save(makeSummary())
 
-        #expect(store.summaries().isEmpty)
-        #expect(defaults.data(forKey: Constants.UserDefaultsKeys.workoutSummaries) == unreadable)
+        #expect(store.summaries().count == 1)
+        #expect(defaults.data(forKey: Constants.UserDefaultsKeys.unreadableWorkoutSummaries) == unreadable)
     }
 
     @Test("saving another summary for the same workout replaces the old one")

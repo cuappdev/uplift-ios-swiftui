@@ -36,12 +36,11 @@ final class WorkoutSummaryStore: WorkoutSummaryStoring {
     // MARK: - Functions
 
     func summaries() -> [WorkoutSummary] {
-        storedSummaries() ?? []
+        storedSummaries()
     }
 
     func save(_ summary: WorkoutSummary) {
-        // writing over data that can't be read would wipe every saved summary
-        guard var summaries = storedSummaries() else { return }
+        var summaries = storedSummaries()
         summaries.removeAll { $0.id == summary.id || ($0.workoutId != nil && $0.workoutId == summary.workoutId) }
         summaries.append(summary)
 
@@ -55,18 +54,22 @@ final class WorkoutSummaryStore: WorkoutSummaryStoring {
 
     func clear() {
         defaults.removeObject(forKey: Constants.UserDefaultsKeys.workoutSummaries)
+        defaults.removeObject(forKey: Constants.UserDefaultsKeys.unreadableWorkoutSummaries)
     }
 
     // MARK: - Helpers
 
-    private func storedSummaries() -> [WorkoutSummary]? {
+    private func storedSummaries() -> [WorkoutSummary] {
         guard let data = defaults.data(forKey: Constants.UserDefaultsKeys.workoutSummaries) else { return [] }
 
         do {
             return try JSONDecoder().decode([WorkoutSummary].self, from: data)
         } catch {
             Logger.services.error("Error in WorkoutSummaryStore.storedSummaries: \(error.localizedDescription)")
-            return nil
+            // set the unreadable data aside instead of overwriting it, so new saves still go through
+            defaults.set(data, forKey: Constants.UserDefaultsKeys.unreadableWorkoutSummaries)
+            defaults.removeObject(forKey: Constants.UserDefaultsKeys.workoutSummaries)
+            return []
         }
     }
 

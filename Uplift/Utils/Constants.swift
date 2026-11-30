@@ -282,6 +282,7 @@ struct Constants {
         static let activeWorkout = "activeWorkout"
 
         // Workout Summary
+        static let unreadableWorkoutSummaries = "unreadableWorkoutSummaries"
         static let workoutSummaries = "workoutSummaries"
     }
 
