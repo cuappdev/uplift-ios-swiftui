@@ -76,10 +76,17 @@ struct PersonalRecordCard: View {
                 .font(Constants.Fonts.h2)
                 .foregroundStyle(textColor)
 
-            Chart(record.history, id: \.date) { entry in
-                LineMark(x: .value("Date", entry.date), y: .value("Weight", entry.weight))
-                    .interpolationMethod(.catmullRom)
-                PointMark(x: .value("Date", entry.date), y: .value("Weight", entry.weight))
+            Chart {
+                ForEach(record.history, id: \.date) { entry in
+                    LineMark(x: .value("Date", entry.date), y: .value("Weight", entry.weight))
+                        .interpolationMethod(.monotone)
+                    PointMark(x: .value("Date", entry.date), y: .value("Weight", entry.weight))
+                }
+
+                if let best = record.best {
+                    RuleMark(y: .value("PR", best.weight))
+                        .lineStyle(StrokeStyle(lineWidth: 1, dash: Constants.PersonalRecords.recordLineDash))
+                }
             }
             .foregroundStyle(textColor)
             .chartYScale(domain: .automatic(includesZero: false))
