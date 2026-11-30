@@ -140,6 +140,18 @@ struct WorkoutInProgressTests {
         #expect(!viewModel.isExpanded)
     }
 
+    @Test("an auto-ended workout is logged as an automatic summary")
+    func autoFinishLogsSummary() throws {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: "1")
+
+        viewModel.finishIfExpired(at: now + maxDuration)
+
+        let summary = try #require(viewModel.finishedSummary)
+        #expect(summary.isAutoLogged)
+        #expect(summary.endDate == now + maxDuration)
+    }
+
     @Test("finishing returns the workout and clears it from storage")
     func finishClearsStorage() {
         let defaults = makeDefaults()
