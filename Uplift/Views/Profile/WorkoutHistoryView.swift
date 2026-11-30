@@ -346,7 +346,7 @@ struct WorkoutHistoryView: View {
     }
 
     @ViewBuilder
-    private func summaryLink<Label: View>(for workout: Workout, @ViewBuilder label: () -> Label) -> some View {
+    private func summaryLink<Content: View>(for workout: Workout, @ViewBuilder label: () -> Content) -> some View {
         if let summary = viewModel.summary(for: workout) {
             NavigationLink {
                 WorkoutSummaryView(summary: summary)

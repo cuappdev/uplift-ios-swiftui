@@ -121,7 +121,7 @@ struct MainView: View {
                 WorkoutSummaryView(
                     viewModel: summaryViewModel,
                     namespace: workoutNamespace,
-                    onMinimize: { workoutViewModel.isSummaryExpanded = false },
+                    onMinimize: workoutViewModel.minimizeSummary,
                     onClose: workoutViewModel.closeSummary
                 )
                 .id(ObjectIdentifier(summaryViewModel))

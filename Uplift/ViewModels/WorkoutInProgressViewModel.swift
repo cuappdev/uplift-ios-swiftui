@@ -23,7 +23,7 @@ extension WorkoutInProgressView {
 
         @Published private(set) var finishedSummary: WorkoutSummary?
         @Published private(set) var summaryViewModel: WorkoutSummaryView.ViewModel?
-        @Published var isSummaryExpanded = false
+        @Published private(set) var isSummaryExpanded = false
 
         @Published private var expanded = false
         @Published var showsQuickStart = false
@@ -126,6 +126,10 @@ extension WorkoutInProgressView {
             } else {
                 isSummaryExpanded = finishedSummary != nil
             }
+        }
+
+        func minimizeSummary() {
+            isSummaryExpanded = false
         }
 
         func closeSummary() {

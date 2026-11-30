@@ -280,6 +280,8 @@ struct Constants {
 
         // Workout In Progress
         static let activeWorkout = "activeWorkout"
+
+        // Workout Summary
         static let workoutSummaries = "workoutSummaries"
     }
 

@@ -187,7 +187,7 @@ struct WorkoutInProgressTests {
         #expect(viewModel.isSummaryExpanded)
         #expect(!viewModel.showsMinimizedBar)
 
-        viewModel.isSummaryExpanded = false
+        viewModel.minimizeSummary()
         #expect(viewModel.showsMinimizedBar)
         #expect(viewModel.barTitle == Constants.WorkoutSummary.saveTitle)
 
@@ -213,7 +213,7 @@ struct WorkoutInProgressTests {
         let viewModel = makeViewModel()
         viewModel.start(gym: nil, workoutId: nil)
         viewModel.finish()
-        viewModel.isSummaryExpanded = false
+        viewModel.minimizeSummary()
 
         viewModel.discard()
 
