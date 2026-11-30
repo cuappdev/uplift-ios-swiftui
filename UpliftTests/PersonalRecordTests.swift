@@ -111,6 +111,16 @@ struct PersonalRecordTests {
         #expect(viewModel.records.first?.lift == "Machine Machine Machine Machine Machine")
     }
 
+    @MainActor @Test func fillsMuscleGroupsForLiftsSavedBeforeTheCatalog() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let saved = [PersonalRecord(lift: "Bench Press"), PersonalRecord(lift: "Sled Push")]
+        defaults.set(try JSONEncoder().encode(saved), forKey: "\(Constants.UserDefaultsKeys.personalRecords).abc123")
+
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")
+        #expect(viewModel.record(named: "Bench Press")?.muscleGroup == .chest)
+        #expect(viewModel.record(named: "Sled Push")?.muscleGroup == nil)
+    }
+
     @MainActor @Test func takesNamesAndMuscleGroupsFromTheCatalog() throws {
         let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
         let viewModel = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")

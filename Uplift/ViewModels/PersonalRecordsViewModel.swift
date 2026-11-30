@@ -212,7 +212,12 @@ extension PersonalRecordsView {
             guard let data = defaults.data(forKey: recordsKey) else { return }
 
             do {
-                records = try JSONDecoder().decode([PersonalRecord].self, from: data)
+                // lifts saved before the catalog don't have a muscle group yet
+                records = try JSONDecoder().decode([PersonalRecord].self, from: data).map { record in
+                    var record = record
+                    record.muscleGroup = record.muscleGroup ?? Lift.named(record.lift)?.muscleGroup
+                    return record
+                }
             } catch {
                 Logger.data.error("Error in PersonalRecordsViewModel.load: \(error)")
                 // set the unreadable data aside so the next save doesn't overwrite it
