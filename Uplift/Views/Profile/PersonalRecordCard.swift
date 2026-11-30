@@ -14,6 +14,7 @@ struct PersonalRecordCard: View {
     // MARK: - Properties
 
     let record: PersonalRecord
+    let icon: Image
     let bestText: String
     let progressText: String
     var tilt: CGSize = .zero
@@ -115,9 +116,14 @@ struct PersonalRecordCard: View {
             .scaledToFit()
             .frame(width: Constants.PersonalRecords.sealSize, height: Constants.PersonalRecords.sealSize)
             .overlay {
-                Image(systemName: "dumbbell.fill")
-                    .font(Constants.Fonts.h1)
-                    .rotationEffect(.degrees(Constants.PersonalRecords.sealIconRotation))
+                icon
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(
+                        width: Constants.PersonalRecords.sealIconSize,
+                        height: Constants.PersonalRecords.sealIconSize
+                    )
                     .foregroundStyle(Constants.Colors.yellow)
             }
     }

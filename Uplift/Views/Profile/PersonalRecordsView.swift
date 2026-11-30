@@ -100,17 +100,19 @@ struct PersonalRecordsView: View {
 
     private func recordRow(_ record: PersonalRecord) -> some View {
         HStack(spacing: Constants.Friends.rowSpacing) {
-            Constants.Images.prSeal
+            viewModel.icon(for: record.muscleGroup)
+                .renderingMode(.template)
                 .resizable()
                 .scaledToFit()
                 .frame(width: Constants.PersonalRecords.rowIconSize, height: Constants.PersonalRecords.rowIconSize)
+                .foregroundStyle(Constants.Colors.black)
 
             VStack(alignment: .leading, spacing: Constants.Friends.labelSpacing) {
                 Text(record.lift)
                     .font(Constants.Fonts.h3)
                     .foregroundStyle(Constants.Colors.black)
 
-                Text(viewModel.bestText(of: record))
+                Text(viewModel.subtitle(of: record))
                     .font(Constants.Fonts.labelNormal)
                     .foregroundStyle(Constants.Colors.gray04)
             }

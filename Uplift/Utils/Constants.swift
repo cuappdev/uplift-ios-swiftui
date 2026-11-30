@@ -665,7 +665,6 @@ struct Constants {
         static let flipAnimation = Animation.spring(response: 0.5, dampingFraction: 0.8)
         static let historySpacing: CGFloat = 12
         static let liftScale: CGFloat = 0.7
-        static let sealIconRotation: Double = -45
         static let sealSize: CGFloat = 68
         static let subtitleOpacity = 0.75
         static let swipeAnimation = Animation.spring(response: 0.45, dampingFraction: 0.75)
@@ -703,10 +702,11 @@ struct Constants {
         static let liftIconSize: CGFloat = 24
         static let liftRowHeight: CGFloat = 44
         static let maxNameLength = 40
-        static let rowIconSize: CGFloat = 36
+        static let rowIconSize: CGFloat = 30
         static let rowPadding: CGFloat = 8
         static let saveVerticalPadding: CGFloat = 14
         static let saveWidth: CGFloat = 208
+        static let sealIconSize: CGFloat = 34
         static let searchSpacing: CGFloat = 16
         static let shorthands = ["bb": "barbell", "db": "dumbbell"]
         static let stepSize: CGFloat = 44
