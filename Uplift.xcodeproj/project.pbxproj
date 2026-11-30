@@ -84,6 +84,7 @@
 		2E39D8162B3B3AD600AD238B /* ScaleButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E39D8152B3B3AD600AD238B /* ScaleButtonStyle.swift */; };
 		C066B2EE3070F10100AA0001 /* FadeInOnAppearModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = C066B2EC3070F10000AA0001 /* FadeInOnAppearModifier.swift */; };
 		C066B2E63070D10100AA0001 /* HideOnRemovalModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = C066B2E43070D10000AA0001 /* HideOnRemovalModifier.swift */; };
+		C066B30430B5000100AA0001 /* SlideAwayModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = C066B30430B5000000AA0001 /* SlideAwayModifier.swift */; };
 		C066B30130B5000100AA0001 /* FlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = C066B30130B5000000AA0001 /* FlowLayout.swift */; };
 		2E39D81C2B3B5F3700AD238B /* NavBackButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E39D81B2B3B5F3700AD238B /* NavBackButton.swift */; };
 		2E39D81E2B3B610200AD238B /* UINavigationController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E39D81D2B3B610200AD238B /* UINavigationController+Extension.swift */; };
@@ -328,6 +329,7 @@
 		2E39D8152B3B3AD600AD238B /* ScaleButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScaleButtonStyle.swift; sourceTree = "<group>"; };
 		C066B2EC3070F10000AA0001 /* FadeInOnAppearModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FadeInOnAppearModifier.swift; sourceTree = "<group>"; };
 		C066B2E43070D10000AA0001 /* HideOnRemovalModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HideOnRemovalModifier.swift; sourceTree = "<group>"; };
+		C066B30430B5000000AA0001 /* SlideAwayModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlideAwayModifier.swift; sourceTree = "<group>"; };
 		C066B30130B5000000AA0001 /* FlowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowLayout.swift; sourceTree = "<group>"; };
 		2E39D81B2B3B5F3700AD238B /* NavBackButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavBackButton.swift; sourceTree = "<group>"; };
 		2E39D81D2B3B610200AD238B /* UINavigationController+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UINavigationController+Extension.swift"; sourceTree = "<group>"; };
@@ -777,6 +779,7 @@
 				2E6785BF2B3A5CA300DD3ADA /* Haptics.swift */,
 				C066B2EC3070F10000AA0001 /* FadeInOnAppearModifier.swift */,
 				C066B2E43070D10000AA0001 /* HideOnRemovalModifier.swift */,
+				C066B30430B5000000AA0001 /* SlideAwayModifier.swift */,
 				C066B30130B5000000AA0001 /* FlowLayout.swift */,
 				2E39D8152B3B3AD600AD238B /* ScaleButtonStyle.swift */,
 				2E6785BD2B3A513000DD3ADA /* SemiCircleShape.swift */,
@@ -1214,6 +1217,7 @@
 				29055F802E7E3E6E00E9A730 /* UnsavedChangesModal.swift in Sources */,
 				2E39D8162B3B3AD600AD238B /* ScaleButtonStyle.swift in Sources */,
 				C066B2E63070D10100AA0001 /* HideOnRemovalModifier.swift in Sources */,
+				C066B30430B5000100AA0001 /* SlideAwayModifier.swift in Sources */,
 				C066B30130B5000100AA0001 /* FlowLayout.swift in Sources */,
 				C066B2EE3070F10100AA0001 /* FadeInOnAppearModifier.swift in Sources */,
 				C0CB14922F709DA100E23E69 /* AboutView.swift in Sources */,
