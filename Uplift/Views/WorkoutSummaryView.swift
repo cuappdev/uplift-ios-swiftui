@@ -141,7 +141,7 @@ struct WorkoutSummaryView: View {
     }
 
     private var autoLoggedBanner: some View {
-        HStack(spacing: Constants.WorkoutSummary.noDetailsSpacing) {
+        HStack(spacing: Constants.WorkoutSummary.bannerSpacing) {
             Constants.Images.check
                 .renderingMode(.template)
                 .resizable()
@@ -179,7 +179,7 @@ struct WorkoutSummaryView: View {
                 .multilineTextAlignment(.center)
 
             capsuleButton("Edit", icon: Constants.Images.pencil, action: viewModel.edit)
-                .padding(.top, Constants.WorkoutSummary.saveButtonTopPadding)
+                .padding(.top, Constants.WorkoutSummary.buttonTopPadding)
         }
         .foregroundStyle(Constants.Colors.black)
         .frame(maxWidth: .infinity)
@@ -204,7 +204,7 @@ struct WorkoutSummaryView: View {
             ratingSlider
 
             capsuleButton("Save", action: viewModel.save)
-                .padding(.top, Constants.WorkoutSummary.saveButtonTopPadding)
+                .padding(.top, Constants.WorkoutSummary.buttonTopPadding)
         } else if let ratingText = viewModel.ratingText {
             DividerLine()
 
@@ -260,7 +260,7 @@ struct WorkoutSummaryView: View {
                 TextField("", text: $viewModel.description, axis: .vertical)
                     .font(Constants.Fonts.bodyNormal)
                     .foregroundStyle(Constants.Colors.black)
-                    .lineLimit(2...6)
+                    .lineLimit(Constants.WorkoutSummary.descriptionLineLimit)
                     .overlay(alignment: .topLeading) {
                         if viewModel.description.isEmpty {
                             Text("How did your workout go? Leave some notes here...")
@@ -284,11 +284,10 @@ struct WorkoutSummaryView: View {
                 .font(Constants.Fonts.f2Regular)
                 .foregroundStyle(Constants.Colors.gray04)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .minimumScaleFactor(Constants.WorkoutSummary.ratingQuestionScale)
 
             Slider(value: $viewModel.sliderRating, in: 0...5, step: 1)
                 .tint(Constants.Colors.yellow)
-                .disabled(!viewModel.isEditing)
 
             HStack(spacing: 0) {
                 ForEach(viewModel.ratingLabels.indices, id: \.self) { index in
@@ -301,7 +300,7 @@ struct WorkoutSummaryView: View {
                             .font(Constants.Fonts.labelLight)
                             .foregroundStyle(Constants.Colors.gray05)
                             .lineLimit(1)
-                            .minimumScaleFactor(0.7)
+                            .minimumScaleFactor(Constants.WorkoutSummary.ratingLabelScale)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -356,14 +355,14 @@ struct WorkoutSummaryView: View {
 
     private func capsuleButton(_ title: String, icon: Image? = nil, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HStack(spacing: Constants.WorkoutSummary.chipSpacing) {
+            HStack(spacing: Constants.WorkoutSummary.buttonSpacing) {
                 if let icon {
                     icon
                         .resizable()
                         .scaledToFit()
                         .frame(
-                            width: Constants.WorkoutSummary.chipIconSize,
-                            height: Constants.WorkoutSummary.chipIconSize
+                            width: Constants.WorkoutSummary.buttonIconSize,
+                            height: Constants.WorkoutSummary.buttonIconSize
                         )
                 }
 
@@ -408,7 +407,7 @@ struct WorkoutSummaryView: View {
         .overlay {
             if viewModel.isEditing && !isSelected {
                 RoundedRectangle(cornerRadius: Constants.WorkoutSummary.chipCornerRadius)
-                    .stroke(Constants.Colors.gray03, lineWidth: 1)
+                    .stroke(Constants.Colors.gray03, lineWidth: Constants.WorkoutSummary.chipBorderWidth)
             }
         }
     }
