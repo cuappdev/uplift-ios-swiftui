@@ -702,20 +702,19 @@ struct Constants {
         static let liftIconSize: CGFloat = 24
         static let liftRowHeight: CGFloat = 44
         static let maxNameLength = 40
-        static let repsWidth: CGFloat = 48
         static let rowIconSize: CGFloat = 36
         static let rowPadding: CGFloat = 8
         static let saveVerticalPadding: CGFloat = 14
         static let saveWidth: CGFloat = 208
         static let searchSpacing: CGFloat = 16
         static let shorthands = ["bb": "barbell", "db": "dumbbell"]
-        static let stepSize: CGFloat = 36
+        static let stepSize: CGFloat = 44
         static let subLiftHeight: CGFloat = 36
         static let subLiftIndent: CGFloat = 32
-        static let suggestedLifts = ["Bench Press", "Squat", "Deadlift", "Overhead Press", "Pull Up"]
         static let typoMargin: Double = 50
         static let typoRatio: Double = 1.5
         static let underlinePadding: CGFloat = 4
+        static let weightFieldWidth: CGFloat = 120
         static let weightStep: Double = 5
 
         static let onePlate: Double = 135

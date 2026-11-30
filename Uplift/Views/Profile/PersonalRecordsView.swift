@@ -33,7 +33,7 @@ struct PersonalRecordsView: View {
         Button {
             openEditor(lift: "")
         } label: {
-            Label("Log a PR", systemImage: "plus")
+            Label("Log a Lift", systemImage: "plus")
                 .font(Constants.Fonts.h2)
                 .foregroundStyle(Constants.Colors.black)
                 .frame(maxWidth: .infinity)
@@ -84,11 +84,11 @@ struct PersonalRecordsView: View {
                 .frame(width: Constants.PersonalRecords.emptyIconSize, height: Constants.PersonalRecords.emptyIconSize)
                 .foregroundStyle(Constants.Colors.gray02)
 
-            Text("No PRs yet")
+            Text("No lifts yet")
                 .font(Constants.Fonts.h2)
                 .foregroundStyle(Constants.Colors.black)
 
-            Text("Log your best lift and watch your card level up.")
+            Text("Log your top set each day and watch your card level up.")
                 .font(Constants.Fonts.bodyNormal)
                 .foregroundStyle(Constants.Colors.gray04)
                 .multilineTextAlignment(.center)

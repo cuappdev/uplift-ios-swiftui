@@ -135,10 +135,6 @@ extension PersonalRecordsView {
             number(from: text).flatMap { isValid($0) ? $0 : nil }
         }
 
-        func canLog(lift: String, weightText: String) -> Bool {
-            !lift.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && weight(from: weightText) != nil
-        }
-
         var levelUpText: String {
             let weights = [
                 Constants.PersonalRecords.onePlate,
