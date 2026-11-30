@@ -145,7 +145,9 @@ struct PersonalRecordTests {
             Date(timeIntervalSince1970: day * 86_400)
         }
 
-        viewModel.log(lift: "Squat", weight: 185, reps: 5)
+        #expect(viewModel.log(lift: "Squat", weight: 185, reps: 5))
+        #expect(!viewModel.log(lift: "Squat", weight: 165, reps: 5))
+        #expect(!viewModel.log(lift: "Squat", weight: 185, reps: 5))
         day = 2
         #expect(viewModel.log(lift: "Squat", weight: 585, reps: 5))
         #expect(!viewModel.log(lift: "Squat", weight: 175, reps: 5))

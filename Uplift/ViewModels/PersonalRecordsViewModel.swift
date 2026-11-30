@@ -58,8 +58,11 @@ extension PersonalRecordsView {
                 ?? record(named: displayName(for: name))
                 ?? newRecord(named: displayName(for: name), muscleGroup: muscleGroup)
             // one set per lift per day, so logging again fixes today's set
-            record.entries.removeAll { Calendar.current.isDate($0.date, inSameDayAs: date) }
-            let isNewRecord = !record.beats(entry)
+            let isSameDay: (PersonalRecord.Entry) -> Bool = { Calendar.current.isDate($0.date, inSameDayAs: date) }
+            let replacesFirstSet = !record.entries.isEmpty && record.entries.allSatisfy(isSameDay)
+            record.entries.removeAll(where: isSameDay)
+            // fixing the first set you ever logged already got its celebration
+            let isNewRecord = !record.beats(entry) && !replacesFirstSet
 
             record.entries.append(entry)
             records.removeAll { $0.id == record.id }
