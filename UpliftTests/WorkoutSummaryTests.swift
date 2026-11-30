@@ -106,6 +106,15 @@ struct WorkoutSummaryTests {
         #expect(saved.muscleGroups == [.leg])
     }
 
+    @Test("saving w/o moving the slider keeps the 0 it shows")
+    func savesUntouchedRating() {
+        let viewModel = WorkoutSummaryView.ViewModel(summary: makeSummary(), store: makeStore())
+
+        viewModel.save()
+
+        #expect(viewModel.summary.rating == 0)
+    }
+
     @Test("canceling an edit puts the saved details back")
     func cancelsEdit() {
         var summary = makeSummary()

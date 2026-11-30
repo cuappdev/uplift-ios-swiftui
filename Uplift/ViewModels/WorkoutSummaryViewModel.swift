@@ -80,7 +80,7 @@ extension WorkoutSummaryView {
         func save() {
             summary.description = description
             summary.muscleGroups = muscleGroups
-            summary.rating = rating
+            summary.rating = rating ?? 0
             store.save(summary)
             mode = .view
         }
@@ -105,7 +105,7 @@ extension WorkoutSummaryView {
 
         var sliderRating: Double {
             get { Double(rating ?? 0) }
-            set { rating = Int(newValue) }
+            set { rating = Int(newValue.rounded()) }
         }
 
         var ratingText: String? {
