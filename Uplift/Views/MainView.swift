@@ -75,9 +75,6 @@ struct MainView: View {
         .showModal($workoutViewModel.showsQuickStart) {
             QuickStartWorkoutModal(onStart: startQuickStart, onDismiss: dismissQuickStart)
         }
-        .sheet(item: $workoutViewModel.finishedSummary) { summary in
-            WorkoutSummaryView(summary: summary)
-        }
         .onChange(of: viewModel.didClickSubmit) { didClickSubmit in
             if didClickSubmit {
                 viewModel.enterGiveaway()
@@ -119,6 +116,13 @@ struct MainView: View {
                 WorkoutInProgressView(viewModel: workoutViewModel, namespace: workoutNamespace)
                     .ignoresSafeArea(edges: .bottom)
                     .transition(.hideOnRemoval)
+            } else if let summary = workoutViewModel.finishedSummary {
+                WorkoutSummaryView(summary: summary) {
+                    workoutViewModel.finishedSummary = nil
+                }
+                .id(summary.id)
+                .ignoresSafeArea(.container, edges: .bottom)
+                .transition(.identity)
             }
         }
     }

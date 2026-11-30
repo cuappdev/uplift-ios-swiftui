@@ -13,12 +13,16 @@ struct WorkoutSummaryView: View {
     // MARK: - Properties
 
     @Environment(\.dismiss) private var dismiss
+    @State private var isSlidingAway = false
     @StateObject private var viewModel: ViewModel
+
+    let onClose: (() -> Void)?
 
     // MARK: - Init
 
-    init(summary: WorkoutSummary, mode: ViewModel.Mode? = nil) {
+    init(summary: WorkoutSummary, mode: ViewModel.Mode? = nil, onClose: (() -> Void)? = nil) {
         _viewModel = StateObject(wrappedValue: ViewModel(summary: summary, mode: mode))
+        self.onClose = onClose
     }
 
     // MARK: - UI
@@ -32,8 +36,15 @@ struct WorkoutSummaryView: View {
                     .padding(.horizontal, Constants.WorkoutSummary.horizontalPadding)
                     .padding(.vertical, Constants.WorkoutSummary.sectionSpacing)
             }
+            .fadeInOnAppear()
         }
-        .background(Constants.Colors.white)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background {
+            Constants.WorkoutInProgress.cardShape
+                .fill(Constants.Colors.white)
+                .ignoresSafeArea()
+        }
+        .slidesAway(isSlidingAway)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
     }
@@ -51,7 +62,7 @@ struct WorkoutSummaryView: View {
                     if viewModel.mode == .edit {
                         viewModel.cancelEdit()
                     } else {
-                        dismiss()
+                        close()
                     }
                 } label: {
                     if viewModel.isEditing {
@@ -63,13 +74,13 @@ struct WorkoutSummaryView: View {
 
                 Spacer()
 
-                Button {
-                    viewModel.edit()
-                } label: {
-                    headerIcon(Constants.Images.pencil, size: Constants.WorkoutSummary.headerIconSize)
+                if viewModel.showsEditIcon {
+                    Button {
+                        viewModel.edit()
+                    } label: {
+                        headerIcon(Constants.Images.pencil, size: Constants.WorkoutSummary.headerIconSize)
+                    }
                 }
-                .opacity(viewModel.showsEditIcon ? 1 : 0)
-                .disabled(!viewModel.showsEditIcon)
             }
         }
         .padding(.horizontal, Constants.WorkoutSummary.headerHorizontalPadding)
@@ -303,6 +314,14 @@ struct WorkoutSummaryView: View {
     }
 
     // MARK: - Supporting
+
+    private func close() {
+        if let onClose {
+            $isSlidingAway.slideAway(then: onClose)
+        } else {
+            dismiss()
+        }
+    }
 
     private func capsuleButton(_ title: String, icon: Image? = nil, action: @escaping () -> Void) -> some View {
         Button(action: action) {

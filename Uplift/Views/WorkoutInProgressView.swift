@@ -115,9 +115,7 @@ struct WorkoutInProgressView: View {
                 textColor: Constants.Colors.black,
                 background: Constants.Colors.yellow
             ) {
-                $isSlidingAway.slideAway {
-                    viewModel.finish()
-                }
+                viewModel.finish()
             }
 
             actionButton(
