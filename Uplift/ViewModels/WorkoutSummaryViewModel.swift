@@ -67,7 +67,8 @@ extension WorkoutSummaryView {
         func save() {
             summary.description = description
             summary.muscleGroups = muscleGroups
-            summary.rating = rating ?? 0
+            rating = rating ?? 0
+            summary.rating = rating
             store.save(summary)
             mode = .view
         }

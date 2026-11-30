@@ -117,6 +117,7 @@ struct WorkoutSummaryTests {
         viewModel.save()
 
         #expect(viewModel.summary.rating == 0)
+        #expect(viewModel.ratingText == "0 · Off day")
     }
 
     @Test("the saved summary hides an empty description")
