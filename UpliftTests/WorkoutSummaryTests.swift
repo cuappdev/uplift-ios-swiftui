@@ -115,6 +115,18 @@ struct WorkoutSummaryTests {
         #expect(viewModel.summary.rating == 0)
     }
 
+    @Test("the saved summary hides an empty description")
+    func hidesEmptyDescription() {
+        var summary = makeSummary()
+        summary.rating = 3
+        let viewModel = WorkoutSummaryView.ViewModel(summary: summary, store: makeStore())
+
+        #expect(!viewModel.showsDescription)
+
+        viewModel.edit()
+        #expect(viewModel.showsDescription)
+    }
+
     @Test("canceling an edit puts the saved details back")
     func cancelsEdit() {
         var summary = makeSummary()

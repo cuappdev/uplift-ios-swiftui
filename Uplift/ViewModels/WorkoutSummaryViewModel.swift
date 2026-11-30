@@ -86,6 +86,10 @@ extension WorkoutSummaryView {
             showsNoDetails && summary.isAutoLogged
         }
 
+        var showsDescription: Bool {
+            isEditing || !summary.description.isEmpty
+        }
+
         var showsEditIcon: Bool {
             !isEditing && summary.hasDetails
         }

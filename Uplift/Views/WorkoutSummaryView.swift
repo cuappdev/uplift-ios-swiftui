@@ -201,9 +201,11 @@ struct WorkoutSummaryView: View {
             muscleGroupList
         }
 
-        DividerLine()
+        if viewModel.showsDescription {
+            DividerLine()
 
-        descriptionSection
+            descriptionSection
+        }
 
         if viewModel.isEditing {
             DividerLine()
