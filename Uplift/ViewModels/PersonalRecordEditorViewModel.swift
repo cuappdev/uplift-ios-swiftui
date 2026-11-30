@@ -29,10 +29,10 @@ extension PersonalRecordEditor {
         enum Preview: Equatable {
             case belowRecord(last: PersonalRecord.Entry, best: PersonalRecord.Entry)
             case firstTime
-            case newRecord(best: PersonalRecord.Entry)
+            case newRecord(best: PersonalRecord.Entry, today: PersonalRecord.Entry?)
             case overMax
             case replacesToday(PersonalRecord.Entry)
-            case typo(over: Double)
+            case typo(over: Double, today: PersonalRecord.Entry?)
         }
 
         struct Row: Hashable, Identifiable {
@@ -188,11 +188,11 @@ extension PersonalRecordEditor {
             }
 
             if let typed, isTypo(typed, best: best.weight) {
-                return .typo(over: typed - best.weight)
+                return .typo(over: typed - best.weight, today: today)
             }
             if let weight = records.weight(from: weightText),
                !earlier.beats(PersonalRecord.Entry(date: .now, reps: reps, weight: weight)) {
-                return .newRecord(best: best)
+                return .newRecord(best: best, today: today)
             }
             return today.map(Preview.replacesToday) ?? .belowRecord(last: last, best: best)
         }
@@ -233,29 +233,33 @@ extension PersonalRecordEditor {
                 return "Last time \(setText(last)) · \(last.date.formatted(.dateTime.month(.abbreviated).day()))"
             case .firstTime:
                 return "First time logging this"
-            case .newRecord(let best):
+            case .newRecord(let best, _):
                 return "New PR · \(gainText(over: best))"
             case .overMax:
                 return "That's over \(Constants.PersonalRecords.maxWeight.formatted()) lb"
             case .replacesToday(let entry):
                 return "Today \(setText(entry))"
-            case .typo(let over):
+            case .typo(let over, _):
                 return "That's \(over.formatted()) lb over your PR"
             }
         }
 
         func detail(for preview: Preview) -> String {
             switch preview {
-            case .belowRecord(_, let best), .newRecord(let best):
+            case .belowRecord(_, let best), .newRecord(let best, nil):
                 return "Your PR is \(setText(best))"
+            case .newRecord(_, let today?):
+                return "Replaces today's \(setText(today))"
             case .firstTime:
                 return "It'll be your first PR."
             case .overMax:
                 return "Check the weight to save"
             case .replacesToday:
                 return "Saving replaces today's set"
-            case .typo:
+            case .typo(_, nil):
                 return "Double check the weight before saving"
+            case .typo(_, let today?):
+                return "Double check the weight. Saving replaces today's \(setText(today))"
             }
         }
 

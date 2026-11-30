@@ -113,11 +113,11 @@ struct PersonalRecordEditorTests {
 
         editor.weightText = "230"
         editor.reps = 2
-        #expect(editor.preview == .newRecord(best: entry(225, 2, day: 1)))
+        #expect(editor.preview == .newRecord(best: entry(225, 2, day: 1), today: nil))
         #expect(editor.saveTitle == "Save PR")
 
         editor.weightText = "400"
-        #expect(editor.preview == .typo(over: 175))
+        #expect(editor.preview == .typo(over: 175, today: nil))
         #expect(editor.canSave)
 
         editor.weightText = "2500"
@@ -133,6 +133,13 @@ struct PersonalRecordEditorTests {
 
         let editor = PersonalRecordEditor.ViewModel(records: records, lift: "Squat")
         #expect(editor.preview == .replacesToday(entry(175, 5, day: 2)))
+
+        editor.weightText = "190"
+        #expect(editor.preview == .newRecord(best: entry(185, 3, day: 1), today: entry(175, 5, day: 2)))
+        #expect(editor.detail(for: try #require(editor.preview)) == "Replaces today's 175 lb / 5 reps")
+
+        editor.weightText = "585"
+        #expect(editor.preview == .typo(over: 400, today: entry(175, 5, day: 2)))
     }
 
     @Test func stepsWeightAndRepsWithinLimits() throws {
