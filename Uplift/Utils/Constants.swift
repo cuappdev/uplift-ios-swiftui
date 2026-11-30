@@ -317,6 +317,9 @@ struct Constants {
 
     /// Constants used for a workout summary
     enum WorkoutSummary {
+        static let bannerCornerRadius: CGFloat = 8
+        static let bannerIconSize: CGFloat = 16
+        static let bannerPadding: CGFloat = 12
         static let buttonHeight: CGFloat = 46
         static let buttonWidth: CGFloat = 232
         static let chipCornerRadius: CGFloat = 8
@@ -330,6 +333,9 @@ struct Constants {
         static let infoRowSpacing: CGFloat = 4
         static let infoSpacing: CGFloat = 16
         static let labelSpacing: CGFloat = 12
+        static let noDetailsIconSize: CGFloat = 32
+        static let noDetailsSpacing: CGFloat = 8
+        static let noDetailsTopPadding: CGFloat = 48
         static let ratingLabelSpacing: CGFloat = 8
         static let ratingSpacing: CGFloat = 20
         static let saveButtonTopPadding: CGFloat = 48

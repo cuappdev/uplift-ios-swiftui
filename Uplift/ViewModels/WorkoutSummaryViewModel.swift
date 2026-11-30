@@ -47,8 +47,8 @@ extension WorkoutSummaryView {
 
         private let store: WorkoutSummaryStoring
 
-        init(summary: WorkoutSummary, mode: Mode, store: WorkoutSummaryStoring = WorkoutSummaryStore()) {
-            self.mode = mode
+        init(summary: WorkoutSummary, mode: Mode? = nil, store: WorkoutSummaryStoring = WorkoutSummaryStore()) {
+            self.mode = mode ?? (summary.isAutoLogged || summary.hasDetails ? .view : .create)
             self.store = store
             self.summary = summary
             self.description = summary.description
@@ -89,6 +89,18 @@ extension WorkoutSummaryView {
 
         var isEditing: Bool {
             mode != .view
+        }
+
+        var showsNoDetails: Bool {
+            !isEditing && !summary.hasDetails
+        }
+
+        var showsAutoLoggedBanner: Bool {
+            showsNoDetails && summary.isAutoLogged
+        }
+
+        var showsEditIcon: Bool {
+            !isEditing && summary.hasDetails
         }
 
         var sliderRating: Double {

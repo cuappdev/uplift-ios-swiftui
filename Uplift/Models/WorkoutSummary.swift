@@ -16,22 +16,28 @@ struct WorkoutSummary: Codable, Hashable, Identifiable {
     let endDate: Date
     let gymName: String?
     let id: UUID
+    let isAutoLogged: Bool
     var muscleGroups: [WorkoutMuscleGroup]
     var rating: Int?
     let startDate: Date
     var title: String
     let workoutId: String?
 
+    var hasDetails: Bool {
+        !muscleGroups.isEmpty || !description.isEmpty || rating != nil
+    }
+
 }
 
 extension WorkoutSummary {
 
-    init(activeWorkout: ActiveWorkout, endDate: Date) {
+    init(activeWorkout: ActiveWorkout, endDate: Date, isAutoLogged: Bool = false) {
         self.init(
             description: "",
             endDate: endDate,
             gymName: activeWorkout.gymName,
             id: UUID(),
+            isAutoLogged: isAutoLogged,
             muscleGroups: [],
             rating: nil,
             startDate: activeWorkout.startDate,

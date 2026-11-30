@@ -58,6 +58,7 @@ extension WorkoutInProgressView {
                 defaults.removeObject(forKey: Constants.UserDefaultsKeys.activeWorkout)
                 if let workout {
                     activityManager.finish(at: workout.autoEndDate)
+                    log(WorkoutSummary(activeWorkout: workout, endDate: workout.autoEndDate, isAutoLogged: true))
                 } else {
                     // an end request can be cut off if the app is killed right after finishing
                     activityManager.cancel()
@@ -101,16 +102,14 @@ extension WorkoutInProgressView {
                 return nil
             }
 
-            let summary = WorkoutSummary(activeWorkout: workout, endDate: min(now(), workout.autoEndDate))
-            summaryStore.save(summary)
-            finishedSummary = summary
-
+            log(WorkoutSummary(activeWorkout: workout, endDate: min(now(), workout.autoEndDate)))
             return workout
         }
 
         func finishIfExpired(at now: Date) {
             guard let activeWorkout, activeWorkout.isFinished(at: now) else { return }
             finish(at: now)
+            log(WorkoutSummary(activeWorkout: activeWorkout, endDate: activeWorkout.autoEndDate, isAutoLogged: true))
         }
 
         func expandIfActive() {
@@ -155,6 +154,11 @@ extension WorkoutInProgressView {
                 activityManager.finish(at: min(date, workout.autoEndDate))
             }
             return workout
+        }
+
+        private func log(_ summary: WorkoutSummary) {
+            summaryStore.save(summary)
+            finishedSummary = summary
         }
 
         private func elapsedSeconds(at now: Date) -> Int {

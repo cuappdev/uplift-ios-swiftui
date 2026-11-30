@@ -17,7 +17,7 @@ struct WorkoutSummaryView: View {
 
     // MARK: - Init
 
-    init(summary: WorkoutSummary, mode: ViewModel.Mode = .view) {
+    init(summary: WorkoutSummary, mode: ViewModel.Mode? = nil) {
         _viewModel = StateObject(wrappedValue: ViewModel(summary: summary, mode: mode))
     }
 
@@ -64,8 +64,8 @@ struct WorkoutSummaryView: View {
             } label: {
                 headerIcon(Constants.Images.pencil)
             }
-            .opacity(viewModel.isEditing ? 0 : 1)
-            .disabled(viewModel.isEditing)
+            .opacity(viewModel.showsEditIcon ? 1 : 0)
+            .disabled(!viewModel.showsEditIcon)
         }
         .padding(Constants.WorkoutSummary.headerPadding)
         .background {
@@ -87,30 +87,88 @@ struct WorkoutSummaryView: View {
                     .foregroundStyle(Constants.Colors.black)
             }
 
+            if viewModel.showsAutoLoggedBanner {
+                autoLoggedBanner
+            }
+
             infoSection
 
-            if viewModel.isEditing {
-                muscleGroupPicker
-            } else if !viewModel.muscleGroups.isEmpty {
-                muscleGroupList
+            if viewModel.showsNoDetails {
+                noDetails
+            } else {
+                details
             }
+        }
+    }
 
+    private var autoLoggedBanner: some View {
+        HStack(spacing: Constants.WorkoutSummary.noDetailsSpacing) {
+            Constants.Images.check
+                .resizable()
+                .scaledToFit()
+                .frame(
+                    width: Constants.WorkoutSummary.bannerIconSize,
+                    height: Constants.WorkoutSummary.bannerIconSize
+                )
+
+            Text("Logged workout automatically. Click edit to add information.")
+                .font(Constants.Fonts.labelNormal)
+        }
+        .foregroundStyle(Constants.Colors.black)
+        .padding(Constants.WorkoutSummary.bannerPadding)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Constants.Colors.lightYellow)
+        .clipShape(RoundedRectangle(cornerRadius: Constants.WorkoutSummary.bannerCornerRadius))
+    }
+
+    private var noDetails: some View {
+        VStack(spacing: Constants.WorkoutSummary.noDetailsSpacing) {
+            Constants.Images.startWorkout
+                .resizable()
+                .scaledToFit()
+                .frame(
+                    width: Constants.WorkoutSummary.noDetailsIconSize,
+                    height: Constants.WorkoutSummary.noDetailsIconSize
+                )
+
+            Text("No details yet")
+                .font(Constants.Fonts.h3)
+
+            Text("To add muscle group, description, and rating, click edit.")
+                .font(Constants.Fonts.bodyNormal)
+                .multilineTextAlignment(.center)
+
+            capsuleButton("Edit", icon: Constants.Images.pencil, action: viewModel.edit)
+                .padding(.top, Constants.WorkoutSummary.saveButtonTopPadding)
+        }
+        .foregroundStyle(Constants.Colors.black)
+        .frame(maxWidth: .infinity)
+        .padding(.top, Constants.WorkoutSummary.noDetailsTopPadding)
+    }
+
+    @ViewBuilder
+    private var details: some View {
+        if viewModel.isEditing {
+            muscleGroupPicker
+        } else if !viewModel.muscleGroups.isEmpty {
+            muscleGroupList
+        }
+
+        DividerLine()
+
+        descriptionSection
+
+        if viewModel.isEditing {
             DividerLine()
 
-            descriptionSection
+            ratingSlider
 
-            if viewModel.isEditing {
-                DividerLine()
+            capsuleButton("Save", action: viewModel.save)
+                .padding(.top, Constants.WorkoutSummary.saveButtonTopPadding)
+        } else if let ratingText = viewModel.ratingText {
+            DividerLine()
 
-                ratingSlider
-
-                saveButton
-                    .padding(.top, Constants.WorkoutSummary.saveButtonTopPadding)
-            } else if let ratingText = viewModel.ratingText {
-                DividerLine()
-
-                ratingStars(ratingText)
-            }
+            ratingStars(ratingText)
         }
     }
 
@@ -203,23 +261,6 @@ struct WorkoutSummaryView: View {
         }
     }
 
-    private var saveButton: some View {
-        Button {
-            viewModel.save()
-        } label: {
-            Text("Save")
-                .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
-                .frame(
-                    width: Constants.WorkoutSummary.buttonWidth,
-                    height: Constants.WorkoutSummary.buttonHeight
-                )
-                .background(Constants.Colors.yellow)
-                .clipShape(Capsule())
-        }
-        .frame(maxWidth: .infinity)
-    }
-
     private func ratingStars(_ ratingText: String) -> some View {
         VStack(spacing: Constants.WorkoutSummary.ratingSpacing) {
             HStack {
@@ -248,6 +289,30 @@ struct WorkoutSummaryView: View {
     }
 
     // MARK: - Supporting
+
+    private func capsuleButton(_ title: String, icon: Image? = nil, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: Constants.WorkoutSummary.chipSpacing) {
+                if let icon {
+                    icon
+                        .resizable()
+                        .scaledToFit()
+                        .frame(
+                            width: Constants.WorkoutSummary.chipIconSize,
+                            height: Constants.WorkoutSummary.chipIconSize
+                        )
+                }
+
+                Text(title)
+                    .font(Constants.Fonts.h2)
+            }
+            .foregroundStyle(Constants.Colors.black)
+            .frame(width: Constants.WorkoutSummary.buttonWidth, height: Constants.WorkoutSummary.buttonHeight)
+            .background(Constants.Colors.yellow)
+            .clipShape(Capsule())
+        }
+        .frame(maxWidth: .infinity)
+    }
 
     private func headerIcon(_ image: Image) -> some View {
         image

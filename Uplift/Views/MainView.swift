@@ -76,7 +76,7 @@ struct MainView: View {
             QuickStartWorkoutModal(onStart: startQuickStart, onDismiss: dismissQuickStart)
         }
         .sheet(item: $workoutViewModel.finishedSummary) { summary in
-            WorkoutSummaryView(summary: summary, mode: .create)
+            WorkoutSummaryView(summary: summary)
         }
         .onChange(of: viewModel.didClickSubmit) { didClickSubmit in
             if didClickSubmit {
