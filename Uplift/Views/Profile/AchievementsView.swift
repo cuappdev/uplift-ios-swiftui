@@ -65,6 +65,17 @@ struct AchievementsView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: Constants.Achievements.nextBadgeSize, height: Constants.Achievements.nextBadgeSize)
+                    .overlay {
+                        Constants.Images.dumbbellOutline
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(
+                                width: Constants.Achievements.sealIconSize,
+                                height: Constants.Achievements.sealIconSize
+                            )
+                            .foregroundStyle(Constants.Colors.white)
+                    }
 
                 VStack(alignment: .leading, spacing: Constants.Achievements.textSpacing) {
                     Text("Log your first lift")
