@@ -22,6 +22,10 @@ struct PersonalRecordCard: View {
 
     @State private var isFlipped = false
 
+    private var flipAngle: Double {
+        isFlipped ? 180 : 0
+    }
+
     private var isDark: Bool {
         record.tier == .starter
     }
@@ -31,17 +35,18 @@ struct PersonalRecordCard: View {
     var body: some View {
         ZStack {
             front
-                .opacity(isFlipped ? 0 : 1)
+                .modifier(FlipFace(angle: flipAngle, isBack: false))
 
             back
-                .opacity(isFlipped ? 1 : 0)
+                .modifier(FlipFace(angle: flipAngle, isBack: true))
                 .rotation3DEffect(.degrees(180), axis: (x: 0, y: 1, z: 0))
         }
         .padding(Constants.PersonalRecords.cardPadding)
         .frame(width: Constants.PersonalRecords.cardSize.width, height: Constants.PersonalRecords.cardSize.height)
         .background(background)
-        .rotation3DEffect(.degrees(isFlipped ? 180 : 0), axis: (x: 0, y: 1, z: 0))
-        .holographic(tilt: tilt, showsSheen: record.tier == .threePlates)
+        .holographicSheen(tilt: tilt, isShown: record.tier == .threePlates)
+        .rotation3DEffect(.degrees(flipAngle), axis: (x: 0, y: 1, z: 0))
+        .holographicTilt(tilt)
         .onTapGesture {
             withAnimation(Constants.PersonalRecords.flipAnimation) {
                 isFlipped.toggle()
@@ -190,6 +195,23 @@ struct PersonalRecordCard: View {
 
     private var subtitleColor: Color {
         isDark ? Constants.Colors.gray02 : Constants.Colors.black.opacity(Constants.PersonalRecords.subtitleOpacity)
+    }
+
+}
+
+// shows a side only while it faces the viewer, so the two sides don't show through each other mid flip
+private struct FlipFace: ViewModifier, Animatable {
+
+    var angle: Double
+    let isBack: Bool
+
+    var animatableData: Double {
+        get { angle }
+        set { angle = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        content.opacity((angle > 90) == isBack ? 1 : 0)
     }
 
 }
