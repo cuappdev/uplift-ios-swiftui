@@ -579,6 +579,7 @@ struct Constants {
     }
 
     enum Friends {
+        static let avatarFadeDuration: TimeInterval = 0.2
         static let avatarSize: CGFloat = 46
         static let buttonHorizontalPadding: CGFloat = 12
         static let buttonVerticalPadding: CGFloat = 6
