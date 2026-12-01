@@ -67,7 +67,7 @@ struct AchievementsView: View {
                     .frame(width: Constants.Achievements.nextBadgeSize, height: Constants.Achievements.nextBadgeSize)
 
                 VStack(alignment: .leading, spacing: Constants.Achievements.textSpacing) {
-                    Text("Log your first PR")
+                    Text("Log your first lift")
                         .font(Constants.Fonts.h3)
                         .foregroundStyle(Constants.Colors.black)
 

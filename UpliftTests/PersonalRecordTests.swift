@@ -46,7 +46,11 @@ struct PersonalRecordTests {
 
     @MainActor @Test func logsNewRecordsAndPersistsThem() throws {
         let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
-        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults)
+        var day = 0.0
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults) {
+            day += 1
+            return Date(timeIntervalSince1970: day * 86_400)
+        }
 
         #expect(viewModel.log(lift: "Bench Press", weight: 185, reps: 5))
         #expect(!viewModel.log(lift: "bench press ", weight: 165, reps: 5))
@@ -67,8 +71,8 @@ struct PersonalRecordTests {
         #expect(viewModel.weight(from: "inf") == nil)
         #expect(viewModel.weight(from: "99999") == nil)
         #expect(viewModel.weight(from: "0") == nil)
-        #expect(!viewModel.canLog(lift: "  ", weightText: "135"))
-        #expect(viewModel.canLog(lift: "Squat", weightText: "135"))
+        #expect(viewModel.number(from: "2500") == 2500)
+        #expect(!viewModel.log(lift: "  ", weight: 135, reps: 1))
         #expect(!viewModel.log(lift: "Squat", weight: .infinity, reps: 1))
     }
 
@@ -79,6 +83,92 @@ struct PersonalRecordTests {
 
         #expect(PersonalRecordsView.ViewModel(defaults: defaults, account: "xyz789").records.isEmpty)
         #expect(PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123").records.count == 1)
+    }
+
+    @Test func loadsRecordsSavedBeforeMuscleGroups() throws {
+        let json = #"[{"entries":[],"id":"6F1C1D2E-0B8A-4D33-9E40-6A1B2C3D4E5F","lift":"Squat"}]"#
+        let records = try JSONDecoder().decode([PersonalRecord].self, from: Data(json.utf8))
+
+        #expect(records.first?.lift == "Squat")
+        #expect(records.first?.muscleGroup == nil)
+    }
+
+    @MainActor @Test func keepsLoggingToLiftsWithLongNames() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let longName = String(repeating: "Cable ", count: 9) + "Row"
+        let saved = [PersonalRecord(lift: longName)]
+        defaults.set(try JSONEncoder().encode(saved), forKey: "\(Constants.UserDefaultsKeys.personalRecords).abc123")
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")
+
+        viewModel.log(lift: longName, weight: 100, reps: 10)
+        #expect(viewModel.records.count == 1)
+        #expect(viewModel.records.first?.lift == longName)
+
+        let newName = String(repeating: "Machine ", count: 7)
+        viewModel.log(lift: newName, weight: 50, reps: 10)
+        viewModel.log(lift: newName, weight: 60, reps: 10)
+        #expect(viewModel.records.count == 2)
+        #expect(viewModel.records.first?.lift == "Machine Machine Machine Machine Machine")
+    }
+
+    @MainActor @Test func fillsMuscleGroupsForLiftsSavedBeforeTheCatalog() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let saved = [PersonalRecord(lift: "Bench Press"), PersonalRecord(lift: "Sled Push")]
+        defaults.set(try JSONEncoder().encode(saved), forKey: "\(Constants.UserDefaultsKeys.personalRecords).abc123")
+
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")
+        #expect(viewModel.record(named: "Bench Press")?.muscleGroup == .chest)
+        #expect(viewModel.record(named: "Sled Push")?.muscleGroup == nil)
+    }
+
+    @MainActor @Test func takesNamesAndMuscleGroupsFromTheCatalog() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")
+
+        viewModel.log(lift: " squat", weight: 225, reps: 5, muscleGroup: .back)
+        #expect(viewModel.records.first?.lift == "Squat")
+        #expect(viewModel.records.first?.muscleGroup == .leg)
+
+        viewModel.log(lift: "Landmine Press", weight: 65, reps: 8, muscleGroup: .shoulder)
+        viewModel.log(lift: "landmine-press", weight: 70, reps: 8, muscleGroup: .arm)
+        #expect(viewModel.records.count == 2)
+        #expect(viewModel.record(named: "Landmine  Press")?.muscleGroup == .shoulder)
+
+        let reloaded = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")
+        #expect(reloaded.record(named: "squat")?.muscleGroup == .leg)
+    }
+
+    @MainActor @Test func keepsOneSetPerLiftEachDay() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        var day = 1.0
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults) {
+            Date(timeIntervalSince1970: day * 86_400)
+        }
+
+        #expect(viewModel.log(lift: "Squat", weight: 185, reps: 5))
+        #expect(!viewModel.log(lift: "Squat", weight: 165, reps: 5))
+        #expect(!viewModel.log(lift: "Squat", weight: 185, reps: 5))
+        day = 2
+        #expect(viewModel.log(lift: "Squat", weight: 585, reps: 5))
+        #expect(!viewModel.log(lift: "Squat", weight: 175, reps: 5))
+
+        let record = try #require(viewModel.records.first)
+        #expect(record.entries.count == 2)
+        #expect(record.best?.weight == 185)
+    }
+
+    @MainActor @Test func describesSetsWithMuscleAndPerHandWeights() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults)
+
+        viewModel.log(lift: "Dumbbell Row", weight: 70, reps: 8)
+        viewModel.log(lift: "Sled Push", weight: 270, reps: 1)
+
+        let row = try #require(viewModel.record(named: "Dumbbell Row"))
+        let sled = try #require(viewModel.record(named: "Sled Push"))
+        #expect(viewModel.subtitle(of: row) == "Back · 70 lb each / 8 reps")
+        #expect(viewModel.subtitle(of: sled) == "270 lb / 1 rep")
+        #expect(viewModel.deleteMessage(for: sled) == "This deletes the set you logged.")
     }
 
     @MainActor @Test func keepsUnreadableRecordsInsteadOfOverwritingThem() throws {
@@ -113,9 +203,9 @@ struct PersonalRecordTests {
     @MainActor @Test func rotatesTheCardStack() throws {
         let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
         let viewModel = PersonalRecordsView.ViewModel(defaults: defaults)
-        ["Squat", "Bench Press", "Deadlift", "Pull Up"].forEach { viewModel.log(lift: $0, weight: 135, reps: 5) }
+        ["Squat", "Bench Press", "Deadlift", "Front Squat"].forEach { viewModel.log(lift: $0, weight: 135, reps: 5) }
 
-        #expect(viewModel.stackedRecords(from: 0).map(\.lift) == ["Pull Up", "Deadlift", "Bench Press"])
+        #expect(viewModel.stackedRecords(from: 0).map(\.lift) == ["Front Squat", "Deadlift", "Bench Press"])
         #expect(viewModel.stackedRecords(from: 5).map(\.lift) == ["Deadlift", "Bench Press", "Squat"])
     }
 

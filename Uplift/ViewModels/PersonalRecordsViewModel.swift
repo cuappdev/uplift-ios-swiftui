@@ -8,6 +8,7 @@
 
 import Foundation
 import OSLog
+import SwiftUI
 
 extension PersonalRecordsView {
 
@@ -46,14 +47,22 @@ extension PersonalRecordsView {
         // MARK: - Functions
 
         @discardableResult
-        func log(lift: String, weight: Double, reps: Int) -> Bool {
-            let name = lift.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !name.isEmpty, isValid(weight), reps > 0 else { return false }
+        func log(lift: String, weight: Double, reps: Int, muscleGroup: WorkoutMuscleGroup? = nil) -> Bool {
+            let name = collapsingSpaces(in: lift)
+            guard !Lift.key(for: name).isEmpty, isValid(weight), reps > 0 else { return false }
 
-            let entry = PersonalRecord.Entry(date: now(), reps: reps, weight: weight)
-            var record = records.first { $0.lift.caseInsensitiveCompare(name) == .orderedSame }
-                ?? PersonalRecord(lift: name)
-            let isNewRecord = !record.beats(entry)
+            let date = now()
+            let entry = PersonalRecord.Entry(date: date, reps: reps, weight: weight)
+            // only new names are cut to 40 characters, so lifts saved with longer names still match
+            var record = record(named: name)
+                ?? record(named: displayName(for: name))
+                ?? newRecord(named: displayName(for: name), muscleGroup: muscleGroup)
+            // one set per lift per day, so logging again fixes today's set
+            let isSameDay: (PersonalRecord.Entry) -> Bool = { Calendar.current.isDate($0.date, inSameDayAs: date) }
+            let replacesFirstSet = !record.entries.isEmpty && record.entries.allSatisfy(isSameDay)
+            record.entries.removeAll(where: isSameDay)
+            // fixing the first set you ever logged already got its celebration
+            let isNewRecord = !record.beats(entry) && !replacesFirstSet
 
             record.entries.append(entry)
             records.removeAll { $0.id == record.id }
@@ -103,16 +112,33 @@ extension PersonalRecordsView {
             )
         }
 
-        func weight(from text: String) -> Double? {
+        func record(named name: String) -> PersonalRecord? {
+            let key = Lift.key(for: name)
+            return records.first { Lift.key(for: $0.lift) == key }
+        }
+
+        func displayName(for lift: String) -> String {
+            String(collapsingSpaces(in: lift).prefix(Constants.PersonalRecords.maxNameLength))
+                .trimmingCharacters(in: .whitespaces)
+        }
+
+        func isToday(_ entry: PersonalRecord.Entry) -> Bool {
+            Calendar.current.isDate(entry.date, inSameDayAs: now())
+        }
+
+        func icon(for muscleGroup: WorkoutMuscleGroup?) -> Image {
+            muscleGroup?.image ?? Constants.Images.dumbbellOutline
+        }
+
+        func number(from text: String) -> Double? {
             // the decimal pad types the region's separator, e.g. "135,5"
             let formatter = NumberFormatter()
             formatter.numberStyle = .decimal
-            let weight = formatter.number(from: text)?.doubleValue ?? Double(text)
-            return weight.flatMap { isValid($0) ? $0 : nil }
+            return formatter.number(from: text)?.doubleValue ?? Double(text)
         }
 
-        func canLog(lift: String, weightText: String) -> Bool {
-            !lift.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && weight(from: weightText) != nil
+        func weight(from text: String) -> Double? {
+            number(from: text).flatMap { isValid($0) ? $0 : nil }
         }
 
         var levelUpText: String {
@@ -130,7 +156,34 @@ extension PersonalRecordsView {
 
         func bestText(of record: PersonalRecord) -> String {
             guard let best = record.best else { return "No sets yet" }
-            return "\(best.weight.formatted()) lb / \(best.reps) rep\(best.reps == 1 ? "" : "s")"
+            return setText(of: best, lift: record.lift)
+        }
+
+        func subtitle(of record: PersonalRecord) -> String {
+            guard let muscleGroup = record.muscleGroup else { return bestText(of: record) }
+            return "\(muscleGroup.title) · \(bestText(of: record))"
+        }
+
+        func setText(of entry: PersonalRecord.Entry, lift: String) -> String {
+            "\(weightText(entry.weight, lift: lift)) / \(entry.reps) rep\(entry.reps == 1 ? "" : "s")"
+        }
+
+        func weightText(_ weight: Double, lift: String) -> String {
+            "\(weight.formatted()) \(unit(for: lift))"
+        }
+
+        func unit(for lift: String) -> String {
+            Lift.named(lift)?.isPerHand == true ? "lb each" : "lb"
+        }
+
+        func deleteTitle(for record: PersonalRecord) -> String {
+            "Delete \(record.lift)?"
+        }
+
+        func deleteMessage(for record: PersonalRecord) -> String {
+            record.entries.count == 1
+                ? "This deletes the set you logged."
+                : "This deletes all \(record.entries.count) sets you logged."
         }
 
         func progressText(of record: PersonalRecord) -> String {
@@ -143,6 +196,17 @@ extension PersonalRecordsView {
             return gain > 0 ? "+\(gain.formatted()) lb since \(since)" : "Holding strong since \(since)"
         }
 
+        private func newRecord(named name: String, muscleGroup: WorkoutMuscleGroup?) -> PersonalRecord {
+            guard let lift = Lift.named(name) else {
+                return PersonalRecord(lift: name, muscleGroup: muscleGroup)
+            }
+            return PersonalRecord(lift: lift.name, muscleGroup: lift.muscleGroup)
+        }
+
+        private func collapsingSpaces(in lift: String) -> String {
+            lift.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        }
+
         private func isValid(_ weight: Double) -> Bool {
             weight.isFinite && weight > 0 && weight <= Constants.PersonalRecords.maxWeight
         }
@@ -151,7 +215,12 @@ extension PersonalRecordsView {
             guard let data = defaults.data(forKey: recordsKey) else { return }
 
             do {
-                records = try JSONDecoder().decode([PersonalRecord].self, from: data)
+                // lifts saved before the catalog don't have a muscle group yet
+                records = try JSONDecoder().decode([PersonalRecord].self, from: data).map { record in
+                    var record = record
+                    record.muscleGroup = record.muscleGroup ?? Lift.named(record.lift)?.muscleGroup
+                    return record
+                }
             } catch {
                 Logger.data.error("Error in PersonalRecordsViewModel.load: \(error)")
                 // set the unreadable data aside so the next save doesn't overwrite it

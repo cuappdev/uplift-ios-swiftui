@@ -14,6 +14,7 @@ struct PersonalRecordCard: View {
     // MARK: - Properties
 
     let record: PersonalRecord
+    let icon: Image
     let bestText: String
     let progressText: String
     var tilt: CGSize = .zero
@@ -75,10 +76,20 @@ struct PersonalRecordCard: View {
                 .font(Constants.Fonts.h2)
                 .foregroundStyle(textColor)
 
-            Chart(record.history, id: \.date) { entry in
-                LineMark(x: .value("Date", entry.date), y: .value("Weight", entry.weight))
-                    .interpolationMethod(.catmullRom)
-                PointMark(x: .value("Date", entry.date), y: .value("Weight", entry.weight))
+            Chart {
+                ForEach(record.history, id: \.date) { entry in
+                    LineMark(x: .value("Date", entry.date), y: .value("Weight", entry.weight))
+                        .interpolationMethod(.monotone)
+                    PointMark(x: .value("Date", entry.date), y: .value("Weight", entry.weight))
+                }
+
+                if let best = record.best {
+                    RuleMark(y: .value("PR", best.weight))
+                        .lineStyle(StrokeStyle(
+                            lineWidth: Constants.PersonalRecords.recordLineWidth,
+                            dash: Constants.PersonalRecords.recordLineDash
+                        ))
+                }
             }
             .foregroundStyle(textColor)
             .chartYScale(domain: .automatic(includesZero: false))
@@ -115,9 +126,14 @@ struct PersonalRecordCard: View {
             .scaledToFit()
             .frame(width: Constants.PersonalRecords.sealSize, height: Constants.PersonalRecords.sealSize)
             .overlay {
-                Image(systemName: "dumbbell.fill")
-                    .font(Constants.Fonts.h1)
-                    .rotationEffect(.degrees(Constants.PersonalRecords.sealIconRotation))
+                icon
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(
+                        width: Constants.PersonalRecords.sealIconSize,
+                        height: Constants.PersonalRecords.sealIconSize
+                    )
                     .foregroundStyle(Constants.Colors.yellow)
             }
     }

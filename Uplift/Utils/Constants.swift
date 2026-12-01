@@ -665,7 +665,8 @@ struct Constants {
         static let flipAnimation = Animation.spring(response: 0.5, dampingFraction: 0.8)
         static let historySpacing: CGFloat = 12
         static let liftScale: CGFloat = 0.7
-        static let sealIconRotation: Double = -45
+        static let recordLineDash: [CGFloat] = [4, 3]
+        static let recordLineWidth: CGFloat = 1
         static let sealSize: CGFloat = 68
         static let subtitleOpacity = 0.75
         static let swipeAnimation = Animation.spring(response: 0.45, dampingFraction: 0.75)
@@ -691,6 +692,7 @@ struct Constants {
 
         static let chipCornerRadius: CGFloat = 8
         static let chipHorizontalPadding: CGFloat = 12
+        static let chipIconSize: CGFloat = 18
         static let chipSpacing: CGFloat = 8
         static let chipVerticalPadding: CGFloat = 8
         static let editorSpacing: CGFloat = 24
@@ -699,14 +701,24 @@ struct Constants {
         static let fieldBorderWidth: CGFloat = 1
         static let fieldSpacing: CGFloat = 12
         static let headerPadding: CGFloat = 16
-        static let repsWidth: CGFloat = 48
-        static let rowIconSize: CGFloat = 36
+        static let liftIconSize: CGFloat = 24
+        static let liftRowHeight: CGFloat = 44
+        static let maxNameLength = 40
+        static let rowIconSize: CGFloat = 30
         static let rowPadding: CGFloat = 8
         static let saveVerticalPadding: CGFloat = 14
         static let saveWidth: CGFloat = 208
-        static let stepSize: CGFloat = 36
-        static let suggestedLifts = ["Bench Press", "Squat", "Deadlift", "Overhead Press", "Pull Up"]
+        static let sealIconSize: CGFloat = 34
+        static let searchSpacing: CGFloat = 16
+        static let shorthands = ["bb": "barbell", "db": "dumbbell"]
+        static let stepSize: CGFloat = 44
+        static let subLiftHeight: CGFloat = 36
+        static let subLiftIndent: CGFloat = 32
+        static let typoMargin: Double = 50
+        static let typoRatio: Double = 1.5
         static let underlinePadding: CGFloat = 4
+        static let weightFieldWidth: CGFloat = 120
+        static let weightStep: Double = 5
 
         static let onePlate: Double = 135
         static let twoPlates: Double = 225

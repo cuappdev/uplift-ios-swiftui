@@ -64,6 +64,7 @@ struct PersonalRecordCelebration: View {
     private var card: some View {
         PersonalRecordCard(
             record: record,
+            icon: viewModel.icon(for: record.muscleGroup),
             bestText: viewModel.bestText(of: record),
             progressText: viewModel.progressText(of: record)
         )

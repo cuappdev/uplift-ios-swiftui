@@ -43,13 +43,15 @@ struct PersonalRecord: Codable, Hashable, Identifiable {
     var entries: [Entry]
     let id: UUID
     let lift: String
+    var muscleGroup: WorkoutMuscleGroup?
 
     // MARK: - Init
 
-    init(lift: String, entries: [Entry] = [], id: UUID = UUID()) {
+    init(lift: String, muscleGroup: WorkoutMuscleGroup? = nil, entries: [Entry] = [], id: UUID = UUID()) {
         self.entries = entries
         self.id = id
         self.lift = lift
+        self.muscleGroup = muscleGroup
     }
 
     // MARK: - Computed Properties

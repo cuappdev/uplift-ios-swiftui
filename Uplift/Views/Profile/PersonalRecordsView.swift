@@ -14,6 +14,7 @@ struct PersonalRecordsView: View {
 
     @ObservedObject var viewModel: ViewModel
     @State private var editorRequest: PersonalRecordEditor.Request?
+    @State private var recordToDelete: PersonalRecord?
 
     // MARK: - UI
 
@@ -27,13 +28,36 @@ struct PersonalRecordsView: View {
         .fullScreenCover(item: $editorRequest) { request in
             PersonalRecordEditor(viewModel: viewModel, lift: request.lift)
         }
+        .alert(
+            recordToDelete.map(viewModel.deleteTitle) ?? "",
+            isPresented: isDeleting,
+            presenting: recordToDelete
+        ) { record in
+            Button("Delete", role: .destructive) {
+                viewModel.delete(record)
+            }
+
+            Button("Cancel", role: .cancel) {}
+        } message: { record in
+            Text(viewModel.deleteMessage(for: record))
+        }
+    }
+
+    private var isDeleting: Binding<Bool> {
+        Binding {
+            recordToDelete != nil
+        } set: { isShown in
+            if !isShown {
+                recordToDelete = nil
+            }
+        }
     }
 
     private var logButton: some View {
         Button {
             openEditor(lift: "")
         } label: {
-            Label("Log a PR", systemImage: "plus")
+            Label("Log a Lift", systemImage: "plus")
                 .font(Constants.Fonts.h2)
                 .foregroundStyle(Constants.Colors.black)
                 .frame(maxWidth: .infinity)
@@ -62,11 +86,12 @@ struct PersonalRecordsView: View {
                     }
                     .listRowSeparator(.hidden)
                     .swipeActions {
-                        Button(role: .destructive) {
-                            viewModel.delete(record)
+                        Button {
+                            recordToDelete = record
                         } label: {
                             Label("Delete", systemImage: "trash")
                         }
+                        .tint(Constants.Colors.red)
                     }
                 }
             }
@@ -84,11 +109,11 @@ struct PersonalRecordsView: View {
                 .frame(width: Constants.PersonalRecords.emptyIconSize, height: Constants.PersonalRecords.emptyIconSize)
                 .foregroundStyle(Constants.Colors.gray02)
 
-            Text("No PRs yet")
+            Text("No lifts yet")
                 .font(Constants.Fonts.h2)
                 .foregroundStyle(Constants.Colors.black)
 
-            Text("Log your best lift and watch your card level up.")
+            Text("Log your top set each day and watch your card level up.")
                 .font(Constants.Fonts.bodyNormal)
                 .foregroundStyle(Constants.Colors.gray04)
                 .multilineTextAlignment(.center)
@@ -100,17 +125,19 @@ struct PersonalRecordsView: View {
 
     private func recordRow(_ record: PersonalRecord) -> some View {
         HStack(spacing: Constants.Friends.rowSpacing) {
-            Constants.Images.prSeal
+            viewModel.icon(for: record.muscleGroup)
+                .renderingMode(.template)
                 .resizable()
                 .scaledToFit()
                 .frame(width: Constants.PersonalRecords.rowIconSize, height: Constants.PersonalRecords.rowIconSize)
+                .foregroundStyle(Constants.Colors.black)
 
             VStack(alignment: .leading, spacing: Constants.Friends.labelSpacing) {
                 Text(record.lift)
                     .font(Constants.Fonts.h3)
                     .foregroundStyle(Constants.Colors.black)
 
-                Text(viewModel.bestText(of: record))
+                Text(viewModel.subtitle(of: record))
                     .font(Constants.Fonts.labelNormal)
                     .foregroundStyle(Constants.Colors.gray04)
             }

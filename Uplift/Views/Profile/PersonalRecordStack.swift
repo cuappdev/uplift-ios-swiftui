@@ -38,6 +38,7 @@ struct PersonalRecordStack: View {
         let isTop = depth == 0
         return PersonalRecordCard(
             record: record,
+            icon: viewModel.icon(for: record.muscleGroup),
             bestText: viewModel.bestText(of: record),
             progressText: viewModel.progressText(of: record),
             tilt: isTop ? viewModel.cardTilt(for: dragOffset) : .zero
