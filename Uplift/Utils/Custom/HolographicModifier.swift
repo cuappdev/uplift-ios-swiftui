@@ -38,14 +38,6 @@ struct HolographicModifier: ViewModifier {
                     .allowsHitTesting(false)
                 }
             }
-            .rotation3DEffect(
-                .degrees(tilt.width * Constants.Holographic.maxRotation),
-                axis: (x: 0, y: 1, z: 0)
-            )
-            .rotation3DEffect(
-                .degrees(-tilt.height * Constants.Holographic.maxRotation),
-                axis: (x: 1, y: 0, z: 0)
-            )
     }
 
 }
@@ -53,7 +45,24 @@ struct HolographicModifier: ViewModifier {
 extension View {
 
     func holographic(tilt: CGSize, showsSheen: Bool) -> some View {
-        modifier(HolographicModifier(tilt: tilt, showsSheen: showsSheen))
+        holographicSheen(tilt: tilt, isShown: showsSheen)
+            .holographicTilt(tilt)
+    }
+
+    // goes before anything that turns the view, like a card flip, so the sheen turns with it
+    func holographicSheen(tilt: CGSize, isShown: Bool) -> some View {
+        modifier(HolographicModifier(tilt: tilt, showsSheen: isShown))
+    }
+
+    func holographicTilt(_ tilt: CGSize) -> some View {
+        rotation3DEffect(
+            .degrees(tilt.width * Constants.Holographic.maxRotation),
+            axis: (x: 0, y: 1, z: 0)
+        )
+        .rotation3DEffect(
+            .degrees(-tilt.height * Constants.Holographic.maxRotation),
+            axis: (x: 1, y: 0, z: 0)
+        )
     }
 
 }

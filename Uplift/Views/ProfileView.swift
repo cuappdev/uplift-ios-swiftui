@@ -623,8 +623,9 @@ struct ProfileView: View {
                 .clipShape(Circle())
         } else if let url = viewModel.profileImageHTTPURL {
             KFImage(url)
-                .forceRefresh()
-                .placeholder { defaultAvatarPlaceholder }
+                .loadDiskFileSynchronously()
+                .placeholder { loadingAvatarPlaceholder }
+                .fade(duration: Constants.Friends.avatarFadeDuration)
                 .resizable()
                 .scaledToFill()
                 .frame(width: 93, height: 93)
@@ -634,12 +635,18 @@ struct ProfileView: View {
         }
     }
 
-    private var defaultAvatarPlaceholder: some View {
-        Image(systemName: "person.crop.circle.fill")
-            .resizable()
-            .scaledToFit()
+    private var loadingAvatarPlaceholder: some View {
+        Circle()
+            .fill(Constants.Colors.gray02)
             .frame(width: 93, height: 93)
-            .foregroundStyle(Constants.Colors.gray02)
+    }
+
+    private var defaultAvatarPlaceholder: some View {
+        Constants.Images.profileEmpty
+            .resizable()
+            .scaledToFill()
+            .frame(width: 93, height: 93)
+            .clipShape(Circle())
     }
 
 }

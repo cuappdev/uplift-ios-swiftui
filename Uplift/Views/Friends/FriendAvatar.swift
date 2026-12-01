@@ -22,18 +22,22 @@ struct FriendAvatar: View {
         Group {
             if let imageURL = friend.imageURL {
                 KFImage(imageURL)
-                    .placeholder { placeholder }
+                    .placeholder { loadingPlaceholder }
+                    .fade(duration: Constants.Friends.avatarFadeDuration)
                     .resizable()
                     .scaledToFill()
             } else {
-                placeholder
+                Constants.Images.profileEmpty
+                    .resizable()
+                    .scaledToFill()
             }
         }
         .frame(width: size, height: size)
         .clipShape(Circle())
     }
 
-    private var placeholder: some View {
+    // only shows while a photo loads, so people with one don't flash the default
+    private var loadingPlaceholder: some View {
         Circle()
             .fill(Constants.Colors.gray02)
     }
