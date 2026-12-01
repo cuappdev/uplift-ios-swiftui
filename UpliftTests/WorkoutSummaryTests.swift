@@ -139,6 +139,17 @@ struct WorkoutSummaryTests {
         #expect(!older.canLogLift)
     }
 
+    @Test("log a lift opens the first muscle picked in the summary")
+    func picksMuscleGroupToLog() {
+        let viewModel = WorkoutSummaryView.ViewModel(summary: makeSummary(), store: makeStore())
+        #expect(viewModel.muscleGroupToLog == nil)
+
+        viewModel.toggle(.leg)
+        viewModel.toggle(.chest)
+        viewModel.save()
+        #expect(viewModel.muscleGroupToLog == .chest)
+    }
+
     @Test("the saved summary hides an empty description")
     func hidesEmptyDescription() {
         var summary = makeSummary()

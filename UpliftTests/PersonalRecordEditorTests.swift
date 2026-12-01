@@ -149,6 +149,13 @@ struct PersonalRecordEditorTests {
         #expect(editor.preview == .typo(over: 400, today: entry(175, 5, day: 2)))
     }
 
+    @Test func opensTheMuscleItIsGiven() throws {
+        let editor = PersonalRecordEditor.ViewModel(records: try makeRecords(), lift: "", expandedGroup: .back)
+
+        #expect(editor.expandedGroup == .back)
+        #expect(editor.phase == .searching)
+    }
+
     @Test func stepsWeightAndRepsWithinLimits() throws {
         let editor = PersonalRecordEditor.ViewModel(records: try makeRecords(), lift: "Squat")
 

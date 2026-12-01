@@ -103,6 +103,11 @@ extension WorkoutSummaryView {
             mode == .view && Calendar.current.isDate(summary.endDate ?? summary.startDate, inSameDayAs: now())
         }
 
+        // same order as the muscle sections in log a lift
+        var muscleGroupToLog: WorkoutMuscleGroup? {
+            summary.muscleGroups.min { $0.title < $1.title }
+        }
+
         var showsNoDetails: Bool {
             !isEditing && !summary.hasDetails
         }

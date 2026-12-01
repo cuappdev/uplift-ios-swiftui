@@ -69,7 +69,11 @@ struct WorkoutSummaryView: View {
         .slidesAway(isSlidingAway)
         .fullScreenCover(item: $editorRequest) { request in
             if let recordsViewModel {
-                PersonalRecordEditor(viewModel: recordsViewModel, lift: request.lift)
+                PersonalRecordEditor(
+                    viewModel: recordsViewModel,
+                    lift: request.lift,
+                    expandedGroup: viewModel.muscleGroupToLog
+                )
             }
         }
         .navigationBarBackButtonHidden(true)
