@@ -162,6 +162,7 @@ struct Constants {
         static let logoWhite = Image("logo_white")
         static let parking = Image("parking")
         static let pool = Image("pool")
+        static let prSeal = Image("pr_seal")
         static let reportLogo = Image("report_logo")
         static let replay = Image("replay")
         static let shoulder = Image("shoulder")
@@ -280,6 +281,14 @@ struct Constants {
 
         // Workout In Progress
         static let activeWorkout = "activeWorkout"
+
+        // Badges
+        static let badgeEarnedDates = "badgeEarnedDates"
+        static let seenBadges = "seenBadges"
+
+        // Personal Records
+        static let personalRecords = "personalRecords"
+        static let unreadablePersonalRecords = "unreadablePersonalRecords"
 
         // Workout Summary
         static let unreadableWorkoutSummaries = "unreadableWorkoutSummaries"
@@ -581,5 +590,184 @@ struct Constants {
         static let searchCornerRadius: CGFloat = 8
         static let searchPadding: CGFloat = 12
         static let sectionSpacing: CGFloat = 20
+    }
+
+    enum FriendProfile {
+        static let avatarSize: CGFloat = 80
+        static let headerSpacing: CGFloat = 16
+        static let noticeSpacing: CGFloat = 12
+        static let sectionSpacing: CGFloat = 28
+        static let statLabelSpacing: CGFloat = 4
+    }
+
+    enum Badges {
+        static let artSize: CGFloat = 56
+        static let displayedCount = 8
+        static let flameNumberOffset: CGFloat = 0.18
+        static let gemNumberOffset: CGFloat = 0.06
+        static let gridColumns = 4
+        static let gridSpacing: CGFloat = 20
+        static let numberFontScale: CGFloat = 0.26
+        static let progressBarHeight: CGFloat = 4
+        static let progressBarScale = 0.8
+        static let titleFont = Font.custom("Montserrat-Regular", size: 10)
+        static let titleSpacing: CGFloat = 6
+
+        static func numberFont(for size: CGFloat) -> Font {
+            .custom("Montserrat-Bold", size: size * numberFontScale)
+        }
+    }
+
+    enum BadgeDetail {
+        static let artSize: CGFloat = 150
+        static let backdropOpacity = 0.75
+        static let bannerTracking: CGFloat = 2
+        static let closeAnimation = Animation.easeOut(duration: 0.2)
+        static let glowHiddenScale: CGFloat = 0.3
+        static let glowOpacity = 0.45
+        static let glowSize: CGFloat = 280
+        static let hiddenScale: CGFloat = 0.2
+        static let horizontalPadding: CGFloat = 40
+        static let revealAnimation = Animation.spring(response: 0.8, dampingFraction: 0.65)
+        static let shareHorizontalPadding: CGFloat = 24
+        static let shareTopPadding: CGFloat = 12
+        static let shareVerticalPadding: CGFloat = 12
+        static let spacing: CGFloat = 28
+        static let spinDegrees: Double = 540
+        static let textAnimation = Animation.easeOut(duration: 0.4).delay(0.35)
+        static let textOffset: CGFloat = 12
+        static let textSpacing: CGFloat = 8
+        static let tiltResetAnimation = Animation.spring(response: 0.5, dampingFraction: 0.5)
+    }
+
+    enum ShareCard {
+        static let artSize: CGFloat = 200
+        static let padding: CGFloat = 40
+        static let renderScale: CGFloat = 3
+        static let size = CGSize(width: 360, height: 640)
+        static let spacing: CGFloat = 32
+        static let summaryOpacity = 0.7
+        static let textSpacing: CGFloat = 8
+    }
+
+    enum Confetti {
+        static let closingAngle = Angle.degrees(360)
+        static let colors = [
+            Constants.Colors.yellow,
+            Constants.Colors.orange,
+            Constants.Colors.lightYellow,
+            Constants.Colors.turquoise,
+            Constants.Colors.white
+        ]
+        static let count = 80
+        static let openingAngle = Angle.degrees(0)
+        static let radius: CGFloat = 300
+        static let size: CGFloat = 10
+    }
+
+    enum Holographic {
+        static let dragDistance: CGFloat = 120
+        static let maxAngle = Double.pi / 6
+        static let maxRotation: Double = 18
+        static let sheenEndOffset = 1.5
+        static let sheenOpacity = 0.8
+        static let sheenStartOffset = 0.5
+        static let sheenColors: [Color] = [
+            .clear,
+            Color(red: 1, green: 0.55, blue: 0.85),
+            Color(red: 1, green: 0.95, blue: 0.5),
+            Color(red: 0.5, green: 0.95, blue: 1),
+            Color(red: 0.75, green: 0.6, blue: 1),
+            .clear
+        ]
+        static let updateInterval: TimeInterval = 1 / 60
+    }
+
+    enum Achievements {
+        static let cardCornerRadius: CGFloat = 12
+        static let cardPadding: CGFloat = 12
+        static let cardSpacing: CGFloat = 16
+        static let chevronSize = CGSize(width: 8, height: 12)
+        static let nextBadgeSize: CGFloat = 36
+        static let pageSpacing: CGFloat = 28
+        static let sectionSpacing: CGFloat = 16
+        static let textSpacing: CGFloat = 4
+    }
+
+    enum PersonalRecords {
+        static let axisMarkCount = 3
+        static let borderInset: CGFloat = 7
+        static let borderWidth: CGFloat = 1.5
+        static let cardCornerRadius: CGFloat = 22
+        static let cardPadding: CGFloat = 20
+        static let cardSize = CGSize(width: 229, height: 310)
+        static let cardSpacing: CGFloat = 16
+        static let depthOffset: CGFloat = 36
+        static let depthScale: CGFloat = 0.04
+        static let dragMinimumDistance: CGFloat = 12
+        static let dragRotationDivisor: CGFloat = 25
+        static let dragVerticalDamping: CGFloat = 4
+        static let flipAnimation = Animation.spring(response: 0.5, dampingFraction: 0.8)
+        static let historySpacing: CGFloat = 12
+        static let liftScale: CGFloat = 0.7
+        static let recordLineDash: [CGFloat] = [4, 3]
+        static let recordLineWidth: CGFloat = 1
+        static let sealSize: CGFloat = 68
+        static let subtitleOpacity = 0.75
+        static let swipeAnimation = Animation.spring(response: 0.45, dampingFraction: 0.75)
+        static let swipeThreshold: CGFloat = 90
+        static let updateHorizontalPadding: CGFloat = 24
+        static let updateVerticalPadding: CGFloat = 8
+        static let visibleCards = 3
+
+        static let blackCard = [
+            Color(red: 62 / 255, green: 62 / 255, blue: 62 / 255),
+            Color(red: 10 / 255, green: 10 / 255, blue: 10 / 255)
+        ]
+        static let goldCard = [
+            Color(red: 1, green: 199 / 255, blue: 17 / 255),
+            Color(red: 1, green: 220 / 255, blue: 104 / 255),
+            Color(red: 248 / 255, green: 243 / 255, blue: 212 / 255)
+        ]
+        static let orangeCard = [
+            Color(red: 1, green: 140 / 255, blue: 20 / 255),
+            Color(red: 1, green: 178 / 255, blue: 72 / 255),
+            Color(red: 1, green: 222 / 255, blue: 170 / 255)
+        ]
+
+        static let chipCornerRadius: CGFloat = 8
+        static let chipHorizontalPadding: CGFloat = 12
+        static let chipIconSize: CGFloat = 18
+        static let chipSpacing: CGFloat = 8
+        static let chipVerticalPadding: CGFloat = 8
+        static let editorSpacing: CGFloat = 24
+        static let emptyIconSize: CGFloat = 40
+        static let emptySpacing: CGFloat = 12
+        static let fieldBorderWidth: CGFloat = 1
+        static let fieldSpacing: CGFloat = 12
+        static let headerPadding: CGFloat = 16
+        static let liftIconSize: CGFloat = 24
+        static let liftRowHeight: CGFloat = 44
+        static let maxNameLength = 40
+        static let rowIconSize: CGFloat = 30
+        static let rowPadding: CGFloat = 8
+        static let saveVerticalPadding: CGFloat = 14
+        static let saveWidth: CGFloat = 208
+        static let sealIconSize: CGFloat = 34
+        static let searchSpacing: CGFloat = 16
+        static let shorthands = ["bb": "barbell", "db": "dumbbell"]
+        static let stepSize: CGFloat = 44
+        static let subLiftHeight: CGFloat = 36
+        static let subLiftIndent: CGFloat = 32
+        static let typoMargin: Double = 50
+        static let typoRatio: Double = 1.5
+        static let underlinePadding: CGFloat = 4
+        static let weightFieldWidth: CGFloat = 120
+        static let weightStep: Double = 5
+
+        static let onePlate: Double = 135
+        static let twoPlates: Double = 225
+        static let threePlates: Double = 315
+        static let maxWeight: Double = 2000
     }
 }

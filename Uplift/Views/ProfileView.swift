@@ -13,12 +13,23 @@ import PhotosUI
 /// The main view for the Profile page.
 struct ProfileView: View {
 
+    private enum Tab: Hashable {
+        case achievements
+        case workouts
+    }
+
     // MARK: - Properties
     @ObservedObject var viewModel: ViewModel
     @EnvironmentObject var mainViewModel: MainView.ViewModel
     @EnvironmentObject var tabBarProp: TabBarProperty
+    @StateObject private var achievementsViewModel = AchievementsView.ViewModel()
     @StateObject private var friendsViewModel = FriendsView.ViewModel()
+    @StateObject private var recordsViewModel = PersonalRecordsView.ViewModel()
+    @State private var selectedBadge: Badge?
+    @State private var selectedTab = Tab.workouts
     @State private var showAddFriends = false
+    @State private var showBadges = false
+    @State private var showRecords = false
     @State private var showFriends = false
     @State private var showSettings = false
     @State private var showImagePicker = false
@@ -54,7 +65,13 @@ struct ProfileView: View {
             .navigationDestination(isPresented: $showFriends) {
                 FriendsView(viewModel: friendsViewModel)
             }
-            .onChange(of: showAddFriends || showFriends) { isShowing in
+            .navigationDestination(isPresented: $showBadges) {
+                BadgesView(viewModel: achievementsViewModel)
+            }
+            .navigationDestination(isPresented: $showRecords) {
+                PersonalRecordsView(viewModel: recordsViewModel)
+            }
+            .onChange(of: showAddFriends || showFriends || showBadges || showRecords) { isShowing in
                 if !isShowing {
                     withAnimation(.easeIn(duration: 0.1)) {
                         tabBarProp.hidden = false
@@ -109,12 +126,58 @@ struct ProfileView: View {
             }
             friendsViewModel.fetchFriends()
         }
+        // my prs covers this view, so it shows its own celebration
+        .personalRecordCelebration(recordsViewModel, isShown: !showRecords)
+        .onChange(of: recordsViewModel.celebratedRecord) { record in
+            withAnimation(.easeIn(duration: 0.1)) {
+                tabBarProp.hidden = record != nil || showRecords
+            }
+        }
+        .badgeDetail(
+            $selectedBadge,
+            viewModel: achievementsViewModel,
+            isNew: selectedBadge != nil && selectedBadge == achievementsViewModel.celebratedBadge
+        )
+        .onChange(of: selectedBadge) { badge in
+            if badge == nil {
+                achievementsViewModel.finishCelebration()
+                // a badge earned while another detail was open is still unseen
+                celebrateUnseenBadge()
+            }
+            withAnimation(.easeIn(duration: 0.1)) {
+                tabBarProp.hidden = badge != nil || isShowingPushedScreen
+            }
+        }
+        .onReceive(viewModel.$user) { user in
+            achievementsViewModel.update(user: user, friendCount: loadedFriendCount(friendsViewModel.friends))
+            celebrateUnseenBadge()
+        }
+        .onReceive(friendsViewModel.$friends) { friends in
+            achievementsViewModel.update(user: viewModel.user, friendCount: loadedFriendCount(friends))
+            celebrateUnseenBadge()
+        }
         .showModal($viewModel.showDeleteAccountAlert) {
             DeleteAccountModal(
                 onDelete: confirmDeleteAccount,
                 onBack: dismissDeleteAccountModal,
                 onClose: dismissDeleteAccountModal
             )
+        }
+    }
+
+    private var isShowingPushedScreen: Bool {
+        showAddFriends || showFriends || showBadges || showRecords || showSettings
+    }
+
+    private func loadedFriendCount(_ friends: [Friend]) -> Int? {
+        friendsViewModel.hasLoadedFriends ? friends.count : nil
+    }
+
+    private func celebrateUnseenBadge() {
+        guard selectedBadge == nil, let badge = achievementsViewModel.celebrateUnseenBadge() else { return }
+
+        withAnimation {
+            selectedBadge = badge
         }
     }
 
@@ -305,13 +368,48 @@ struct ProfileView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(spacing: 24) {
                 profileTopSection
-                goalView
-                historyView
+                profileTabs
+
+                switch selectedTab {
+                case .workouts:
+                    goalView
+                    historyView
+                        .padding(.bottom, CGFloat(Constants.Profile.radius))
+                case .achievements:
+                    AchievementsView(
+                        viewModel: achievementsViewModel,
+                        recordsViewModel: recordsViewModel,
+                        onShowAllBadges: {
+                            showBadges = true
+                            hideTabBar()
+                        },
+                        onSelectBadge: { badge in
+                            withAnimation {
+                                selectedBadge = badge
+                            }
+                        },
+                        onShowRecords: {
+                            showRecords = true
+                            hideTabBar()
+                        }
+                    )
                     .padding(.bottom, CGFloat(Constants.Profile.radius))
+                }
             }
             .padding(.horizontal, Constants.Padding.homeHorizontal)
             .padding(.top, 24)
         }
+    }
+
+    private var profileTabs: some View {
+        SlidingTabBarView(
+            config: SlidingTabBarView.TabBarConfig(),
+            items: [
+                SlidingTabBarView.Item(tab: Tab.workouts, title: "WORKOUTS"),
+                SlidingTabBarView.Item(tab: Tab.achievements, title: "ACHIEVEMENTS")
+            ],
+            selectedTab: $selectedTab
+        )
     }
 
     private var profileTopSection: some View {
