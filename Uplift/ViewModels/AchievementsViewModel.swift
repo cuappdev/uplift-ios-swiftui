@@ -15,7 +15,35 @@ extension AchievementsView {
 
         // MARK: - Properties
 
+        @Published private(set) var celebratedBadge: Badge?
         @Published private(set) var stats = BadgeStats(friendCount: 0, gymDays: 0, longestStreakWeeks: 0)
+        @Published private var recordedDates: [String: Date] = [:]
+        @Published private var seenBadgeIds: Set<String>?
+
+        private let account: String
+        private let defaults: UserDefaults
+        private let now: () -> Date
+
+        // saved per account so another account on the same phone starts fresh
+        private var earnedDatesKey: String {
+            "\(Constants.UserDefaultsKeys.badgeEarnedDates).\(account)"
+        }
+
+        private var seenBadgesKey: String {
+            "\(Constants.UserDefaultsKeys.seenBadges).\(account)"
+        }
+
+        init(
+            defaults: UserDefaults = .standard,
+            account: String? = UserSessionManager.shared.netID,
+            now: @escaping () -> Date = Date.init
+        ) {
+            self.account = account ?? ""
+            self.defaults = defaults
+            self.now = now
+            recordedDates = defaults.dictionary(forKey: earnedDatesKey) as? [String: Date] ?? [:]
+            seenBadgeIds = defaults.stringArray(forKey: seenBadgesKey).map(Set.init)
+        }
 
         var earnedBadges: [Badge] {
             stats.earnedBadges
@@ -41,17 +69,43 @@ extension AchievementsView {
 
         // MARK: - Functions
 
-        func update(user: User?, friendCount: Int) {
+        func update(user: User?, friendCount: Int?) {
             guard let user else {
                 stats = BadgeStats(friendCount: 0, gymDays: 0, longestStreakWeeks: 0)
                 return
             }
 
             stats = BadgeStats(
-                friendCount: friendCount,
+                friendCount: friendCount ?? 0,
                 gymDays: user.totalGymDays,
-                longestStreakWeeks: user.maxStreak
+                longestStreakWeeks: user.maxStreak,
+                checkIns: user.workoutHistory.compactMap { Date.fromBackend($0.workoutTime) }
             )
+            recordUndatedBadges()
+            // wait for the friend count so badges you already had don't get celebrated when friends load
+            if seenBadgeIds == nil, friendCount != nil {
+                saveSeenBadges(Set(earnedBadges.map(\.id)))
+            }
+        }
+
+        func celebrateUnseenBadge() -> Badge? {
+            guard celebratedBadge == nil, let badge = takeUnseenBadge() else { return nil }
+            celebratedBadge = badge
+            return badge
+        }
+
+        func finishCelebration() {
+            celebratedBadge = nil
+        }
+
+        func takeUnseenBadge() -> Badge? {
+            guard let seenBadgeIds else { return nil }
+
+            let unseen = earnedBadges.filter { !seenBadgeIds.contains($0.id) }
+            guard !unseen.isEmpty else { return nil }
+
+            saveSeenBadges(seenBadgeIds.union(unseen.map(\.id)))
+            return unseen.max { $0.tier < $1.tier }
         }
 
         func badges(in category: Badge.Category) -> [Badge] {
@@ -80,6 +134,31 @@ extension AchievementsView {
 
         func nextBadgeText(for badge: Badge) -> String {
             "\(badge.progress(in: stats))/\(badge.goal) · \(badge.detail)"
+        }
+
+        func earnedDate(of badge: Badge) -> Date? {
+            guard isEarned(badge) else { return nil }
+            return stats.achievedDate(for: badge.metric, goal: badge.goal) ?? recordedDates[badge.id]
+        }
+
+        func summary(of badge: Badge) -> String {
+            if let date = earnedDate(of: badge) {
+                return "Earned \(date.formatted(date: .long, time: .omitted))"
+            }
+            return "\(badge.progress(in: stats))/\(badge.goal)"
+        }
+
+        private func recordUndatedBadges() {
+            let undated = earnedBadges.filter { earnedDate(of: $0) == nil }
+            guard !undated.isEmpty else { return }
+
+            undated.forEach { recordedDates[$0.id] = now() }
+            defaults.set(recordedDates, forKey: earnedDatesKey)
+        }
+
+        private func saveSeenBadges(_ ids: Set<String>) {
+            seenBadgeIds = ids
+            defaults.set(Array(ids), forKey: seenBadgesKey)
         }
 
     }

@@ -24,6 +24,7 @@ struct ProfileView: View {
     @EnvironmentObject var tabBarProp: TabBarProperty
     @StateObject private var achievementsViewModel = AchievementsView.ViewModel()
     @StateObject private var friendsViewModel = FriendsView.ViewModel()
+    @State private var selectedBadge: Badge?
     @State private var selectedTab = Tab.workouts
     @State private var showAddFriends = false
     @State private var showBadges = false
@@ -120,11 +121,28 @@ struct ProfileView: View {
             }
             friendsViewModel.fetchFriends()
         }
+        .badgeDetail(
+            $selectedBadge,
+            viewModel: achievementsViewModel,
+            isNew: selectedBadge != nil && selectedBadge == achievementsViewModel.celebratedBadge
+        )
+        .onChange(of: selectedBadge) { badge in
+            if badge == nil {
+                achievementsViewModel.finishCelebration()
+                // a badge earned while another detail was open is still unseen
+                celebrateUnseenBadge()
+            }
+            withAnimation(.easeIn(duration: 0.1)) {
+                tabBarProp.hidden = badge != nil || isShowingPushedScreen
+            }
+        }
         .onReceive(viewModel.$user) { user in
-            achievementsViewModel.update(user: user, friendCount: friendsViewModel.friends.count)
+            achievementsViewModel.update(user: user, friendCount: loadedFriendCount(friendsViewModel.friends))
+            celebrateUnseenBadge()
         }
         .onReceive(friendsViewModel.$friends) { friends in
-            achievementsViewModel.update(user: viewModel.user, friendCount: friends.count)
+            achievementsViewModel.update(user: viewModel.user, friendCount: loadedFriendCount(friends))
+            celebrateUnseenBadge()
         }
         .showModal($viewModel.showDeleteAccountAlert) {
             DeleteAccountModal(
@@ -132,6 +150,22 @@ struct ProfileView: View {
                 onBack: dismissDeleteAccountModal,
                 onClose: dismissDeleteAccountModal
             )
+        }
+    }
+
+    private var isShowingPushedScreen: Bool {
+        showAddFriends || showFriends || showBadges || showSettings
+    }
+
+    private func loadedFriendCount(_ friends: [Friend]) -> Int? {
+        friendsViewModel.hasLoadedFriends ? friends.count : nil
+    }
+
+    private func celebrateUnseenBadge() {
+        guard selectedBadge == nil, let badge = achievementsViewModel.celebrateUnseenBadge() else { return }
+
+        withAnimation {
+            selectedBadge = badge
         }
     }
 
@@ -335,6 +369,11 @@ struct ProfileView: View {
                         onShowAllBadges: {
                             showBadges = true
                             hideTabBar()
+                        },
+                        onSelectBadge: { badge in
+                            withAnimation {
+                                selectedBadge = badge
+                            }
                         }
                     )
                     .padding(.bottom, CGFloat(Constants.Profile.radius))

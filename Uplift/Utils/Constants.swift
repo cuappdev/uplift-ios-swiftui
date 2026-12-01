@@ -279,6 +279,10 @@ struct Constants {
 
         // Workout In Progress
         static let activeWorkout = "activeWorkout"
+
+        // Badges
+        static let badgeEarnedDates = "badgeEarnedDates"
+        static let seenBadges = "seenBadges"
     }
 
     /// Constants used for the workout live activity
@@ -538,6 +542,14 @@ struct Constants {
         static let sectionSpacing: CGFloat = 20
     }
 
+    enum FriendProfile {
+        static let avatarSize: CGFloat = 80
+        static let headerSpacing: CGFloat = 16
+        static let noticeSpacing: CGFloat = 12
+        static let sectionSpacing: CGFloat = 28
+        static let statLabelSpacing: CGFloat = 4
+    }
+
     enum Badges {
         static let artSize: CGFloat = 56
         static let displayedCount = 8
@@ -554,6 +566,71 @@ struct Constants {
         static func numberFont(for size: CGFloat) -> Font {
             .custom("Montserrat-Bold", size: size * numberFontScale)
         }
+    }
+
+    enum BadgeDetail {
+        static let artSize: CGFloat = 150
+        static let backdropOpacity = 0.75
+        static let bannerTracking: CGFloat = 2
+        static let closeAnimation = Animation.easeOut(duration: 0.2)
+        static let glowHiddenScale: CGFloat = 0.3
+        static let glowOpacity = 0.45
+        static let glowSize: CGFloat = 280
+        static let hiddenScale: CGFloat = 0.2
+        static let horizontalPadding: CGFloat = 40
+        static let revealAnimation = Animation.spring(response: 0.8, dampingFraction: 0.65)
+        static let shareHorizontalPadding: CGFloat = 24
+        static let shareTopPadding: CGFloat = 12
+        static let shareVerticalPadding: CGFloat = 12
+        static let spacing: CGFloat = 28
+        static let spinDegrees: Double = 540
+        static let textAnimation = Animation.easeOut(duration: 0.4).delay(0.35)
+        static let textOffset: CGFloat = 12
+        static let textSpacing: CGFloat = 8
+        static let tiltResetAnimation = Animation.spring(response: 0.5, dampingFraction: 0.5)
+    }
+
+    enum ShareCard {
+        static let artSize: CGFloat = 200
+        static let padding: CGFloat = 40
+        static let renderScale: CGFloat = 3
+        static let size = CGSize(width: 360, height: 640)
+        static let spacing: CGFloat = 32
+        static let summaryOpacity = 0.7
+        static let textSpacing: CGFloat = 8
+    }
+
+    enum Confetti {
+        static let closingAngle = Angle.degrees(360)
+        static let colors = [
+            Constants.Colors.yellow,
+            Constants.Colors.orange,
+            Constants.Colors.lightYellow,
+            Constants.Colors.turquoise,
+            Constants.Colors.white
+        ]
+        static let count = 80
+        static let openingAngle = Angle.degrees(0)
+        static let radius: CGFloat = 300
+        static let size: CGFloat = 10
+    }
+
+    enum Holographic {
+        static let dragDistance: CGFloat = 120
+        static let maxAngle = Double.pi / 6
+        static let maxRotation: Double = 18
+        static let sheenEndOffset = 1.5
+        static let sheenOpacity = 0.8
+        static let sheenStartOffset = 0.5
+        static let sheenColors: [Color] = [
+            .clear,
+            Color(red: 1, green: 0.55, blue: 0.85),
+            Color(red: 1, green: 0.95, blue: 0.5),
+            Color(red: 0.5, green: 0.95, blue: 1),
+            Color(red: 0.75, green: 0.6, blue: 1),
+            .clear
+        ]
+        static let updateInterval: TimeInterval = 1 / 60
     }
 
     enum Achievements {

@@ -35,6 +35,7 @@ extension FriendsView {
         // MARK: - Properties
 
         @Published private(set) var friends: [Friend] = []
+        @Published private(set) var hasLoadedFriends = false
         @Published private(set) var requests: [Friendship] = []
         @Published private(set) var updates: [Friendship] = []
         @Published private(set) var searchState: SearchState = .idle
@@ -192,6 +193,8 @@ extension FriendsView {
 
         func load(friends: [Friend], sent: [Friendship], received: [Friendship], userId: Int? = nil) {
             self.userId = userId
+            // set before friends so anything watching friends already sees them as loaded
+            hasLoadedFriends = true
             self.friends = sortedByName(friends)
             pendingIds = Set(sent.filter { !$0.isAccepted }.compactMap { $0.friend?.id })
             requests = received
