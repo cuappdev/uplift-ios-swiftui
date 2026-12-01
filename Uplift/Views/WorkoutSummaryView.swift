@@ -13,26 +13,31 @@ struct WorkoutSummaryView: View {
     // MARK: - Properties
 
     @Environment(\.dismiss) private var dismiss
+    @State private var editorRequest: PersonalRecordEditor.Request?
     @State private var isSlidingAway = false
     @StateObject private var viewModel: ViewModel
 
     let presentation: Presentation
+    private let recordsViewModel: PersonalRecordsView.ViewModel?
 
     // MARK: - Init
 
     init(summary: WorkoutSummary) {
         _viewModel = StateObject(wrappedValue: ViewModel(summary: summary))
         self.presentation = .pushed
+        self.recordsViewModel = nil
     }
 
     init(
         viewModel: ViewModel,
+        recordsViewModel: PersonalRecordsView.ViewModel,
         namespace: Namespace.ID,
         onMinimize: @escaping () -> Void,
         onClose: @escaping () -> Void
     ) {
         _viewModel = StateObject(wrappedValue: viewModel)
         self.presentation = .workoutCard(namespace: namespace, onMinimize: onMinimize, onClose: onClose)
+        self.recordsViewModel = recordsViewModel
     }
 
     private var namespace: Namespace.ID? {
@@ -62,6 +67,11 @@ struct WorkoutSummaryView: View {
                 .matchedGeometry(id: Constants.WorkoutInProgress.cardId, in: namespace)
         }
         .slidesAway(isSlidingAway)
+        .fullScreenCover(item: $editorRequest) { request in
+            if let recordsViewModel {
+                PersonalRecordEditor(viewModel: recordsViewModel, lift: request.lift)
+            }
+        }
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
     }
@@ -131,6 +141,12 @@ struct WorkoutSummaryView: View {
                 noDetails
             } else {
                 details
+            }
+
+            if viewModel.canLogLift, recordsViewModel != nil {
+                capsuleButton("Log a Lift", icon: Image(systemName: "plus")) {
+                    editorRequest = PersonalRecordEditor.Request(lift: "")
+                }
             }
         }
     }

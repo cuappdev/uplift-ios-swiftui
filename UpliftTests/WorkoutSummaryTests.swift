@@ -124,6 +124,21 @@ struct WorkoutSummaryTests {
         #expect(viewModel.ratingText == "0 · Off day")
     }
 
+    @Test("log a lift only shows on today's saved summary")
+    func logsLiftsOnlyForToday() {
+        let sameDay = { [start] in start.addingTimeInterval(3600) }
+        let nextDay = { [start] in start.addingTimeInterval(86_400 * 2) }
+        let today = WorkoutSummaryView.ViewModel(summary: makeSummary(), store: makeStore(), now: sameDay)
+        let older = WorkoutSummaryView.ViewModel(summary: makeSummary(), store: makeStore(), now: nextDay)
+
+        #expect(!today.canLogLift)
+
+        today.save()
+        older.save()
+        #expect(today.canLogLift)
+        #expect(!older.canLogLift)
+    }
+
     @Test("the saved summary hides an empty description")
     func hidesEmptyDescription() {
         var summary = makeSummary()

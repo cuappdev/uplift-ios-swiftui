@@ -32,10 +32,17 @@ extension WorkoutSummaryView {
         private static let dateFormatter = makeFormatter("d MMM yyyy, h:mma")
         private static let timeFormatter = makeFormatter("h:mma")
 
+        private let now: () -> Date
         private let store: WorkoutSummaryStoring
 
-        init(summary: WorkoutSummary, mode: Mode? = nil, store: WorkoutSummaryStoring = WorkoutSummaryStore()) {
+        init(
+            summary: WorkoutSummary,
+            mode: Mode? = nil,
+            store: WorkoutSummaryStoring = WorkoutSummaryStore(),
+            now: @escaping () -> Date = Date.init
+        ) {
             self.mode = mode ?? (summary.isAutoLogged || summary.hasDetails ? .view : .create)
+            self.now = now
             self.store = store
             self.summary = summary
             self.description = summary.description
@@ -89,6 +96,11 @@ extension WorkoutSummaryView {
 
         var isEditing: Bool {
             mode != .view
+        }
+
+        // lifts always log to today, so only offer it for today's workout
+        var canLogLift: Bool {
+            mode == .view && Calendar.current.isDate(summary.endDate ?? summary.startDate, inSameDayAs: now())
         }
 
         var showsNoDetails: Bool {

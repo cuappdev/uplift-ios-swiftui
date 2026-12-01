@@ -122,12 +122,14 @@ struct MainView: View {
             } else if workoutViewModel.isSummaryExpanded, let summaryViewModel = workoutViewModel.summaryViewModel {
                 WorkoutSummaryView(
                     viewModel: summaryViewModel,
+                    recordsViewModel: recordsViewModel,
                     namespace: workoutNamespace,
                     onMinimize: workoutViewModel.minimizeSummary,
                     onClose: workoutViewModel.closeSummary
                 )
                 .id(ObjectIdentifier(summaryViewModel))
                 .ignoresSafeArea(.container, edges: .bottom)
+                .personalRecordCelebration(recordsViewModel)
                 .transition(.hideOnRemoval)
             }
         }
