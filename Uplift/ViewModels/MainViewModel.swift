@@ -113,6 +113,8 @@ extension MainView {
                 sessionState = isSkipped ? .guest : .signedOut
             case .error(let message):
                 Logger.data.critical("Session restore error: \(message)")
+                // the summary is already in history, & whoever signs in next might not be who did this workout
+                workoutViewModel.closeSummary()
                 sessionState = isSkipped ? .guest : .signedOut
             }
         }
