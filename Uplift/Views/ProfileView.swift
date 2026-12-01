@@ -24,10 +24,12 @@ struct ProfileView: View {
     @EnvironmentObject var tabBarProp: TabBarProperty
     @StateObject private var achievementsViewModel = AchievementsView.ViewModel()
     @StateObject private var friendsViewModel = FriendsView.ViewModel()
+    @StateObject private var recordsViewModel = PersonalRecordsView.ViewModel()
     @State private var selectedBadge: Badge?
     @State private var selectedTab = Tab.workouts
     @State private var showAddFriends = false
     @State private var showBadges = false
+    @State private var showRecords = false
     @State private var showFriends = false
     @State private var showSettings = false
     @State private var showImagePicker = false
@@ -66,7 +68,10 @@ struct ProfileView: View {
             .navigationDestination(isPresented: $showBadges) {
                 BadgesView(viewModel: achievementsViewModel)
             }
-            .onChange(of: showAddFriends || showFriends || showBadges) { isShowing in
+            .navigationDestination(isPresented: $showRecords) {
+                PersonalRecordsView(viewModel: recordsViewModel)
+            }
+            .onChange(of: showAddFriends || showFriends || showBadges || showRecords) { isShowing in
                 if !isShowing {
                     withAnimation(.easeIn(duration: 0.1)) {
                         tabBarProp.hidden = false
@@ -121,6 +126,13 @@ struct ProfileView: View {
             }
             friendsViewModel.fetchFriends()
         }
+        // my prs covers this view, so it shows its own celebration
+        .personalRecordCelebration(recordsViewModel, isShown: !showRecords)
+        .onChange(of: recordsViewModel.celebratedRecord) { record in
+            withAnimation(.easeIn(duration: 0.1)) {
+                tabBarProp.hidden = record != nil || showRecords
+            }
+        }
         .badgeDetail(
             $selectedBadge,
             viewModel: achievementsViewModel,
@@ -154,7 +166,7 @@ struct ProfileView: View {
     }
 
     private var isShowingPushedScreen: Bool {
-        showAddFriends || showFriends || showBadges || showSettings
+        showAddFriends || showFriends || showBadges || showRecords || showSettings
     }
 
     private func loadedFriendCount(_ friends: [Friend]) -> Int? {
@@ -366,6 +378,7 @@ struct ProfileView: View {
                 case .achievements:
                     AchievementsView(
                         viewModel: achievementsViewModel,
+                        recordsViewModel: recordsViewModel,
                         onShowAllBadges: {
                             showBadges = true
                             hideTabBar()
@@ -374,6 +387,10 @@ struct ProfileView: View {
                             withAnimation {
                                 selectedBadge = badge
                             }
+                        },
+                        onShowRecords: {
+                            showRecords = true
+                            hideTabBar()
                         }
                     )
                     .padding(.bottom, CGFloat(Constants.Profile.radius))

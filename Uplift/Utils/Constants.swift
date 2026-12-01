@@ -162,6 +162,7 @@ struct Constants {
         static let logoWhite = Image("logo_white")
         static let parking = Image("parking")
         static let pool = Image("pool")
+        static let prSeal = Image("pr_seal")
         static let reportLogo = Image("report_logo")
         static let replay = Image("replay")
         static let shoulder = Image("shoulder")
@@ -283,6 +284,10 @@ struct Constants {
         // Badges
         static let badgeEarnedDates = "badgeEarnedDates"
         static let seenBadges = "seenBadges"
+
+        // Personal Records
+        static let personalRecords = "personalRecords"
+        static let unreadablePersonalRecords = "unreadablePersonalRecords"
     }
 
     /// Constants used for the workout live activity
@@ -642,5 +647,70 @@ struct Constants {
         static let pageSpacing: CGFloat = 28
         static let sectionSpacing: CGFloat = 16
         static let textSpacing: CGFloat = 4
+    }
+
+    enum PersonalRecords {
+        static let axisMarkCount = 3
+        static let borderInset: CGFloat = 7
+        static let borderWidth: CGFloat = 1.5
+        static let cardCornerRadius: CGFloat = 22
+        static let cardPadding: CGFloat = 20
+        static let cardSize = CGSize(width: 229, height: 310)
+        static let cardSpacing: CGFloat = 16
+        static let depthOffset: CGFloat = 36
+        static let depthScale: CGFloat = 0.04
+        static let dragMinimumDistance: CGFloat = 12
+        static let dragRotationDivisor: CGFloat = 25
+        static let dragVerticalDamping: CGFloat = 4
+        static let flipAnimation = Animation.spring(response: 0.5, dampingFraction: 0.8)
+        static let historySpacing: CGFloat = 12
+        static let liftScale: CGFloat = 0.7
+        static let sealIconRotation: Double = -45
+        static let sealSize: CGFloat = 68
+        static let subtitleOpacity = 0.75
+        static let swipeAnimation = Animation.spring(response: 0.45, dampingFraction: 0.75)
+        static let swipeThreshold: CGFloat = 90
+        static let updateHorizontalPadding: CGFloat = 24
+        static let updateVerticalPadding: CGFloat = 8
+        static let visibleCards = 3
+
+        static let blackCard = [
+            Color(red: 62 / 255, green: 62 / 255, blue: 62 / 255),
+            Color(red: 10 / 255, green: 10 / 255, blue: 10 / 255)
+        ]
+        static let goldCard = [
+            Color(red: 1, green: 199 / 255, blue: 17 / 255),
+            Color(red: 1, green: 220 / 255, blue: 104 / 255),
+            Color(red: 248 / 255, green: 243 / 255, blue: 212 / 255)
+        ]
+        static let orangeCard = [
+            Color(red: 1, green: 140 / 255, blue: 20 / 255),
+            Color(red: 1, green: 178 / 255, blue: 72 / 255),
+            Color(red: 1, green: 222 / 255, blue: 170 / 255)
+        ]
+
+        static let chipCornerRadius: CGFloat = 8
+        static let chipHorizontalPadding: CGFloat = 12
+        static let chipSpacing: CGFloat = 8
+        static let chipVerticalPadding: CGFloat = 8
+        static let editorSpacing: CGFloat = 24
+        static let emptyIconSize: CGFloat = 40
+        static let emptySpacing: CGFloat = 12
+        static let fieldBorderWidth: CGFloat = 1
+        static let fieldSpacing: CGFloat = 12
+        static let headerPadding: CGFloat = 16
+        static let repsWidth: CGFloat = 48
+        static let rowIconSize: CGFloat = 36
+        static let rowPadding: CGFloat = 8
+        static let saveVerticalPadding: CGFloat = 14
+        static let saveWidth: CGFloat = 208
+        static let stepSize: CGFloat = 36
+        static let suggestedLifts = ["Bench Press", "Squat", "Deadlift", "Overhead Press", "Pull Up"]
+        static let underlinePadding: CGFloat = 4
+
+        static let onePlate: Double = 135
+        static let twoPlates: Double = 225
+        static let threePlates: Double = 315
+        static let maxWeight: Double = 2000
     }
 }
