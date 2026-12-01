@@ -8,6 +8,7 @@
 
 import Combine
 import Foundation
+import Kingfisher
 import UpliftAPI
 import os
 import UIKit
@@ -170,7 +171,11 @@ extension ProfileView {
                 if case let .failure(error) = completion {
                     Logger.data.critical("Error in ProfileViewModel.editUser: \(error)")
                 }
-            } receiveValue: { _ in
+            } receiveValue: { [weak self] _ in
+                // the photo loads from cache now, so drop the old one in case the url didn't change
+                if let url = self?.profileImageHTTPURL {
+                    ImageCache.default.removeImage(forKey: url.cacheKey)
+                }
 #if DEBUG
                 Logger.data.log("Edit profile image successful")
 #endif

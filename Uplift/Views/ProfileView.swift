@@ -623,7 +623,7 @@ struct ProfileView: View {
                 .clipShape(Circle())
         } else if let url = viewModel.profileImageHTTPURL {
             KFImage(url)
-                .forceRefresh()
+                .loadDiskFileSynchronously()
                 .placeholder { loadingAvatarPlaceholder }
                 .fade(duration: Constants.Friends.avatarFadeDuration)
                 .resizable()
