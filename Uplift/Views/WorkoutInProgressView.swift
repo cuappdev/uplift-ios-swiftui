@@ -58,7 +58,11 @@ struct WorkoutInProgressView: View {
                         .renderingMode(.template)
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 16, height: 16)
+                        .frame(
+                            width: Constants.WorkoutInProgress.chevronSize,
+                            height: Constants.WorkoutInProgress.chevronSize
+                        )
+                        .frame(height: Constants.WorkoutInProgress.chevronLayoutHeight)
                         .foregroundStyle(Constants.Colors.black)
                 }
                 .fadeInOnAppear()

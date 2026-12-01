@@ -316,6 +316,8 @@ struct Constants {
         static let activityLingerDuration: TimeInterval = 2 * 60
         static let cardId = "workoutCard"
         static let cardShape = UnevenRoundedRectangle(topLeadingRadius: 20, topTrailingRadius: 20)
+        static let chevronSize: CGFloat = 32
+        static let chevronLayoutHeight: CGFloat = 16
         static let contentFadeDelay: Double = 0.15
         static let contentFadeDuration: Double = 0.25
         static let expandAnimation = Animation.spring(response: 0.45, dampingFraction: 0.88)
@@ -338,7 +340,6 @@ struct Constants {
         static let buttonSpacing: CGFloat = 8
         static let buttonTopPadding: CGFloat = 48
         static let buttonWidth: CGFloat = 232
-        static let chevronSize: CGFloat = 16
         static let chipBorderWidth: CGFloat = 1
         static let chipCornerRadius: CGFloat = 8
         static let chipHorizontalPadding: CGFloat = 12

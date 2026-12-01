@@ -129,7 +129,8 @@ struct WorkoutSummaryView: View {
     @ViewBuilder
     private var backIcon: some View {
         if viewModel.isEditing {
-            headerIcon(Constants.Images.chevronDown, size: Constants.WorkoutSummary.chevronSize)
+            headerIcon(Constants.Images.chevronDown, size: Constants.WorkoutInProgress.chevronSize)
+                .frame(height: Constants.WorkoutInProgress.chevronLayoutHeight)
         } else {
             headerIcon(Constants.Images.arrowLeft, size: Constants.WorkoutSummary.headerIconSize)
         }
