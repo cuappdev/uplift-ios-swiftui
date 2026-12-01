@@ -51,7 +51,6 @@ struct Lift: Hashable {
         Lift("Pec Deck", .chest),
         Lift("Weighted Dip", .chest),
 
-        Lift("Sumo Deadlift", .back),
         Lift("Rack Pull", .back),
         Lift("Barbell Row", .back),
         Lift("Dumbbell Row", .back, isPerHand: true),
@@ -69,6 +68,7 @@ struct Lift: Hashable {
         Lift("Goblet Squat", .leg),
         Lift("Leg Press", .leg),
         Lift("Deadlift", .leg),
+        Lift("Sumo Deadlift", .leg),
         Lift("Romanian Deadlift", .leg, nicknames: ["rdl"]),
         Lift("Hip Thrust", .leg),
         Lift("Bulgarian Split Squat", .leg, isPerHand: true, nicknames: ["bss"]),

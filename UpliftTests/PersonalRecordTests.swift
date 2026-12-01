@@ -138,8 +138,9 @@ struct PersonalRecordTests {
         #expect(reloaded.record(named: "squat")?.muscleGroup == .leg)
     }
 
-    @Test func filesDeadliftUnderLegs() {
+    @Test func filesDeadliftsUnderLegs() {
         #expect(Lift.named("Deadlift")?.muscleGroup == .leg)
+        #expect(Lift.named("Sumo Deadlift")?.muscleGroup == .leg)
     }
 
     @MainActor @Test func keepsOneSetPerLiftEachDay() throws {
