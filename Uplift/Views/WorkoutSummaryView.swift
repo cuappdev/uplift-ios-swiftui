@@ -67,6 +67,8 @@ struct WorkoutSummaryView: View {
                 .matchedGeometry(id: Constants.WorkoutInProgress.cardId, in: namespace)
         }
         .slidesAway(isSlidingAway)
+        // the card and history can each save while the other is open
+        .onAppear(perform: viewModel.reloadSavedSummary)
         .fullScreenCover(item: $editorRequest) { request in
             if let recordsViewModel {
                 PersonalRecordEditor(
