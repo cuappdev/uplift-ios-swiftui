@@ -39,7 +39,7 @@ struct AchievementsView: View {
             nextBadgeCard
 
             Button(action: onShowRecords) {
-                sectionHeader("My PR")
+                sectionHeader("My PRs")
             }
             .padding(.top, Constants.Achievements.sectionSpacing)
 
