@@ -15,7 +15,6 @@ struct WorkoutHistoryView: View {
     let user: User?
 
     @StateObject private var viewModel = ViewModel()
-    @Environment(\.dismiss) private var dismiss
 
     // MARK: - Init
 
@@ -27,25 +26,7 @@ struct WorkoutHistoryView: View {
 
     var body: some View {
         ZStack {
-            VStack {
-                header
-                content
-            }
-            .navigationBarBackButtonHidden(true)
-            .toolbarBackground(.hidden, for: .navigationBar)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Constants.Images.arrowLeftLight
-                            .resizable()
-                            .scaledToFill()
-                            .foregroundStyle(Constants.Colors.black)
-                            .frame(width: 24, height: 24)
-                    }
-                }
-            }
+            content
 
             if viewModel.selectedTab == .list {
                 if let workouts = viewModel.workouts, workouts.isEmpty {
@@ -55,7 +36,9 @@ struct WorkoutHistoryView: View {
                 }
             }
         }
-        .ignoresSafeArea(.all, edges: [.top, .bottom])
+        .ignoresSafeArea(.all, edges: .bottom)
+        // same header as other pushed screens, so the nav bar doesn't toggle when a summary is pushed
+        .pushedScreen(title: "History")
         .onAppear {
             viewModel.loadSummaries()
             if let user = user, let userId = Int(user.id) {
@@ -64,25 +47,6 @@ struct WorkoutHistoryView: View {
 //                viewModel.logWorkout(facilityId: 12572681, userId: userId, workoutTime: Calendar.current.date(byAdding: .day, value: -4, to: Date.now) ?? .now)
             }
         }
-    }
-
-    private var header: some View {
-        VStack {
-            Spacer()
-
-            HStack {
-                Spacer()
-
-                Text("History")
-                    .foregroundStyle(Constants.Colors.black)
-                    .font(Constants.Fonts.h2)
-
-                Spacer()
-            }
-        }
-        .padding(.bottom, 10)
-        .background(Constants.Colors.lightGray)
-        .frame(height: 96)
     }
 
     private var content: some View {
