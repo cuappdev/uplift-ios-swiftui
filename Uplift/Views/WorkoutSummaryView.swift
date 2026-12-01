@@ -45,6 +45,10 @@ struct WorkoutSummaryView: View {
         return namespace
     }
 
+    private var isPushed: Bool {
+        namespace == nil
+    }
+
     // MARK: - UI
 
     var body: some View {
@@ -78,8 +82,10 @@ struct WorkoutSummaryView: View {
                 )
             }
         }
-        .navigationBarBackButtonHidden(true)
-        .toolbar(.hidden, for: .navigationBar)
+        // the card sits in the root stack, so only a pushed summary should touch the nav bar
+        .navigationBarBackButtonHidden(isPushed)
+        .toolbar(isPushed ? .hidden : .automatic, for: .navigationBar)
+        .accessibilityAddTraits(isPushed ? [] : .isModal)
     }
 
     private var header: some View {
