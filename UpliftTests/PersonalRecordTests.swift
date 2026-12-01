@@ -138,6 +138,10 @@ struct PersonalRecordTests {
         #expect(reloaded.record(named: "squat")?.muscleGroup == .leg)
     }
 
+    @Test func filesDeadliftUnderLegs() {
+        #expect(Lift.named("Deadlift")?.muscleGroup == .leg)
+    }
+
     @MainActor @Test func keepsOneSetPerLiftEachDay() throws {
         let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
         var day = 1.0
