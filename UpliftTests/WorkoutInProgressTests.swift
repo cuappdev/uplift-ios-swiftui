@@ -50,10 +50,12 @@ struct WorkoutInProgressTests {
         activityManager: WorkoutActivityManaging? = nil
     ) -> WorkoutInProgressView.ViewModel {
         let date = date ?? now
+        let defaults = defaults ?? makeDefaults()
         return WorkoutInProgressView.ViewModel(
             activityManager: activityManager ?? MockWorkoutActivityManager(),
-            defaults: defaults ?? makeDefaults(),
-            now: { date }
+            defaults: defaults,
+            now: { date },
+            summaryStore: WorkoutSummaryStore(defaults: defaults)
         )
     }
 
@@ -138,6 +140,37 @@ struct WorkoutInProgressTests {
         #expect(!viewModel.isExpanded)
     }
 
+    @Test("finishing after the workout already auto-ended still logs an automatic summary")
+    func lateFinishIsAutoLogged() throws {
+        var clock = now
+        let viewModel = WorkoutInProgressView.ViewModel(
+            activityManager: MockWorkoutActivityManager(),
+            defaults: makeDefaults(),
+            now: { clock },
+            summaryStore: WorkoutSummaryStore(defaults: makeDefaults())
+        )
+        viewModel.start(gym: nil, workoutId: nil)
+
+        clock = now + maxDuration + 60
+        viewModel.finish()
+
+        let summary = try #require(viewModel.finishedSummary)
+        #expect(summary.isAutoLogged)
+        #expect(summary.endDate == now + maxDuration)
+    }
+
+    @Test("an auto-ended workout is logged as an automatic summary")
+    func autoFinishLogsSummary() throws {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: "1")
+
+        viewModel.finishIfExpired(at: now + maxDuration)
+
+        let summary = try #require(viewModel.finishedSummary)
+        #expect(summary.isAutoLogged)
+        #expect(summary.endDate == now + maxDuration)
+    }
+
     @Test("finishing returns the workout and clears it from storage")
     func finishClearsStorage() {
         let defaults = makeDefaults()
@@ -149,6 +182,95 @@ struct WorkoutInProgressTests {
         #expect(workout?.workoutId == "1")
         #expect(viewModel.activeWorkout == nil)
         #expect(defaults.data(forKey: Constants.UserDefaultsKeys.activeWorkout) == nil)
+    }
+
+    @Test("finishing hands the workout off to a summary & logs it")
+    func finishShowsSummary() throws {
+        let defaults = makeDefaults()
+        let viewModel = makeViewModel(defaults: defaults)
+        viewModel.start(gym: nil, workoutId: "1")
+
+        viewModel.finish()
+
+        let summary = try #require(viewModel.finishedSummary)
+        #expect(summary.workoutId == "1")
+        #expect(try #require(summary.endDate) >= summary.startDate)
+        #expect(WorkoutSummaryStore(defaults: defaults).summary(for: "1") == summary)
+    }
+
+    @Test("minimizing the summary shows the bar until it's opened again")
+    func minimizesSummary() {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: nil)
+        viewModel.finish()
+        #expect(viewModel.isSummaryExpanded)
+        #expect(!viewModel.showsMinimizedBar)
+
+        viewModel.minimizeSummary()
+        #expect(viewModel.showsMinimizedBar)
+        #expect(viewModel.barTitle == Constants.WorkoutSummary.saveTitle)
+
+        viewModel.expandBar()
+        #expect(viewModel.isSummaryExpanded)
+    }
+
+    @Test("opening the app from the live activity reopens a minimized save card")
+    func liveActivityReopensSummary() {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: nil)
+        viewModel.finish()
+        viewModel.minimizeSummary()
+
+        viewModel.expandIfActive()
+
+        #expect(viewModel.isSummaryExpanded)
+    }
+
+    @Test("reopening the save card shows changes saved from history instead of overwriting them")
+    func reopenedSummaryUsesSavedChanges() throws {
+        let defaults = makeDefaults()
+        let viewModel = makeViewModel(defaults: defaults)
+        viewModel.start(gym: nil, workoutId: "1")
+        viewModel.finish()
+        viewModel.minimizeSummary()
+
+        let store = WorkoutSummaryStore(defaults: defaults)
+        let fromHistory = WorkoutSummaryView.ViewModel(summary: try #require(store.summary(for: "1")), store: store)
+        fromHistory.description = "Leg day"
+        fromHistory.save()
+
+        viewModel.expandBar()
+
+        let reopened = try #require(viewModel.summaryViewModel)
+        #expect(reopened.description == "Leg day")
+        #expect(reopened.mode == .view)
+    }
+
+    @Test("starting a new workout drops the unsaved summary")
+    func startClearsSummary() {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: nil)
+        viewModel.finish()
+
+        viewModel.start(gym: nil, workoutId: nil)
+
+        #expect(viewModel.finishedSummary == nil)
+        #expect(viewModel.summaryViewModel == nil)
+        #expect(viewModel.barTitle == Constants.WorkoutInProgress.title)
+    }
+
+    @Test("discarding also drops the save card so it can't carry over to the next account")
+    func discardClearsSummary() {
+        let viewModel = makeViewModel()
+        viewModel.start(gym: nil, workoutId: nil)
+        viewModel.finish()
+        viewModel.minimizeSummary()
+
+        viewModel.discard()
+
+        #expect(viewModel.finishedSummary == nil)
+        #expect(viewModel.summaryViewModel == nil)
+        #expect(!viewModel.showsMinimizedBar)
     }
 
     @Test("discarding clears the workout and closes the screen")
@@ -204,6 +326,20 @@ struct WorkoutInProgressTests {
 
         #expect(relaunched.activeWorkout == nil)
         #expect(defaults.data(forKey: Constants.UserDefaultsKeys.activeWorkout) == nil)
+    }
+
+    @Test("a workout that ended while the app was closed opens as an automatic summary")
+    func logsExpiredOnLaunch() throws {
+        let defaults = makeDefaults()
+        let viewModel = makeViewModel(defaults: defaults)
+        viewModel.start(gym: nil, workoutId: "1")
+
+        let relaunched = makeViewModel(defaults: defaults, at: now + maxDuration)
+
+        let summary = try #require(relaunched.finishedSummary)
+        #expect(summary.isAutoLogged)
+        #expect(relaunched.isSummaryExpanded)
+        #expect(WorkoutSummaryStore(defaults: defaults).summary(for: "1") == summary)
     }
 
     @Test("timer and duration text format the elapsed time")

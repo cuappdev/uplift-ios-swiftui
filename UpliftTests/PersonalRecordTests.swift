@@ -138,6 +138,11 @@ struct PersonalRecordTests {
         #expect(reloaded.record(named: "squat")?.muscleGroup == .leg)
     }
 
+    @Test func filesDeadliftsUnderLegs() {
+        #expect(Lift.named("Deadlift")?.muscleGroup == .leg)
+        #expect(Lift.named("Sumo Deadlift")?.muscleGroup == .leg)
+    }
+
     @MainActor @Test func keepsOneSetPerLiftEachDay() throws {
         let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
         var day = 1.0
@@ -169,6 +174,21 @@ struct PersonalRecordTests {
         #expect(viewModel.subtitle(of: row) == "Back · 70 lb each / 8 reps")
         #expect(viewModel.subtitle(of: sled) == "270 lb / 1 rep")
         #expect(viewModel.deleteMessage(for: sled) == "This deletes the set you logged.")
+    }
+
+    @MainActor @Test func reloadsWhenTheAccountChanges() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        var account: String?
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults, account: account)
+        viewModel.log(lift: "Squat", weight: 135, reps: 5)
+
+        account = "abc123"
+        viewModel.reload()
+        #expect(viewModel.records.isEmpty)
+
+        viewModel.log(lift: "Deadlift", weight: 225, reps: 3)
+        let signedIn = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")
+        #expect(signedIn.records.map(\.lift) == ["Deadlift"])
     }
 
     @MainActor @Test func keepsUnreadableRecordsInsteadOfOverwritingThem() throws {

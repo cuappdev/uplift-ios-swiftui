@@ -15,7 +15,6 @@ struct WorkoutHistoryView: View {
     let user: User?
 
     @StateObject private var viewModel = ViewModel()
-    @Environment(\.dismiss) private var dismiss
 
     // MARK: - Init
 
@@ -27,25 +26,7 @@ struct WorkoutHistoryView: View {
 
     var body: some View {
         ZStack {
-            VStack {
-                header
-                content
-            }
-            .navigationBarBackButtonHidden(true)
-            .toolbarBackground(.hidden, for: .navigationBar)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Constants.Images.arrowLeftLight
-                            .resizable()
-                            .scaledToFill()
-                            .foregroundStyle(Constants.Colors.black)
-                            .frame(width: 24, height: 24)
-                    }
-                }
-            }
+            content
 
             if viewModel.selectedTab == .list {
                 if let workouts = viewModel.workouts, workouts.isEmpty {
@@ -55,33 +36,17 @@ struct WorkoutHistoryView: View {
                 }
             }
         }
-        .ignoresSafeArea(.all, edges: [.top, .bottom])
+        .ignoresSafeArea(.all, edges: .bottom)
+        // same header as other pushed screens, so the nav bar doesn't toggle when a summary is pushed
+        .pushedScreen(title: "History")
         .onAppear {
+            viewModel.loadSummaries()
             if let user = user, let userId = Int(user.id) {
                 viewModel.workouts = user.workoutHistory
                 // TODO: Remove after testing
 //                viewModel.logWorkout(facilityId: 12572681, userId: userId, workoutTime: Calendar.current.date(byAdding: .day, value: -4, to: Date.now) ?? .now)
             }
         }
-    }
-
-    private var header: some View {
-        VStack {
-            Spacer()
-
-            HStack {
-                Spacer()
-
-                Text("History")
-                    .foregroundStyle(Constants.Colors.black)
-                    .font(Constants.Fonts.h2)
-
-                Spacer()
-            }
-        }
-        .padding(.bottom, 10)
-        .background(Constants.Colors.lightGray)
-        .frame(height: 96)
     }
 
     private var content: some View {
@@ -199,8 +164,10 @@ struct WorkoutHistoryView: View {
             .zIndex(1)
 
             if viewModel.weekHasSelectedDay(week), let workout = viewModel.selectedWorkout {
-                selectedDayDropdown(workout: workout)
-                    .zIndex(0)
+                summaryLink(for: workout) {
+                    selectedDayDropdown(workout: workout)
+                }
+                .zIndex(0)
             }
         }
     }
@@ -299,7 +266,9 @@ struct WorkoutHistoryView: View {
                             }
 
                             ForEach(section.workouts, id: \.id) { workout in
-                                historyListCell(workout: workout)
+                                summaryLink(for: workout) {
+                                    historyListCell(workout: workout)
+                                }
 
                                 Divider()
                             }
@@ -338,6 +307,20 @@ struct WorkoutHistoryView: View {
             }
         }
         .padding(.vertical, 12)
+    }
+
+    @ViewBuilder
+    private func summaryLink<Content: View>(for workout: Workout, @ViewBuilder label: () -> Content) -> some View {
+        if let summary = viewModel.summary(for: workout) {
+            NavigationLink {
+                WorkoutSummaryView(summary: summary)
+            } label: {
+                label()
+                    .contentShape(Rectangle())
+            }
+        } else {
+            label()
+        }
     }
 
     private var emptyState: some View {

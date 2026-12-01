@@ -61,8 +61,9 @@ extension PersonalRecordEditor {
 
         // MARK: - Init
 
-        init(records: PersonalRecordsView.ViewModel, lift: String) {
+        init(records: PersonalRecordsView.ViewModel, lift: String, expandedGroup: WorkoutMuscleGroup? = nil) {
             self.records = records
+            self.expandedGroup = expandedGroup
             if !Lift.key(for: lift).isEmpty {
                 choose(lift)
             }

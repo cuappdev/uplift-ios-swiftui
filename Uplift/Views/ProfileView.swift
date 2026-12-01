@@ -20,11 +20,11 @@ struct ProfileView: View {
 
     // MARK: - Properties
     @ObservedObject var viewModel: ViewModel
+    @ObservedObject var recordsViewModel: PersonalRecordsView.ViewModel
     @EnvironmentObject var mainViewModel: MainView.ViewModel
     @EnvironmentObject var tabBarProp: TabBarProperty
     @StateObject private var achievementsViewModel = AchievementsView.ViewModel()
     @StateObject private var friendsViewModel = FriendsView.ViewModel()
-    @StateObject private var recordsViewModel = PersonalRecordsView.ViewModel()
     @State private var selectedBadge: Badge?
     @State private var selectedTab = Tab.workouts
     @State private var showAddFriends = false
@@ -126,8 +126,11 @@ struct ProfileView: View {
             }
             friendsViewModel.fetchFriends()
         }
-        // my prs covers this view, so it shows its own celebration
-        .personalRecordCelebration(recordsViewModel, isShown: !showRecords)
+        // my prs and the summary card cover this view, so they show their own celebration
+        .personalRecordCelebration(
+            recordsViewModel,
+            isShown: !showRecords && !mainViewModel.workoutViewModel.isSummaryExpanded
+        )
         .onChange(of: recordsViewModel.celebratedRecord) { record in
             withAnimation(.easeIn(duration: 0.1)) {
                 tabBarProp.hidden = record != nil || showRecords
@@ -642,5 +645,5 @@ struct ProfileView: View {
 }
 
 #Preview {
-    ProfileView(viewModel: ProfileView.ViewModel())
+    ProfileView(viewModel: ProfileView.ViewModel(), recordsViewModel: PersonalRecordsView.ViewModel())
 }

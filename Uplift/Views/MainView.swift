@@ -15,6 +15,8 @@ struct MainView: View {
     @EnvironmentObject private var viewModel: ViewModel // NOTE: MainViewModel is EnvironmentObject for now (many screens need it)
     @StateObject private var profileViewModel = ProfileView.ViewModel() // NOTE: We only need to drill this to few screens so using @StateObject & @ObservedObject pattern
     @StateObject private var homeViewModel = HomeView.ViewModel() // NOTE: We only need to drill this to few screens so using @StateObject & @ObservedObject pattern
+    // shared so prs logged from the workout summary show up on profile right away
+    @StateObject private var recordsViewModel = PersonalRecordsView.ViewModel()
     @State private var selectedTab: Screen = .home
     @ObservedObject var workoutViewModel: WorkoutInProgressView.ViewModel
     @Namespace private var workoutNamespace
@@ -36,7 +38,7 @@ struct MainView: View {
                         if viewModel.isSkipped {
                             EmptyLoginView()
                         } else {
-                            ProfileView(viewModel: profileViewModel)
+                            ProfileView(viewModel: profileViewModel, recordsViewModel: recordsViewModel)
                                 .environmentObject(tabBarProp)
                         }
                     }
@@ -72,6 +74,7 @@ struct MainView: View {
         }
         .background(Color.white)
         .animation(Constants.WorkoutInProgress.expandAnimation, value: workoutViewModel.isExpanded)
+        .animation(Constants.WorkoutInProgress.expandAnimation, value: workoutViewModel.isSummaryExpanded)
         .showModal($workoutViewModel.showsQuickStart) {
             QuickStartWorkoutModal(onStart: startQuickStart, onDismiss: dismissQuickStart)
         }
@@ -116,7 +119,22 @@ struct MainView: View {
                 WorkoutInProgressView(viewModel: workoutViewModel, namespace: workoutNamespace)
                     .ignoresSafeArea(edges: .bottom)
                     .transition(.hideOnRemoval)
+            } else if workoutViewModel.isSummaryExpanded, let summaryViewModel = workoutViewModel.summaryViewModel {
+                WorkoutSummaryView(
+                    viewModel: summaryViewModel,
+                    recordsViewModel: recordsViewModel,
+                    namespace: workoutNamespace,
+                    onMinimize: workoutViewModel.minimizeSummary,
+                    onClose: workoutViewModel.closeSummary
+                )
+                .id(ObjectIdentifier(summaryViewModel))
+                .ignoresSafeArea(.container, edges: .bottom)
+                .personalRecordCelebration(recordsViewModel)
+                .transition(.hideOnRemoval)
             }
+        }
+        .onChange(of: viewModel.sessionState) { _ in
+            recordsViewModel.reload()
         }
     }
 

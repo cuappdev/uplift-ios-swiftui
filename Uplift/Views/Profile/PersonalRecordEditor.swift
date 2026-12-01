@@ -25,8 +25,8 @@ struct PersonalRecordEditor: View {
 
     // MARK: - Init
 
-    init(viewModel: PersonalRecordsView.ViewModel, lift: String) {
-        _viewModel = StateObject(wrappedValue: ViewModel(records: viewModel, lift: lift))
+    init(viewModel: PersonalRecordsView.ViewModel, lift: String, expandedGroup: WorkoutMuscleGroup? = nil) {
+        _viewModel = StateObject(wrappedValue: ViewModel(records: viewModel, lift: lift, expandedGroup: expandedGroup))
     }
 
     // MARK: - UI

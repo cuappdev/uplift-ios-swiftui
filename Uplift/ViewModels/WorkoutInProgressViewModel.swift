@@ -21,6 +21,10 @@ extension WorkoutInProgressView {
             }
         }
 
+        @Published private(set) var finishedSummary: WorkoutSummary?
+        @Published private(set) var summaryViewModel: WorkoutSummaryView.ViewModel?
+        @Published private(set) var isSummaryExpanded = false
+
         @Published private var expanded = false
         @Published var showsQuickStart = false
 
@@ -32,17 +36,20 @@ extension WorkoutInProgressView {
         private let activityManager: WorkoutActivityManaging
         private let defaults: UserDefaults
         private let now: () -> Date
+        private let summaryStore: WorkoutSummaryStoring
         private var quickStartGym: Gym?
         private var quickStartWorkoutId: String?
 
         init(
             activityManager: WorkoutActivityManaging = WorkoutActivityManager.shared,
             defaults: UserDefaults = .standard,
-            now: @escaping () -> Date = Date.init
+            now: @escaping () -> Date = Date.init,
+            summaryStore: WorkoutSummaryStoring = WorkoutSummaryStore()
         ) {
             self.activityManager = activityManager
             self.defaults = defaults
             self.now = now
+            self.summaryStore = summaryStore
 
             let data = defaults.data(forKey: Constants.UserDefaultsKeys.activeWorkout)
             let workout = data.flatMap { try? JSONDecoder().decode(ActiveWorkout.self, from: $0) }
@@ -53,6 +60,7 @@ extension WorkoutInProgressView {
                 defaults.removeObject(forKey: Constants.UserDefaultsKeys.activeWorkout)
                 if let workout {
                     activityManager.finish(at: workout.autoEndDate)
+                    log(WorkoutSummary(activeWorkout: workout, endDate: workout.autoEndDate, isAutoLogged: true))
                 } else {
                     // an end request can be cut off if the app is killed right after finishing
                     activityManager.cancel()
@@ -75,6 +83,7 @@ extension WorkoutInProgressView {
                 startDate: now()
             )
             activeWorkout = workout
+            closeSummary()
             activityManager.start(workout)
         }
 
@@ -92,27 +101,65 @@ extension WorkoutInProgressView {
 
         @discardableResult
         func finish() -> ActiveWorkout? {
-            finish(at: now())
+            let date = now()
+            guard let workout = finish(at: date) else {
+                return nil
+            }
+
+            log(
+                WorkoutSummary(
+                    activeWorkout: workout,
+                    endDate: min(date, workout.autoEndDate),
+                    isAutoLogged: workout.isFinished(at: date)
+                )
+            )
+            return workout
         }
 
         func finishIfExpired(at now: Date) {
             guard let activeWorkout, activeWorkout.isFinished(at: now) else { return }
             finish(at: now)
+            log(WorkoutSummary(activeWorkout: activeWorkout, endDate: activeWorkout.autoEndDate, isAutoLogged: true))
         }
 
         func expandIfActive() {
             finishIfExpired(at: now())
-            isExpanded = activeWorkout != nil
+            expandBar()
+        }
+
+        func expandBar() {
+            if activeWorkout != nil {
+                isExpanded = true
+            } else {
+                // it may have been edited from history while it was minimized
+                summaryViewModel?.reloadSavedSummary()
+                isSummaryExpanded = finishedSummary != nil
+            }
+        }
+
+        func minimizeSummary() {
+            isSummaryExpanded = false
+        }
+
+        func closeSummary() {
+            finishedSummary = nil
+            summaryViewModel = nil
+            isSummaryExpanded = false
         }
 
         func discard() {
             activeWorkout = nil
             expanded = false
+            closeSummary()
             activityManager.cancel()
         }
 
         var showsMinimizedBar: Bool {
-            activeWorkout != nil && !isExpanded
+            activeWorkout != nil ? !isExpanded : finishedSummary != nil && !isSummaryExpanded
+        }
+
+        var barTitle: String {
+            activeWorkout != nil ? Constants.WorkoutInProgress.title : Constants.WorkoutSummary.saveTitle
         }
 
         var subtitleText: String {
@@ -142,6 +189,13 @@ extension WorkoutInProgressView {
                 activityManager.finish(at: min(date, workout.autoEndDate))
             }
             return workout
+        }
+
+        private func log(_ summary: WorkoutSummary) {
+            summaryStore.save(summary)
+            finishedSummary = summary
+            summaryViewModel = WorkoutSummaryView.ViewModel(summary: summary, store: summaryStore)
+            isSummaryExpanded = true
         }
 
         private func elapsedSeconds(at now: Date) -> Int {

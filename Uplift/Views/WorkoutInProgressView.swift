@@ -39,8 +39,7 @@ struct WorkoutInProgressView: View {
                 .ignoresSafeArea()
                 .matchedGeometryEffect(id: Constants.WorkoutInProgress.cardId, in: namespace)
         }
-        .offset(y: isSlidingAway ? UIScreen.main.bounds.height : 0)
-        .allowsHitTesting(!isSlidingAway)
+        .slidesAway(isSlidingAway)
         .accessibilityAddTraits(.isModal)
     }
 
@@ -59,7 +58,11 @@ struct WorkoutInProgressView: View {
                         .renderingMode(.template)
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 16, height: 16)
+                        .frame(
+                            width: Constants.WorkoutInProgress.chevronSize,
+                            height: Constants.WorkoutInProgress.chevronSize
+                        )
+                        .frame(height: Constants.WorkoutInProgress.chevronLayoutHeight)
                         .foregroundStyle(Constants.Colors.black)
                 }
                 .fadeInOnAppear()
@@ -116,9 +119,7 @@ struct WorkoutInProgressView: View {
                 textColor: Constants.Colors.black,
                 background: Constants.Colors.yellow
             ) {
-                slideAway {
-                    viewModel.finish()
-                }
+                viewModel.finish()
             }
 
             actionButton(
@@ -133,7 +134,7 @@ struct WorkoutInProgressView: View {
         .padding(.horizontal, 24)
         .alert("Discard workout?", isPresented: $showDiscardAlert) {
             Button("Discard", role: .destructive) {
-                slideAway {
+                $isSlidingAway.slideAway {
                     viewModel.discard()
                 }
             }
@@ -171,22 +172,6 @@ struct WorkoutInProgressView: View {
                     .fill(background)
                     .upliftShadow(Constants.Shadows.smallLight)
             )
-        }
-    }
-
-    // MARK: - Helpers
-
-    private func slideAway(then end: @escaping () -> Void) {
-        Task {
-            let duration = Constants.WorkoutInProgress.slideAwayDuration
-            withAnimation(.easeIn(duration: duration)) {
-                isSlidingAway = true
-            }
-
-            try? await Task.sleep(for: .seconds(duration))
-            var transaction = Transaction()
-            transaction.disablesAnimations = true
-            withTransaction(transaction, end)
         }
     }
 

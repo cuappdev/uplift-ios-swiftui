@@ -134,10 +134,15 @@ enum WorkoutTimeFormatter {
 
     /// Returns the `Date` object from the given workout time in ISO 18601 with timezone format from backend.
     static func isoToDate(_ workoutTime: String) -> Date? {
-        let iso = ISO8601DateFormatter()
-        iso.formatOptions = [.withInternetDateTime, .withTimeZone]
-        return iso.date(from: workoutTime)
+        isoFormatter.date(from: workoutTime)
     }
+
+    // history parses every row on each render, so make this once
+    private static let isoFormatter: ISO8601DateFormatter = {
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withTimeZone]
+        return formatter
+    }()
 
     /// Formats the workout time from backend (ISO 8601 with timezone) as `MMM d • h:mm a` in local time.
     /// Returns the original format if parsing fails.

@@ -167,6 +167,7 @@ struct Constants {
         static let replay = Image("replay")
         static let shoulder = Image("shoulder")
         static let shower = Image("shower")
+        static let star = Image(systemName: "star.fill")
         static let startWorkout = Image("start_workout")
         static let trash = Image("trash")
         static let spokes = Image("spokes")
@@ -288,6 +289,10 @@ struct Constants {
         // Personal Records
         static let personalRecords = "personalRecords"
         static let unreadablePersonalRecords = "unreadablePersonalRecords"
+
+        // Workout Summary
+        static let unreadableWorkoutSummaries = "unreadableWorkoutSummaries"
+        static let workoutSummaries = "workoutSummaries"
     }
 
     /// Constants used for the workout live activity
@@ -311,6 +316,8 @@ struct Constants {
         static let activityLingerDuration: TimeInterval = 2 * 60
         static let cardId = "workoutCard"
         static let cardShape = UnevenRoundedRectangle(topLeadingRadius: 20, topTrailingRadius: 20)
+        static let chevronSize: CGFloat = 32
+        static let chevronLayoutHeight: CGFloat = 16
         static let contentFadeDelay: Double = 0.15
         static let contentFadeDuration: Double = 0.25
         static let expandAnimation = Animation.spring(response: 0.45, dampingFraction: 0.88)
@@ -320,6 +327,45 @@ struct Constants {
         static let slideAwayDuration: TimeInterval = 0.3
         static let title = "Workout In Progress"
         static let titleId = "workoutTitle"
+    }
+
+    /// Constants used for a workout summary
+    enum WorkoutSummary {
+        static let bannerCornerRadius: CGFloat = 8
+        static let bannerIconSize: CGFloat = 16
+        static let bannerPadding: CGFloat = 12
+        static let bannerSpacing: CGFloat = 8
+        static let buttonHeight: CGFloat = 46
+        static let buttonIconSize: CGFloat = 18
+        static let buttonSpacing: CGFloat = 8
+        static let buttonTopPadding: CGFloat = 48
+        static let buttonWidth: CGFloat = 232
+        static let chipBorderWidth: CGFloat = 1
+        static let chipCornerRadius: CGFloat = 8
+        static let chipHorizontalPadding: CGFloat = 12
+        static let chipIconSize: CGFloat = 18
+        static let chipSpacing: CGFloat = 8
+        static let chipVerticalPadding: CGFloat = 8
+        static let descriptionLineLimit = 2...6
+        static let headerHorizontalPadding: CGFloat = 16
+        static let headerIconSize: CGFloat = 24
+        static let headerTitlePadding: CGFloat = 40
+        static let headerVerticalPadding: CGFloat = 20
+        static let horizontalPadding: CGFloat = 24
+        static let infoRowSpacing: CGFloat = 4
+        static let infoSpacing: CGFloat = 16
+        static let labelSpacing: CGFloat = 12
+        static let noDetailsIconSize: CGFloat = 32
+        static let noDetailsSpacing: CGFloat = 8
+        static let noDetailsTopPadding: CGFloat = 48
+        static let ratingLabelScale: CGFloat = 0.7
+        static let ratingLabelSpacing: CGFloat = 8
+        static let ratingQuestionScale: CGFloat = 0.8
+        static let ratingSpacing: CGFloat = 20
+        static let saveTitle = "Save Workout"
+        static let sectionSpacing: CGFloat = 24
+        static let starSize: CGFloat = 40
+        static let starSpacing: CGFloat = 24
     }
 
     /// Constants used in IntroAnimation
@@ -645,6 +691,7 @@ struct Constants {
         static let chevronSize = CGSize(width: 8, height: 12)
         static let nextBadgeSize: CGFloat = 36
         static let pageSpacing: CGFloat = 28
+        static let sealIconSize: CGFloat = 20
         static let sectionSpacing: CGFloat = 16
         static let textSpacing: CGFloat = 4
     }
