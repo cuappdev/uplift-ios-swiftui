@@ -134,7 +134,7 @@ struct PersonalRecordCard: View {
                         width: Constants.PersonalRecords.sealIconSize,
                         height: Constants.PersonalRecords.sealIconSize
                     )
-                    .foregroundStyle(Constants.Colors.yellow)
+                    .foregroundStyle(sealIconColor)
             }
     }
 
@@ -181,6 +181,11 @@ struct PersonalRecordCard: View {
         isDark
             ? [Constants.Colors.lightYellow, Constants.Colors.yellow]
             : [Constants.Colors.black, Constants.Colors.yellow]
+    }
+
+    // yellow gets lost on the orange card
+    private var sealIconColor: Color {
+        record.tier == .onePlate ? Constants.Colors.white : Constants.Colors.yellow
     }
 
     private var subtitleColor: Color {
