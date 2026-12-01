@@ -15,6 +15,8 @@ struct MainView: View {
     @EnvironmentObject private var viewModel: ViewModel // NOTE: MainViewModel is EnvironmentObject for now (many screens need it)
     @StateObject private var profileViewModel = ProfileView.ViewModel() // NOTE: We only need to drill this to few screens so using @StateObject & @ObservedObject pattern
     @StateObject private var homeViewModel = HomeView.ViewModel() // NOTE: We only need to drill this to few screens so using @StateObject & @ObservedObject pattern
+    // shared so prs logged from the workout summary show up on profile right away
+    @StateObject private var recordsViewModel = PersonalRecordsView.ViewModel()
     @State private var selectedTab: Screen = .home
     @ObservedObject var workoutViewModel: WorkoutInProgressView.ViewModel
     @Namespace private var workoutNamespace
@@ -36,7 +38,7 @@ struct MainView: View {
                         if viewModel.isSkipped {
                             EmptyLoginView()
                         } else {
-                            ProfileView(viewModel: profileViewModel)
+                            ProfileView(viewModel: profileViewModel, recordsViewModel: recordsViewModel)
                                 .environmentObject(tabBarProp)
                         }
                     }
@@ -128,6 +130,9 @@ struct MainView: View {
                 .ignoresSafeArea(.container, edges: .bottom)
                 .transition(.hideOnRemoval)
             }
+        }
+        .onChange(of: viewModel.sessionState) { _ in
+            recordsViewModel.reload()
         }
     }
 

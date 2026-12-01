@@ -20,25 +20,25 @@ extension PersonalRecordsView {
         @Published private(set) var records: [PersonalRecord] = []
         @Published private(set) var celebratedRecord: PersonalRecord?
 
-        private let account: String
+        private let account: () -> String?
         private let defaults: UserDefaults
         private let now: () -> Date
 
         // saved per account so another account on the same phone never sees them
         private var recordsKey: String {
-            "\(Constants.UserDefaultsKeys.personalRecords).\(account)"
+            "\(Constants.UserDefaultsKeys.personalRecords).\(account() ?? "")"
         }
 
         private var unreadableKey: String {
-            "\(Constants.UserDefaultsKeys.unreadablePersonalRecords).\(account)"
+            "\(Constants.UserDefaultsKeys.unreadablePersonalRecords).\(account() ?? "")"
         }
 
         init(
             defaults: UserDefaults = .standard,
-            account: String? = UserSessionManager.shared.netID,
+            account: @escaping @autoclosure () -> String? = UserSessionManager.shared.netID,
             now: @escaping () -> Date = Date.init
         ) {
-            self.account = account ?? ""
+            self.account = account
             self.defaults = defaults
             self.now = now
             load()
@@ -73,6 +73,13 @@ extension PersonalRecordsView {
                 celebratedRecord = record
             }
             return isNewRecord
+        }
+
+        // a guest can sign in without leaving the main view, so the account can change under it
+        func reload() {
+            records = []
+            celebratedRecord = nil
+            load()
         }
 
         func delete(_ record: PersonalRecord) {

@@ -20,11 +20,11 @@ struct ProfileView: View {
 
     // MARK: - Properties
     @ObservedObject var viewModel: ViewModel
+    @ObservedObject var recordsViewModel: PersonalRecordsView.ViewModel
     @EnvironmentObject var mainViewModel: MainView.ViewModel
     @EnvironmentObject var tabBarProp: TabBarProperty
     @StateObject private var achievementsViewModel = AchievementsView.ViewModel()
     @StateObject private var friendsViewModel = FriendsView.ViewModel()
-    @StateObject private var recordsViewModel = PersonalRecordsView.ViewModel()
     @State private var selectedBadge: Badge?
     @State private var selectedTab = Tab.workouts
     @State private var showAddFriends = false
@@ -642,5 +642,5 @@ struct ProfileView: View {
 }
 
 #Preview {
-    ProfileView(viewModel: ProfileView.ViewModel())
+    ProfileView(viewModel: ProfileView.ViewModel(), recordsViewModel: PersonalRecordsView.ViewModel())
 }

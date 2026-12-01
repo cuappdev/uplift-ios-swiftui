@@ -171,6 +171,21 @@ struct PersonalRecordTests {
         #expect(viewModel.deleteMessage(for: sled) == "This deletes the set you logged.")
     }
 
+    @MainActor @Test func reloadsWhenTheAccountChanges() throws {
+        let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
+        var account: String?
+        let viewModel = PersonalRecordsView.ViewModel(defaults: defaults, account: account)
+        viewModel.log(lift: "Squat", weight: 135, reps: 5)
+
+        account = "abc123"
+        viewModel.reload()
+        #expect(viewModel.records.isEmpty)
+
+        viewModel.log(lift: "Deadlift", weight: 225, reps: 3)
+        let signedIn = PersonalRecordsView.ViewModel(defaults: defaults, account: "abc123")
+        #expect(signedIn.records.map(\.lift) == ["Deadlift"])
+    }
+
     @MainActor @Test func keepsUnreadableRecordsInsteadOfOverwritingThem() throws {
         let defaults = try #require(UserDefaults(suiteName: UUID().uuidString))
         let unreadable = Data("not json".utf8)
