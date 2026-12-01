@@ -487,17 +487,3 @@ private extension View {
     }
 
 }
-
-#Preview {
-    WorkoutSummaryView(
-        summary: WorkoutSummary(
-            activeWorkout: ActiveWorkout(
-                gymName: "Helen Newman Hall",
-                closeTime: nil,
-                workoutId: nil,
-                startDate: Date.now.addingTimeInterval(-2715)
-            ),
-            endDate: Date.now
-        )
-    )
-}
