@@ -1,0 +1,31 @@
+//
+//  BadgeGrid.swift
+//  Uplift
+//
+//  Created by Anatoli Monsalve on 11/17/26.
+//  Copyright © 2026 Cornell AppDev. All rights reserved.
+//
+
+import SwiftUI
+
+struct BadgeGrid: View {
+
+    // MARK: - Properties
+
+    let badges: [Badge]
+    let stats: BadgeStats
+
+    // MARK: - UI
+
+    var body: some View {
+        LazyVGrid(
+            columns: Array(repeating: GridItem(.flexible()), count: Constants.Badges.gridColumns),
+            spacing: Constants.Badges.gridSpacing
+        ) {
+            ForEach(badges) { badge in
+                BadgeView(badge: badge, isEarned: badge.isEarned(in: stats))
+            }
+        }
+    }
+
+}
